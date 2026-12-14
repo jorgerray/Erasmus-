@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador Erasmus+ FP · Cursos y Job Shadowing</title>
+<style>
+  :root{
+    --fondo:#fafaf8; --tinta:#0e0e0e; --gris:#6b6b64; --linea:#dcdad2;
+    --azul:#0042ee;
+    --univ:#0042ee; --inst:#0a7a3d; --interm:#b45309; --cursos:#525252;
+    /* superficies y textos secundarios (se invierten en modo oscuro) */
+    --superficie:#ffffff; --linea-suave:#eceae4; --texto-2:#3d3d38;
+    --texto-3:#4a4a44; --texto-4:#6b6b63; --placeholder:#8a8a82;
+    --badge-neutro:#6b6b63; --badge-neutro-borde:#dcdad2; --dosier:#0b6b3a;
+    /* color propio del texto en MAYUSCULAS con marco (distinto del blanco) */
+    --marco:#6d28d9; --marco-borde:#c9bcf2;
+    /* un color por tipo de entidad */
+    --org:#6d28d9;    --org-borde:#c9bcf2;
+    --inst-borde:#b6dfc4; --univ-borde:#c2d2f7; --interm-borde:#f0d2ac;
+    /* un color por via del resultado */
+    --via-curso:#0e7490;  --via-curso-borde:#a5dbe8;
+    --via-ficha:#a21caf;  --via-ficha-borde:#e8b3ee;
+    --via-hoja:#9f1239;   --via-hoja-borde:#f0b8c4;
+    --via-dosier:#115e59; --via-dosier-borde:#a9d9d3;
+    /* estados de dato: confirmado / pendiente / desconocido */
+    --ok:#0a7a3d; --ok-borde:#b6dfc4; --ok-fondo:#eef8f1;
+    --warn:#8a4b00; --warn-borde:#f0d2ac; --warn-fondo:#fdf4e8;
+    --mal:#a11a2e; --mal-borde:#f0b8c4; --mal-fondo:#fdeef1;
+    color-scheme: light;
+  }
+  html[data-tema="oscuro"]{
+    --fondo:#101010; --tinta:#f3f1ea; --gris:#a9a79e; --linea:#35342e;
+    --azul:#8fb0ff;
+    --univ:#8fb0ff; --inst:#5fd394; --interm:#f2ab63; --cursos:#b9b7ae;
+    --superficie:#191917; --linea-suave:#2a2924; --texto-2:#e2e0d8;
+    --texto-3:#cfcdc4; --texto-4:#b3b1a8; --placeholder:#8d8b83;
+    --badge-neutro:#b3b1a8; --badge-neutro-borde:#3f3e37; --dosier:#5fd394;
+    --marco:#c4a7ff; --marco-borde:#4a3a72;
+    --org:#c4a7ff;    --org-borde:#4a3a72;
+    --inst-borde:#2a5b3e; --univ-borde:#2b3f6b; --interm-borde:#6b4526;
+    --via-curso:#6fd8ea;  --via-curso-borde:#2b5f6b;
+    --via-ficha:#f0a8f5;  --via-ficha-borde:#6b3270;
+    --via-hoja:#ff9db0;   --via-hoja-borde:#6e2f3c;
+    --via-dosier:#5fd4c8; --via-dosier-borde:#2a5b56;
+    --ok:#5fd394; --ok-borde:#2a5b3e; --ok-fondo:#12241a;
+    --warn:#f2ab63; --warn-borde:#6b4526; --warn-fondo:#241a10;
+    --mal:#ff9db0; --mal-borde:#6e2f3c; --mal-fondo:#241216;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--fondo); color:var(--tinta);
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+  .mono{font-family:'Roboto Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--gris)}
+
+  header{border-bottom:1px solid var(--linea); background:var(--superficie)}
+  .top{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; padding:28px 0 20px}
+  h1{margin:0; font-size:clamp(26px,4vw,40px); line-height:1.05; letter-spacing:-.02em; font-weight:800}
+  h1 span{color:var(--gris); font-weight:400}
+  .sub{margin:8px 0 0; color:var(--gris); max-width:62ch; font-size:14px}
+  /* ---- portada y vistas ---- */
+  #portada{padding:8px 0 40px}
+  .portada-botones{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px; max-width:820px}
+  .btn-vista{
+    display:block; text-align:left; padding:22px 22px 20px; background:var(--superficie);
+    border:1px solid var(--linea); border-left:4px solid var(--marco); color:var(--tinta);
+    font-family:inherit; cursor:pointer; text-decoration:none;
+  }
+  .btn-vista:hover{border-color:var(--marco); background:var(--linea-suave)}
+  .btn-vista .t{display:block; font-size:24px; font-weight:800; letter-spacing:-.01em; color:var(--marco); line-height:1.15}
+  .btn-vista .d{display:block; margin-top:6px; font-size:13.5px; color:var(--texto-3); line-height:1.45}
+  .btn-vista .n{display:block; margin-top:12px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gris)}
+  .barra-vista{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 0 4px; flex-wrap:wrap}
+  .barra-vista .volver{
+    background:none; border:0; padding:0; color:var(--marco); font-family:inherit;
+    font-size:12px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; cursor:pointer;
+  }
+  .barra-vista .volver:hover{text-decoration:underline}
+  .barra-vista .actual{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gris)}
+  body[data-v="inicio"] #portada{border-bottom:0; padding-bottom:8px}
+  body[data-v="cursos"] .stat[data-stat="ent"],
+  body[data-v="cursos"] .stat[data-stat="fic"],
+  body[data-v="shadowing"] .stat[data-stat="cat"],
+  body[data-v="shadowing"] .stat[data-stat="cur"]{display:none}
+  body[data-v="inicio"] #bannerAvisos,
+  body[data-v="inicio"] footer{display:none}
+  [hidden]{display:none !important}
+  [data-vista]{display:none}
+  body[data-v="cursos"] [data-vista="ambas"],
+  body[data-v="cursos"] [data-vista="cursos"],
+  body[data-v="shadowing"] [data-vista="ambas"],
+  body[data-v="shadowing"] [data-vista="shadowing"]{display:block}
+  @media(max-width:640px){ .portada-botones{grid-template-columns:1fr; gap:12px} }
+  .cabecera-derecha{display:flex; flex-direction:column; align-items:flex-end; gap:12px}
+  .stats{display:flex; gap:22px}
+  .stat b{display:block; font-size:24px; line-height:1; font-weight:800}
+  .stat .mono{font-size:10px}
+
+  section{padding:32px 0; border-bottom:1px solid var(--linea)}
+  h2{font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--gris); font-weight:700; margin:0 0 14px}
+
+  .buscador{display:flex; flex-wrap:wrap; gap:10px; align-items:stretch}
+  .buscador input{
+    flex:1 1 320px; min-width:220px; padding:13px 14px; font-size:15px; font-family:inherit;
+    border:1px solid var(--linea); background:var(--superficie); color:var(--tinta); outline:none;
+  }
+  .buscador input:focus{border-color:var(--tinta)}
+  .buscador input::placeholder{color:var(--placeholder)}
+  button{
+    font-family:inherit; font-size:13px; cursor:pointer;
+    border:1px solid var(--linea); background:var(--superficie); color:var(--tinta);
+    padding:11px 16px; transition:all .15s;
+  }
+  button:hover{border-color:var(--tinta)}
+  button.activo{background:var(--tinta); color:var(--fondo); border-color:var(--tinta)}
+  /* texto en MAYUSCULAS dentro de un marco: color propio, visible en claro y oscuro */
+  .chip,.chipE,.chipC,.mas,#btnTema{color:var(--marco)}
+  .chip:hover,.chipE:hover,.chipC:hover,.mas:hover,#btnTema:hover{color:var(--marco);border-color:var(--marco)}
+  .chip:not(.activo),.chipE:not(.activo){color:var(--marco);border-color:var(--marco-borde)}
+  .chip[data-tipo="organizadora"]:not(.activo),.chipE[data-tipo="organizadora"]:not(.activo){color:var(--org);border-color:var(--org-borde)}
+  .chip[data-tipo="instituto"]:not(.activo),.chipE[data-tipo="instituto"]:not(.activo){color:var(--inst);border-color:var(--inst-borde)}
+  .chip[data-tipo="universidad"]:not(.activo),.chipE[data-tipo="universidad"]:not(.activo){color:var(--univ);border-color:var(--univ-borde)}
+  .chip[data-tipo="intermediaria"]:not(.activo),.chipE[data-tipo="intermediaria"]:not(.activo){color:var(--interm);border-color:var(--interm-borde)}
+  .chip.activo,.chipE.activo,.chipC.activo{color:var(--fondo)}
+  .mas:hover{background:var(--marco);border-color:var(--marco);color:var(--fondo)}
+  button.principal{background:var(--tinta); color:var(--fondo); border-color:var(--tinta); font-weight:600; padding:13px 22px}
+  button:disabled{opacity:.55; cursor:progress}
+
+  #btnTema{
+    border:1px solid var(--linea); background:var(--superficie); color:var(--marco);
+    padding:8px 14px; font-size:12px; letter-spacing:.1em; text-transform:uppercase; font-weight:700;
+    display:inline-flex; align-items:center; gap:7px; white-space:nowrap;
+  }
+  #btnTema:hover{border-color:var(--tinta)}
+  #btnTema .icono{font-size:14px; line-height:1}
+
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+  .chips .mono{margin-right:6px; align-self:center}
+
+  .estado{font-size:15px;margin-top:14px; color:var(--gris); font-size:13px; min-height:20px}
+
+  .resultado{
+    display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline;
+    padding:14px 0; border-bottom:1px solid var(--linea-suave); text-decoration:none; color:inherit;
+  }
+  .resultado:hover{background:var(--superficie)}
+  .resultado .titulo{font-weight:600; font-size:16px; flex:1 1 380px}
+  .resultado:hover .titulo{text-decoration:underline}
+  .resultado .meta{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gris)}
+  .resultado .abrir{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gris)}
+  .resultado:hover .abrir{color:var(--tinta)}
+
+  .badge{
+    display:inline-block; font-size:9.5px; letter-spacing:.14em; text-transform:uppercase;
+    font-weight:700; padding:2px 7px; border:1px solid currentColor; border-radius:2px;
+    vertical-align:2px; white-space:nowrap;
+  }
+  .b-universidad{color:var(--univ);border-color:var(--univ-borde)}
+  .b-instituto{color:var(--inst);border-color:var(--inst-borde)}
+  .b-intermediaria{color:var(--interm);border-color:var(--interm-borde)}
+  .b-organizadora{color:var(--org);border-color:var(--org-borde)}
+  /* ---------------- F15: avisos por correo ---------------- */
+  .wz-alerta{border-top:1px solid var(--linea-suave); margin-top:14px; padding-top:4px}
+  .alertas-guardadas{margin-top:10px; display:grid; gap:6px}
+  .alerta-item{display:flex; justify-content:space-between; gap:10px; align-items:center;
+    border:1px solid var(--linea-suave); padding:8px 10px; font-size:14px; flex-wrap:wrap}
+  .alerta-item button{background:none; border:0; color:var(--gris); text-decoration:underline; cursor:pointer; font-family:inherit; font-size:13px}
+  /* ---------------- F14: alojamiento y movilidad ---------------- */
+  .aloja{border-top:1px solid var(--linea-suave); margin-top:10px; padding-top:10px}
+  .aloja-t{margin:0 0 7px; font-size:14px}
+  .aloja-t .mono{display:block; font-size:11.5px; color:var(--gris); letter-spacing:.04em; margin-top:3px}
+  .aloja-l{display:flex; flex-wrap:wrap; gap:8px 16px}
+  .aloja-l a{font-size:14px; color:var(--marco); text-underline-offset:2px}
+  /* ---------------- F13: asistente de tres pasos ---------------- */
+  .wizard{border:1px solid var(--linea); background:var(--superficie); padding:16px 18px; margin:0 0 12px}
+  .wz-pasos{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+  .wz-paso{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--gris); border:1px solid var(--linea); padding:5px 10px}
+  .wz-paso.activo{color:var(--marco); border-color:var(--marco-borde); font-weight:700}
+  .wz-paso.hecho{color:var(--tinta); border-color:var(--linea-suave)}
+  .wz-preg{font-size:17px; font-weight:700; margin:0 0 10px}
+  .wz-opciones{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .wz-op{border:1px solid var(--linea); background:var(--fondo); padding:16px 12px; font-family:inherit; font-size:15px; color:var(--tinta); cursor:pointer; text-align:left}
+  .wz-op:hover{border-color:var(--marco-borde)}
+  .wz-opciones .wz-op.activo{background:var(--fondo); border-color:var(--marco); border-width:2px; font-weight:700; color:var(--marco)}
+  .wz-check{border:0; padding:0; margin:12px 0 0; display:grid; gap:7px}
+  .wz-check legend{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--gris); margin-bottom:8px}
+  .wz-check label{display:flex; gap:8px; align-items:center; font-size:15px}
+  .wz-nav{display:flex; gap:8px; justify-content:flex-end; margin-top:14px; flex-wrap:wrap}
+  .wz-nav button{border:1px solid var(--linea); background:var(--superficie); padding:10px 16px; font-family:inherit; font-size:14px; cursor:pointer}
+  .wz-nav button.principal{background:var(--tinta); color:var(--fondo); border-color:var(--tinta); font-weight:600}
+  .wz-avanzada{margin:0 0 14px}
+  .wz-avanzada button{background:none; border:0; padding:0; font-family:inherit; font-size:13px; color:var(--gris); text-decoration:underline; cursor:pointer}
+  @media(max-width:640px){
+    .wz-opciones{grid-template-columns:1fr}
+    .wizard{padding:14px}
+  }
+  /* ---------------- F12: comparación lado a lado ---------------- */
+  .tabla-cmp{margin-top:16px; overflow-x:auto}
+  .tabla-cmp table{width:100%; border-collapse:collapse; font-size:14px; background:var(--superficie)}
+  .tabla-cmp th,.tabla-cmp td{border-bottom:1px solid var(--linea); padding:9px 10px; text-align:left; vertical-align:top}
+  .tabla-cmp thead th{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--marco); border-bottom:2px solid var(--marco-borde)}
+  .tabla-cmp tbody th{font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--gris); width:150px; font-weight:700}
+  .tabla-cmp .destacar{font-weight:700}
+  /* ---------------- F11: impresión / PDF ---------------- */
+  @media print{
+    body *{visibility:hidden !important}
+    #zonaImpresion,#zonaImpresion *{visibility:visible !important}
+    #zonaImpresion{position:absolute; left:0; top:0; width:100%; display:block !important}
+    #zonaImpresion h1{font-size:20pt; margin:0 0 4px}
+    #zonaImpresion .meta-imp{font-size:9pt; color:#444; margin:0 0 14px}
+    #zonaImpresion .ficha-imp{border:1px solid #bbb; padding:10px 12px; margin:0 0 10px; page-break-inside:avoid}
+    #zonaImpresion .ficha-imp h2{font-size:13pt; margin:0 0 6px}
+    #zonaImpresion dl{margin:0; display:grid; grid-template-columns:150px 1fr; gap:3px 10px; font-size:9.5pt}
+    #zonaImpresion dt{font-weight:700; color:#333}
+    #zonaImpresion dd{margin:0}
+    @page{margin:16mm}
+  }
+  .b-curso{color:var(--via-curso);border-color:var(--via-curso-borde)}
+  .b-servicio{color:var(--marco);border-color:var(--marco-borde)}
+  .b-ficha{color:var(--via-ficha);border-color:var(--via-ficha-borde)}
+  .b-hoja{color:var(--via-hoja);border-color:var(--via-hoja-borde)}
+  .precio{color:var(--inst);font-weight:700}
+  /* pestañas del directorio */
+  /* la modalidad la fija la vista: el selector no hace falta */
+  body[data-v="cursos"] label:has(#fIdioma),
+  body[data-v="cursos"] label:has(#fFechas),
+  body[data-v="cursos"] label:has(#fEncaje){display:none}
+  body[data-v="cursos"] .soloShadow{display:none}
+  body[data-v="shadowing"] .soloCursos{display:none}
+  body[data-v="cursos"] #notaPrecio,
+  body[data-v="cursos"] label.casilla{display:none}
+  body[data-v="cursos"] #modalidad, body[data-v="shadowing"] #modalidad{display:none}
+  body[data-v="cursos"] .buscador .campo-busqueda, body[data-v="shadowing"] .buscador .campo-busqueda{flex:1 1 100%}
+  .servicio{color:var(--texto-4);font-style:italic}
+  .tabs{display:flex; gap:8px; margin:0 0 16px; flex-wrap:wrap}
+  .tab{
+    padding:9px 14px; background:var(--superficie); border:1px solid var(--linea);
+    color:var(--texto-3); font-family:inherit; font-size:12px; letter-spacing:.08em;
+    text-transform:uppercase; font-weight:700; cursor:pointer;
+  }
+  .tab.activo{background:var(--tinta); color:var(--fondo); border-color:var(--tinta)}
+  .tab .cuenta{margin-left:6px; opacity:.75; font-weight:600}
+  @media(max-width:640px){ .tab{font-size:11.5px; padding:10px 12px} }
+  .socio{display:block; padding:12px 0; border-bottom:1px solid var(--linea-suave); text-decoration:none; color:inherit}
+  .socio:last-of-type{border-bottom:0}
+  .socio .n{display:block; font-weight:700; color:var(--marco); font-size:15px}
+  .socio .d{display:block; margin-top:4px; font-size:13.5px; color:var(--texto-3); line-height:1.45}
+  .socio .x{display:block; margin-top:5px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--gris)}
+  #socPais{min-width:150px} #socTipo{min-width:185px}
+  @media(max-width:640px){ .socio .d{font-size:14px} #socPais,#socTipo{min-width:0;width:100%} }
+  .b-dosier{color:var(--via-dosier);border-color:var(--via-dosier-borde)}
+  .b-ok{color:var(--ok);border-color:var(--ok-borde)}
+  .b-warn{color:var(--warn);border-color:var(--warn-borde)}
+  .b-mal{color:var(--mal);border-color:var(--mal-borde)}
+  .b-neutro{color:var(--badge-neutro);border-color:var(--badge-neutro-borde)}
+  .web{color:var(--texto-2);text-decoration:underline;text-underline-offset:2px;text-transform:none;letter-spacing:0}
+  /* fichas de dosier: filete lateral con el color de su tipo */
+  .ficha-dos{border-left:3px solid var(--linea); padding-left:12px}
+  .ficha-dos[data-tipo="instituto"]{border-left-color:var(--inst)}
+  .ficha-dos[data-tipo="universidad"]{border-left-color:var(--univ)}
+  .ficha-dos[data-tipo="intermediaria"]{border-left-color:var(--interm)}
+  .ficha-dos[data-tipo="organizadora"]{border-left-color:var(--org)}
+  .contacto{display:block;margin-top:3px;font-size:11px;color:var(--texto-3);word-break:break-all}
+  .usar{display:block;margin-top:3px;font-size:11px;color:var(--texto-4);font-style:italic}
+
+  .rejilla{display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:1px; background:var(--linea); border:1px solid var(--linea)}
+  .ficha{background:var(--superficie); padding:20px; display:flex; flex-direction:column; gap:10px;
+    border-top:3px solid var(--linea)}
+  .ficha[data-tipo="organizadora"]{border-top-color:var(--org)}
+  .ficha[data-tipo="instituto"]{border-top-color:var(--inst)}
+  .ficha[data-tipo="universidad"]{border-top-color:var(--univ)}
+  .ficha[data-tipo="intermediaria"]{border-top-color:var(--interm)}
+  .ficha h3{margin:0; font-size:17px; line-height:1.25; letter-spacing:-.01em; font-weight:700}
+  .ficha .lugar{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gris)}
+  .ficha dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:4px 10px; font-size:12.5px}
+  .ficha dt{color:var(--gris); font-size:11px; letter-spacing:.1em; text-transform:uppercase; padding-top:2px}
+  .ficha dd{margin:0}
+  .ficha .nota{font-size:12.5px; color:var(--texto-2); border-left:2px solid var(--linea); padding-left:10px; margin-top:2px}
+  .ficha a{color:var(--azul); text-decoration:none; word-break:break-all}
+  .ficha a:hover{text-decoration:underline}
+  .copiar{border:none; background:none; padding:0; color:var(--azul); font-size:12px; cursor:pointer; font-family:inherit}
+  .copiar:hover{text-decoration:underline}
+  .vacio{padding:28px; border:1px dashed var(--linea); color:var(--gris); font-size:14px; background:var(--superficie)}
+  .mas{
+    display:block; width:100%; margin:14px 0 0; padding:12px; background:var(--superficie);
+    border:1px solid var(--marco-borde); color:var(--marco); font-family:inherit;
+    font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; cursor:pointer;
+  }
+  .mas:hover{background:var(--tinta); color:var(--fondo); border-color:var(--tinta)}
+
+  footer{padding:26px 0 40px; color:var(--gris); font-size:12px}
+  footer p{margin:6px 0}
+
+  @media(max-width:640px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .top{padding-top:20px; padding-bottom:16px; flex-direction:column; align-items:flex-start}
+    .cabecera-derecha{align-items:flex-start; width:100%}
+    #btnTema{font-size:13px; padding:9px 14px}
+    .stats{width:100%; display:grid; grid-template-columns:1fr 1fr; gap:14px 18px}
+    .stat b{font-size:22px}
+    section{padding:24px 0}
+    h2{font-size:12px}
+    .sub{font-size:15px}
+    .mono{font-size:12px}
+    .stat .mono{font-size:12px}
+    .estado{font-size:14px}
+    .resultado .titulo{font-size:16px; flex:1 1 100%}
+    .resultado .meta,.resultado .abrir{font-size:12.5px; letter-spacing:.06em}
+    .badge{font-size:11px; letter-spacing:.08em; padding:3px 6px}
+    .contacto,.usar{font-size:13px}
+    .rejilla{grid-template-columns:1fr}
+    .ficha{padding:16px}
+    .ficha .lugar{font-size:12.5px; letter-spacing:.06em}
+    .ficha dl{font-size:14px}
+    .ficha dt{font-size:12px; letter-spacing:.05em}
+    .ficha .nota{font-size:14px}
+    .ficha h3{font-size:18px}
+    .vacio{font-size:15px; padding:20px}
+    footer{font-size:13px}
+    .buscador{flex-direction:column; align-items:stretch}
+    .buscador input{flex:0 0 auto; min-height:0; height:46px; padding:10px 12px; font-size:16px; width:100%; max-width:none}
+    .buscador select{flex:0 0 auto; height:46px; font-size:16px; width:100%; max-width:none}
+  }
+  .explora{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+  .explora label{display:grid;gap:4px;font-weight:600}
+  .explora select{width:100%;min-width:0;padding:10px;background:var(--superficie);color:var(--tinta);border:1px solid var(--linea);font:inherit}
+  .salidas{display:flex;flex-wrap:wrap;gap:8px 18px}.salidas a,.gestiones a{color:var(--azul);text-underline-offset:3px}
+  .guia{margin:12px 0;padding:12px;border:1px solid var(--linea);background:var(--superficie)}
+  .guia summary{cursor:pointer;font-weight:650}
+  .gestiones{display:flex;flex-wrap:wrap;gap:7px 16px;width:100%;font-size:14px;overflow-wrap:anywhere}
+  .info-hit{width:100%;font-size:14px;color:var(--texto-2);overflow-wrap:anywhere}
+  .metahit{width:100%}.grupo-res{margin:18px 0 4px}
+  @media(max-width:640px){.explora{grid-template-columns:minmax(0,1fr)}.explora select{font-size:16px}}
+
+  /* ---------------- competencias ---------------- */
+  .comp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .chipC{padding:9px 13px;font-size:13px;font-weight:600;border:1px solid var(--marco-borde);background:var(--superficie)}
+  .chipC.activo{background:var(--tinta);border-color:var(--tinta);color:var(--fondo)}
+  .filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+  .filtros label{display:grid;gap:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-weight:700}
+  .filtros select,.filtros input{width:100%;padding:9px 10px;background:var(--superficie);color:var(--tinta);border:1px solid var(--linea);font:inherit;font-size:14px}
+  .casilla{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--texto-2);margin:4px 0 12px}
+  .casilla input{margin-top:3px}
+
+  .res-card{border:1px solid var(--linea);background:var(--superficie);padding:14px 16px;margin-bottom:10px;border-left:3px solid var(--linea)}
+  .res-card[data-tipo="instituto"]{border-left-color:var(--inst)}
+  .res-card[data-tipo="universidad"]{border-left-color:var(--univ)}
+  .res-card[data-tipo="intermediaria"]{border-left-color:var(--interm)}
+  .res-card h3{margin:0 0 4px;font-size:16px;line-height:1.3}
+  .res-card .fila{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;margin-bottom:6px}
+  .coinc{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+  .coinc li{font-size:13px;color:var(--texto-2);border-left:2px solid var(--marco-borde);padding-left:8px}
+  .coinc b{color:var(--tinta);font-weight:700}
+  .coinc .campo{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+  .acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .acciones button{font-size:12.5px;padding:7px 11px}
+
+  /* ---------------- lista corta y comparación ---------------- */
+  .corta-cab{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .corta{display:grid;gap:12px}
+  .cmp-card{border:1px solid var(--linea);background:var(--superficie);padding:14px}
+  .cmp-card h4{margin:0 0 8px;font-size:15.5px;line-height:1.3}
+  .cmp-mod{display:grid;grid-template-columns:130px 1fr;gap:2px 10px;padding:7px 0;border-top:1px solid var(--linea-suave);font-size:13.5px}
+  .cmp-mod dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);font-weight:700;padding-top:2px}
+  .cmp-mod dd{margin:0;color:var(--texto-2);overflow-wrap:anywhere}
+  .estado-sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .estado-sel button{font-size:12px;padding:6px 10px}
+  .estado-sel button[aria-pressed="true"]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+  .nota-priv{font-size:12.5px;color:var(--gris);margin:6px 0 0}
+  .borrador{width:100%;min-height:210px;margin-top:10px;padding:12px;border:1px solid var(--linea);background:var(--fondo);color:var(--tinta);font-family:'Roboto Mono',ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap}
+
+  /* ---------------- avisos ---------------- */
+  .aviso-item{border:1px solid var(--warn-borde);background:var(--warn-fondo);color:var(--tinta);padding:10px 12px;margin-bottom:8px;font-size:13.5px}
+  .aviso-item.ok{border-color:var(--ok-borde);background:var(--ok-fondo)}
+  .aviso-item.mal{border-color:var(--mal-borde);background:var(--mal-fondo)}
+  .aviso-item b{display:block;margin-bottom:3px}
+
+  /* ---------------- fichas con evidencia ---------------- */
+  .ficha-evi{border:1px solid var(--linea);background:var(--superficie);padding:16px;margin-bottom:12px;border-left:3px solid var(--linea)}
+  .ficha-evi[data-tipo="instituto"]{border-left-color:var(--inst)}
+  .ficha-evi[data-tipo="universidad"]{border-left-color:var(--univ)}
+  .ficha-evi[data-tipo="intermediaria"]{border-left-color:var(--interm)}
+  .ficha-evi h3{margin:0 0 3px;font-size:16.5px;line-height:1.3}
+  .evi{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+  .evi li{font-size:13px;color:var(--texto-2);border-left:2px solid var(--linea);padding-left:9px}
+  .evi .et{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);font-weight:700}
+  .enlaces-ficha{display:grid;gap:5px;margin-top:8px;font-size:13px}
+  .coste-caja{display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:13px;margin-top:8px;border-top:1px solid var(--linea-suave);padding-top:8px}
+  .coste-caja .imp{text-align:right;font-variant-numeric:tabular-nums}
+
+  /* ---------------- banner, autocompletado y disponibilidad ---------------- */
+  .banner{background:var(--tinta);color:var(--fondo);padding:11px 0;font-size:14px}
+  .banner[hidden]{display:none}
+  .banner .wrap{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+  .campo-busqueda{position:relative;flex:1 1 320px;min-width:0}
+  .campo-busqueda input{width:100%}
+  .auto-lista{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 4px);background:var(--superficie);border:1px solid var(--linea);max-height:280px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+  .auto-lista[hidden]{display:none}
+  .auto-item{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--linea-suave);background:none;color:var(--tinta);font-family:inherit;font-size:14px;line-height:1.3}
+  .auto-item:last-child{border-bottom:0}
+  .auto-item:hover,.auto-item.activo{background:var(--linea-suave)}
+  .auto-tipo{display:block;margin-top:2px;color:var(--gris);font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+  .fila-buscar{display:flex;justify-content:flex-end;gap:8px;margin:2px 0 12px}
+  .fila-buscar .principal{min-width:150px}
+  .disp{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--linea);padding:2px 7px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+  .disp-ok{color:var(--inst);border-color:currentColor}
+  .disp-por{color:var(--interm);border-color:currentColor}
+  .disp-sin{color:var(--gris);border-color:currentColor}
+  .enl-estado{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin-left:6px}
+  @media(min-width:641px) and (max-width:1024px){
+    .rejilla{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .buscador{flex-wrap:wrap}
+  }
+
+  .calc{margin:20px 0; border:1px solid var(--linea); background:var(--superficie)}
+  .calc summary{padding:12px 14px; cursor:pointer; font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--marco)}
+  .calc[open] summary{border-bottom:1px solid var(--linea)}
+  .calc-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px 14px; padding:14px}
+  .calc-grid label{font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--texto-4); display:block}
+  .calc-grid input{width:100%; margin-top:4px; padding:8px; border:1px solid var(--linea); background:var(--fondo); color:var(--tinta); font-family:inherit; font-size:15px}
+  .calc-out{padding:0 14px 14px; font-size:14px}
+  .calc-out table{width:100%; border-collapse:collapse; margin-top:6px}
+  .calc-out td{padding:6px 0; border-bottom:1px solid var(--linea-suave)}
+  .calc-out td:last-child{text-align:right; font-variant-numeric:tabular-nums}
+  .calc-out .tot{font-weight:800; font-size:16px}
+  .calc-out .pos{color:var(--inst)} .calc-out .neg{color:var(--interm)}
+  .exp{margin-top:10px; padding:12px; border:1px dashed var(--linea); background:var(--fondo)}
+  .exp h5{margin:0 0 8px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--marco)}
+  .exp-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px 12px}
+  .exp label{font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--texto-4)}
+  .exp input,.exp select,.exp textarea{width:100%; margin-top:3px; padding:6px; border:1px solid var(--linea); background:var(--superficie); color:var(--tinta); font-family:inherit; font-size:14px}
+  .exp textarea{min-height:56px; resize:vertical}
+  .exp .docs{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:10px; font-size:13px; color:var(--texto-3)}
+  @media(max-width:640px){ .calc-grid{grid-template-columns:1fr 1fr} .exp-grid{grid-template-columns:1fr} }
+
+  .btn-filtros-movil{display:none}
+  .sheet-fondo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
+  @media(max-width:640px){
+    .btn-filtros-movil{display:block; width:100%; margin:0 0 12px; padding:12px; background:var(--superficie);
+      border:1px solid var(--marco-borde); color:var(--marco); font-family:inherit; font-size:12px;
+      letter-spacing:.12em; text-transform:uppercase; font-weight:700; cursor:pointer}
+    .filtros{display:none}
+    .filtros.abierto{
+      display:grid; position:fixed; left:0; right:0; bottom:0; z-index:50; max-height:80vh; overflow:auto;
+      background:var(--superficie); border-top:1px solid var(--linea); border-radius:14px 14px 0 0;
+      padding:18px 18px 26px; box-shadow:0 -8px 30px rgba(0,0,0,.25); gap:12px;
+    }
+    .filtros.abierto::before{content:'Filtros'; display:block; font-size:11px; letter-spacing:.14em;
+      text-transform:uppercase; font-weight:700; color:var(--marco); margin-bottom:4px}
+  }
+
+  .mapa-caja{display:grid; grid-template-columns:1fr 340px; gap:14px; align-items:start}
+  #mapa{height:380px; border:1px solid var(--linea); background:var(--linea-suave); z-index:1}
+  .panel-mapa{max-height:380px; overflow:auto; border:1px solid var(--linea); background:var(--superficie); padding:12px}
+  .panel-mapa h4{margin:0 0 8px; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--marco)}
+  .panel-mapa ul{list-style:none; margin:0; padding:0}
+  .panel-mapa li{padding:7px 0; border-bottom:1px solid var(--linea-suave); font-size:14px}
+  .panel-mapa li:last-child{border-bottom:0}
+  .panel-mapa .tipo{display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--texto-4)}
+  .paises-mapa{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+  .paises-mapa button{padding:7px 10px; border:1px solid var(--linea); background:var(--superficie); color:var(--marco);
+    font-family:inherit; font-size:12px; letter-spacing:.06em; cursor:pointer}
+  .paises-mapa button:hover{border-color:var(--marco)}
+  @media(max-width:820px){ .mapa-caja{grid-template-columns:1fr} #mapa{height:300px} .panel-mapa{max-height:none} }
+</style>
+<script>
+  /* Aplica el tema guardado antes de pintar, para que no haya destello. */
+  (function () {
+    try {
+      var g = localStorage.getItem('erasmus-tema');
+      if (!g) {
+        g = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+      }
+      if (g === 'oscuro') document.documentElement.setAttribute('data-tema', 'oscuro');
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+</head>
+<body data-v="inicio">
+
+<div id="bannerAvisos" class="banner" hidden><div class="wrap"><span id="bannerTexto"></span></div></div>
+
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>Buscador Erasmus+<br><span>cursos y job shadowing</span></h1>
+      <p class="sub">Consulta en vivo de cursos de formación, catálogos y entidades de acogida: universidades, institutos públicos de FP y empresas intermediarias.</p>
+    </div>
+    <div class="cabecera-derecha">
+    <button id="btnTema" type="button" aria-pressed="false" title="Cambiar entre tema claro y oscuro">
+      <span class="icono" aria-hidden="true">◐</span><span id="txtTema">Oscuro</span>
+    </button>
+    <div class="stats">
+      <div class="stat" data-stat="ent"><b id="nEnt">—</b><span class="mono">Entidades</span></div>
+      <div class="stat" data-stat="cat"><b id="nFue">—</b><span class="mono">Catálogos</span></div>
+      <div class="stat" data-stat="cur"><b id="nHoja">—</b><span class="mono">Cursos</span></div>
+      <div class="stat" data-stat="fic"><b id="nDos">—</b><span class="mono">Fichas</span></div>
+    </div>
+    </div>
+  </div>
+</header>
+
+<section id="portada" class="wrap">
+  <div class="portada-botones">
+    <button type="button" class="btn-vista" data-ir="cursos">
+      <span class="t">Cursos de formación</span>
+      <span class="d">Formación estructurada para profesorado: catálogos en vivo, cursos del listado del centro y organizadoras, con edición, coste y programa.</span>
+      <span class="n">Buscar cursos →</span>
+    </button>
+    <button type="button" class="btn-vista" data-ir="shadowing">
+      <span class="t">Job shadowing</span>
+      <span class="d">Entidades de acogida para observar: institutos públicos de FP, universidades e intermediarias, con contacto, encaje técnico y qué falta por confirmar.</span>
+      <span class="n">Buscar entidades →</span>
+    </button>
+  </div>
+</section>
+
+<main class="wrap" id="contenido" hidden>
+  <div class="barra-vista">
+    <button type="button" class="volver" data-ir="inicio">← Inicio</button>
+    <span class="actual" id="vistaActual"></span>
+  </div>
+
+
+  <section id="s1" data-vista="ambas">
+    <h2 id="tituloBusqueda">1 · Buscar</h2>
+    <p class="estado" id="ayudaBusqueda" style="margin-top:0">Elige un perfil (o escribe en español o en inglés) y la web dirá, en cada resultado, qué término ha coincidido y sobre qué dato de la ficha. No se deducen talleres ni técnicas que la fuente no acredite.</p>
+    <div id="wizard" class="wizard">
+      <div class="wz-pasos" role="tablist" aria-label="Pasos">
+        <span class="wz-paso activo" data-wz-paso="1">1 · Modalidad</span>
+        <span class="wz-paso" data-wz-paso="2">2 · Tema y país</span>
+        <span class="wz-paso" data-wz-paso="3">3 · Resultados</span>
+      </div>
+      <div class="wz-cuerpo">
+        <div class="wz-panel" data-wz="1">
+          <p class="wz-preg">¿Qué buscas?</p>
+          <div class="wz-opciones" id="wzModalidad">
+            <button type="button" class="wz-op" data-wz-mod="curso">Curso de formación</button>
+            <button type="button" class="wz-op" data-wz-mod="shadowing">Job shadowing</button>
+            <button type="button" class="wz-op" data-wz-mod="todos">Ambos</button>
+          </div>
+        </div>
+        <div class="wz-panel" data-wz="2" hidden>
+          <p class="wz-preg">¿Sobre qué y dónde?</p>
+          <div class="filtros" style="margin-top:0">
+            <label>Tema<select id="wzTema"><option value="todos">Cualquier tema</option></select></label>
+            <label>País<select id="wzPais"><option value="todos">Cualquier país</option></select></label>
+          </div>
+        </div>
+        <div class="wz-panel" data-wz="3" hidden>
+          <p class="wz-preg">Revisa y busca</p>
+          <p class="estado" id="wzResumen" style="margin-top:0">—</p>
+          <fieldset class="wz-check">
+            <legend>Checklist de documentación</legend>
+            <label><input type="checkbox" data-doc="Carta de acogida o matrícula"> Carta de acogida o matrícula</label>
+            <label><input type="checkbox" data-doc="Seguro y tarjeta sanitaria"> Seguro y tarjeta sanitaria</label>
+            <label><input type="checkbox" data-doc="Mobility Agreement / Learning Agreement"> Mobility Agreement</label>
+            <label><input type="checkbox" data-doc="Presupuesto y justificantes"> Presupuesto y justificantes</label>
+            <label><input type="checkbox" data-doc="Programa y fechas por escrito"> Programa y fechas por escrito</label>
+          </fieldset>
+          <div class="wz-alerta">
+            <p class="wz-preg" style="font-size:15px; margin-top:14px">Avisarme por correo si aparecen novedades</p>
+            <div class="buscador">
+              <input id="wzEmail" type="email" autocomplete="email" placeholder="tu correo electrónico">
+              <button type="button" class="principal" id="wzGuardarAlerta">Guardar aviso</button>
+            </div>
+            <p class="estado" id="wzAlertaEstado" role="status" aria-live="polite" style="margin:8px 0 0"></p>
+            <div id="listaAlertas"></div>
+          </div>
+        </div>
+      </div>
+      <div class="wz-nav">
+        <button type="button" id="wzAtras">Atrás</button>
+        <button type="button" class="principal" id="wzSiguiente">Siguiente</button>
+        <button type="button" class="principal" id="wzBuscar" hidden>Ver resultados</button>
+      </div>
+    </div>
+    <p class="wz-avanzada"><button type="button" id="btnAvanzada">Búsqueda avanzada con filtros</button></p>
+    <div id="busquedaAvanzada" hidden>
+    <div class="comp-chips" id="chipsTemas" aria-label="Temas de curso"></div>
+    <div class="comp-chips" id="chipsCompetencias" aria-label="Perfiles de competencia"></div>
+    <div class="buscador">
+      <div class="campo-busqueda">
+        <input id="q" type="text" autocomplete="off" maxlength="120" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugerenciasAuto" aria-label="Competencia, entidad o término" placeholder="Metrología, CNC, mantenimiento, energía…">
+        <div id="sugerenciasAuto" class="auto-lista" role="listbox" hidden></div>
+      </div>
+      <select id="modalidad" aria-label="Qué quieres encontrar">
+        <option value="todos">Cursos y job shadowing</option>
+        <option value="curso">Cursos de formación</option>
+        <option value="shadowing">Job shadowing</option>
+      </select>
+    </div>
+
+    <button type="button" class="btn-filtros-movil" id="btnFiltros">Filtros</button>
+    <div class="filtros" id="panelFiltros">
+      <label>País<select id="paisBusqueda"><option value="todos">Todos</option></select></label>
+      <label>Idioma<select id="fIdioma">
+        <option value="todos">Todos</option>
+        <option value="es">Español</option>
+        <option value="en">Inglés</option>
+        <option value="fr">Francés</option>
+        <option value="it">Italiano</option>
+        <option value="de">Alemán</option>
+        <option value="pt">Portugués</option>
+        <option value="desconocido">Sin comprobar</option>
+      </select></label>
+      <label>Fechas<select id="fFechas">
+        <option value="todos">Todas</option>
+        <option value="con_fecha">Con edición fechada</option>
+        <option value="sin_fechas">Sin fechas publicadas</option>
+        <option value="sin_verificar">Sin fechas verificadas</option>
+      </select></label>
+      <label>Temporada<select id="fTemporada">
+        <option value="todos">Todas</option>
+        <option value="verano">Verano (jun-ago)</option>
+        <option value="otono">Otoño-invierno (sep-feb)</option>
+        <option value="todo_ano">Todo el año</option>
+      </select></label>
+      <label>Presupuesto<select id="fPresupuesto">
+        <option value="todos">Todos</option>
+        <option value="hasta_tope">Hasta el tope</option>
+        <option value="sobre_tope">Por encima del tope</option>
+        <option value="sin_precio">Sin precio publicado</option>
+      </select></label>
+      <label>Encaje FP<select id="fEncaje">
+        <option value="todos">Todos</option>
+        <option value="alto">Alto</option>
+        <option value="condicionado">Condicionado</option>
+        <option value="bajo">Bajo</option>
+        <option value="desconocido">Sin determinar</option>
+      </select></label>
+      <label>Tope (€)<input id="fTope" type="number" min="0" step="50" value="1500" inputmode="numeric"></label>
+      <label class="soloCursos">Ordenar por<select id="fOrden">
+        <option value="relevancia">Relevancia</option>
+        <option value="precio_asc">Precio: menor a mayor</option>
+        <option value="precio_desc">Precio: mayor a menor</option>
+        <option value="duracion_asc">Duración: más corta</option>
+        <option value="duracion_desc">Duración: más larga</option>
+      </select></label>
+      <label class="soloCursos">Duración<select id="fDuracion">
+        <option value="todas">Todas</option>
+        <option value="1">1 semana</option>
+        <option value="2">2 semanas</option>
+      </select></label>
+    </div>
+    <div class="fila-buscar"><button class="principal" id="btnBuscar">Buscar</button><a id="busquedaWeb" target="_blank" rel="noopener">Búsqueda externa ↗</a><a class="soloShadow" href="https://epale.ec.europa.eu/es/partner-search" target="_blank" rel="noopener">Buscar socios en EPALE ↗</a></div>
+    <label class="casilla"><input id="fDesconocidos" type="checkbox" checked> Incluir resultados con datos desconocidos (idioma, fechas, coste o encaje sin comprobar). Desmárcalo para ver solo lo comprobado.</label>
+    <p class="estado" id="notaPrecio" style="margin-top:0"><b>Sin precio no significa gratis.</b> Un importe sin desglose no es un presupuesto; el total solo se muestra como «conocido e incompleto».</p>
+    </div>
+    <p class="estado" id="estado" role="status" aria-live="polite">Elige un perfil de competencia o escribe un término.</p>
+    <div id="resultados"></div>
+  </section>
+
+  <section id="s2" data-vista="ambas">
+    <h2>2 · Mis seleccionados y comparación (máximo cuatro)</h2>
+    <div class="corta-cab">
+      <p class="estado" style="margin:0">Compara por módulos: estado, tipo de oferta, edición, sede, coste total, contacto y respuesta escrita. La lista y los estados se guardan solo en este navegador.</p>
+      <div class="acciones">
+        <button type="button" id="btnComparar">Comparar lado a lado</button>
+        <button type="button" id="btnExportarPDF">Exportar a PDF</button>
+        <button type="button" id="btnExportarWord">Exportar a Word</button>
+        <button type="button" id="btnBorradorAnexo">Copiar borrador de Anexo II</button>
+        <button type="button" id="btnRevisar">Revisar cambios en Mis seleccionados</button>
+        <button type="button" id="btnVaciarCorta">Vaciar lista</button>
+      </div>
+    </div>
+    <div id="avisos" style="margin-bottom:12px"></div>
+    <div id="listaCorta"></div>
+    <div id="tablaComparar" class="tabla-cmp" hidden></div>
+    <div id="zonaImpresion" hidden></div>
+
+    <details class="calc" id="calcPresu">
+      <summary>Presupuesto de la movilidad</summary>
+      <p class="estado" style="margin:8px 0 12px">Calcula el coste total y compáralo con la beca esperada. Los importes los pones tú: no se guardan en ningún servidor.</p>
+      <div class="calc-grid">
+        <label>Vuelo (ida y vuelta)<input id="cVuelo" type="number" min="0" step="10" value="180"></label>
+        <label>Alojamiento<input id="cAloj" type="number" min="0" step="10" value="420"></label>
+        <label>Manutención<input id="cManut" type="number" min="0" step="10" value="210"></label>
+        <label>Transporte local<input id="cTrans" type="number" min="0" step="5" value="45"></label>
+        <label>Matrícula o gestión<input id="cMatr" type="number" min="0" step="10" value="0"></label>
+        <label>Otros<input id="cOtros" type="number" min="0" step="10" value="0"></label>
+        <label>Beca esperada<input id="cBeca" type="number" min="0" step="10" value="0"></label>
+        <label>Nº de días<input id="cDias" type="number" min="1" step="1" value="7"></label>
+      </div>
+      <div id="calcSalida" class="calc-out" aria-live="polite"></div>
+    </details>
+    <textarea id="borradorAnexo" class="borrador" readonly aria-label="Borrador de Anexo II" style="display:none"></textarea>
+    <p class="estado" id="estadoCorta" role="status" aria-live="polite"></p>
+  </section>
+
+    <div class="tabs" id="tabsEntidades">
+    <button type="button" class="tab activo" data-tab="dir">Directorio con contactos</button>
+    <button type="button" class="tab" data-tab="todas">Todas las entidades <span class="cuenta" id="nTabTodas">—</span></button>
+  </div>
+
+<section id="s5" data-vista="shadowing">
+    <h2>3 · Directorio de entidades de acogida</h2>
+    <p class="estado" style="margin-top:0">Lista corta con contacto directo: tipo, OID, teléfono, correo y web. Para el detalle con fuente y fecha de cada dato, abre «Todas las entidades».</p>
+    <div class="chips" id="filtrosEntidades">
+      <span class="mono">Filtrar</span>
+      <button class="chipE activo" data-tipo="todos">Todos</button>
+      <button class="chipE" data-tipo="instituto">Institutos</button>
+      <button class="chipE" data-tipo="universidad">Universidades</button>
+      <button class="chipE" data-tipo="intermediaria">Intermediarias</button>
+    </div>
+    <div class="chips" id="filtrosPais" style="margin-bottom:16px"></div>
+    <div class="rejilla" id="entidades"></div>
+  </section>
+
+<section id="s3" data-vista="shadowing" hidden>
+    <h2>4 · Todas las entidades</h2>
+    <p class="estado" style="margin-top:0">Misma estructura para todas las fichas y países. Cada dato lleva su fuente y su fecha, o dice «sin comprobar». Una ficha acredita la entidad, no una plaza.</p>
+    <div class="buscador" style="margin-bottom:10px">
+      <input id="qFicha" type="text" autocomplete="off" placeholder="Entidad, ciudad o tipo…">
+      <select id="pFicha" aria-label="País"></select>
+      <select id="tFicha" aria-label="Tipo de entidad">
+        <option value="todos">Tipo: todos</option>
+        <option value="instituto">Institutos y centros de FP</option>
+        <option value="universidad">Universidades</option>
+        <option value="intermediaria">Intermediarias</option>
+        <option value="anuncio">Anuncios</option>
+        <option value="programa">Programas</option>
+        <option value="precedente">Precedentes</option>
+        <option value="normativa">Normativa</option>
+      </select>
+      <select id="sFicha" aria-label="Qué ofrece">
+        <option value="todos">Qué ofrece: todo</option>
+        <option value="cursos">Con cursos</option>
+        <option value="shadowing">Con job shadowing</option>
+        <option value="alumnado">Con alumnado</option>
+        <option value="sin_datos">Sin datos</option>
+      </select>
+      <select id="oFicha" aria-label="Origen">
+        <option value="todos">Origen: todos</option>
+        <option value="dosier">Dosier por país</option>
+        <option value="directorio">Directorio propio</option>
+        <option value="evidencia">Documentos y anuncios</option>
+      </select>
+    </div>
+    <p class="estado" id="estadoFicha" style="margin:0 0 8px"><b id="nFichaFiltro">0</b> fichas mostradas</p>
+    <label class="soloCursos" style="display:flex;align-items:center;gap:8px;margin:0 0 12px"><input type="checkbox" id="fConDirectorio"> Incluir las 21 entidades que ya están en el directorio</label>
+    <p class="estado" id="fichasUnicas" style="margin:0 0 10px">Las 21 entidades del directorio no se repiten aquí. Las fichas de dosier con el mismo nombre y detalle (MCAST, Cork College) son departamentos distintos y se conservan.</p>
+    <div id="listaFichas"></div>
+  </section>
+
+  <section id="s6" data-vista="cursos">
+    <h2>4 · Organizadoras e intermediarias de cursos</h2>
+    <p class="estado" style="margin-top:0">Ordenadas por país y nombre. Las <b>organizadoras</b> imparten el curso; las <b>intermediarias</b> lo gestionan y además pueden ofrecer job shadowing o alumnado. Los institutos y universidades acogen pero no venden cursos. Las que tienen catálogo consultable aparecen en la búsqueda en vivo; el resto abre su web o su buscador propio.</p>
+    <div class="buscador" style="margin-bottom:8px">
+      <input id="qFuente" type="text" autocomplete="off" placeholder="Nombre o país…">
+      <select id="pFuente" aria-label="País de la organizadora"></select>
+      <select id="tFuente" aria-label="Tipo">
+        <option value="todos">Tipo: todos</option>
+        <option value="organizadora">Organizadoras (dan el curso)</option>
+        <option value="intermediaria">Intermediarias (lo gestionan)</option>
+      </select>
+      <select id="sFuente" aria-label="Qué ofrece">
+        <option value="todos">Qué ofrece: todo</option>
+        <option value="cursos">Con cursos</option>
+        <option value="sin_datos">Sin datos</option>
+      </select>
+    </div>
+    <p class="estado" id="estadoFuente" style="margin:0 0 8px"><b id="nFuenteFiltro">0</b> organizadoras · ordenadas por país y nombre</p>
+    <div id="listaFuentes"></div>
+  </section>
+
+  <section id="s10" data-vista="ambas">
+    <h2>Mapa por país</h2>
+    <p class="estado" style="margin-top:0">Entidades por país. Pulsa un país para ver sus fichas. Si el mapa no carga, usa la lista de países.</p>
+    <div class="mapa-caja">
+      <div id="mapa"></div>
+      <aside id="panelMapa" class="panel-mapa"><p class="estado">Elige un país en el mapa.</p></aside>
+    </div>
+    <div id="listaPaisesMapa" class="paises-mapa"></div>
+  </section>
+
+  <section id="s7" data-vista="cursos">
+    <h2>5 · Cursos del listado del centro</h2>
+    <p class="estado" style="margin-top:0">Los cursos recogidos en la hoja del centro y en el folleto 2027 de Twin, con organizadora, país, duración y precio cuando está publicado. Se pueden filtrar por texto y por país.</p>
+    <div class="buscador" style="margin-bottom:10px">
+      <input id="qHoja" type="text" autocomplete="off" placeholder="Curso u organizadora…">
+      <select id="pHoja" aria-label="País"></select>
+    </div>
+    <p class="estado" id="estadoHoja" style="margin:0 0 8px"><b id="nHojaFiltro">0</b> cursos mostrados</p>
+    <div id="listaHoja"></div>
+  </section>
+
+  <section id="s9" data-vista="shadowing">
+    <h2>5 · Buscar socios en la plataforma europea</h2>
+    <p class="estado" style="margin-top:0">Genera la búsqueda con tus criterios y la abre en la plataforma oficial. Desde aquí no se pueden leer los resultados: ESEP responde 403 a las consultas automáticas, así que el anuncio se revisa allí.</p>
+    <div class="buscador" style="margin-bottom:10px">
+      <input id="socTema" type="text" autocomplete="off" maxlength="80" placeholder="Tema: mecanizado, soldadura, CNC…">
+      <select id="socPais" aria-label="País"></select>
+      <select id="socTipo" aria-label="Tipo de anuncio">
+        <option value="busco">Busco socio</option>
+        <option value="ofrezco">Ofrezco acogida</option>
+        <option value="todas">Cualquier anuncio</option>
+      </select>
+      <button type="button" class="principal" id="btnSocios">Generar búsqueda</button>
+    </div>
+    <div id="enlacesSocios"></div>
+    <div class="chips" id="atajosSocios" style="margin-top:12px"></div>
+  </section>
+
+  <section id="s8" data-vista="ambas">
+    <h2>6 · Portales oficiales y recursos</h2>
+    <p class="estado" style="margin-top:0">Enlaces de la Comisión, agencias nacionales y plataformas europeas.</p>
+    <div class="buscador" style="margin-bottom:12px">
+      <input id="qPort" type="text" autocomplete="off" placeholder="Nombre o utilidad…">
+      <select id="gPort" aria-label="Grupo"></select>
+    </div>
+    <div id="listaPort"></div>
+  </section>
+
+<div class="sheet-fondo" id="sheetFondo" hidden></div>
+</main>
+
+<footer class="wrap">
+  <p id="pieVersion">· Buscador Erasmus+ FP</p>
+</footer>
+
+<script src="assets/datos.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/shim.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
