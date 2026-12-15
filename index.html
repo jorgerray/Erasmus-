@@ -5,6 +5,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buscador Erasmus+ FP · Cursos y Job Shadowing</title>
+<meta name="theme-color" content="#13379e">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Buscador Erasmus+ FP · Cursos y Job Shadowing">
+<meta property="og:description" content="Cursos de formación y entidades de acogida para job shadowing Erasmus+, para profesorado de Formación Profesional.">
+<meta property="og:image" content="https://jorgerray.github.io/Erasmus-/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root{
     --fondo:#fafaf8; --tinta:#0e0e0e; --gris:#6b6b64; --linea:#dcdad2;
@@ -61,6 +72,9 @@
 
   header{border-bottom:1px solid var(--linea); background:var(--superficie)}
   .top{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; padding:28px 0 20px}
+  .marca{display:flex; align-items:flex-start; gap:14px}
+  .logo{flex:0 0 auto; width:44px; height:44px; border-radius:11px; display:block}
+  @media(max-width:640px){ .marca{gap:10px} .logo{width:38px; height:38px; border-radius:9px} }
   h1{margin:0; font-size:clamp(26px,4vw,40px); line-height:1.05; letter-spacing:-.02em; font-weight:800}
   h1 span{color:var(--gris); font-weight:400}
   .sub{margin:8px 0 0; color:var(--gris); max-width:62ch; font-size:14px}
@@ -491,9 +505,12 @@
 
 <header>
   <div class="wrap top">
-    <div>
+    <div class="marca">
+      <svg class="logo" viewBox="0 0 64 64" width="44" height="44" role="img" aria-label="Erasmus+"><rect width="64" height="64" rx="15" fill="#13379e"/><rect x="9.00" y="17.40" width="6.00" height="29.20" fill="#ffffff"/><rect x="9.00" y="17.40" width="23.00" height="6.00" fill="#ffffff"/><rect x="9.00" y="29.00" width="19.00" height="6.00" fill="#ffffff"/><rect x="9.00" y="40.60" width="23.00" height="6.00" fill="#ffffff"/><rect x="40.00" y="22.00" width="6.00" height="20.00" fill="#ffc247"/><rect x="33.00" y="29.00" width="20.00" height="6.00" fill="#ffc247"/></svg>
+      <div>
       <h1>Buscador Erasmus+<br><span>cursos y job shadowing</span></h1>
       <p class="sub">Consulta en vivo de cursos de formación, catálogos y entidades de acogida: universidades, institutos públicos de FP y empresas intermediarias.</p>
+      </div>
     </div>
     <div class="cabecera-derecha">
     <button id="btnTema" type="button" aria-pressed="false" title="Cambiar entre tema claro y oscuro">
