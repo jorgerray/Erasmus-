@@ -1,0 +1,109 @@
+{
+ "fecha": "2026-12-15",
+ "fuentes": [
+  {
+   "id": "erasmuslearn",
+   "estado": "ok",
+   "vistos": 0,
+   "nuevos": 0
+  },
+  {
+   "id": "buinho",
+   "estado": "bloqueado",
+   "vistos": 0,
+   "nuevos": 0
+  },
+  {
+   "id": "learning",
+   "estado": "ok",
+   "vistos": 14,
+   "nuevos": 14
+  },
+  {
+   "id": "cultivating",
+   "estado": "ok",
+   "vistos": 2,
+   "nuevos": 0
+  },
+  {
+   "id": "croatia",
+   "estado": "ok",
+   "vistos": 38,
+   "nuevos": 9
+  },
+  {
+   "id": "pms",
+   "estado": "ok",
+   "vistos": 3,
+   "nuevos": 1
+  },
+  {
+   "id": "ntredu",
+   "estado": "ok",
+   "vistos": 2,
+   "nuevos": 0
+  },
+  {
+   "id": "englishmatters",
+   "estado": "ok",
+   "vistos": 0,
+   "nuevos": 0
+  },
+  {
+   "id": "futurelearning",
+   "estado": "ok",
+   "vistos": 25,
+   "nuevos": 1
+  },
+  {
+   "id": "azureducation",
+   "estado": "ok",
+   "vistos": 0,
+   "nuevos": 0
+  },
+  {
+   "id": "frenchnormandy",
+   "estado": "ok",
+   "vistos": 6,
+   "nuevos": 0
+  },
+  {
+   "id": "atlas",
+   "estado": "ok",
+   "vistos": 17,
+   "nuevos": 17
+  },
+  {
+   "id": "lyonbleu",
+   "estado": "bloqueado",
+   "vistos": 0,
+   "nuevos": 0
+  },
+  {
+   "id": "erasmusireland",
+   "estado": "ok",
+   "vistos": 19,
+   "nuevos": 19
+  },
+  {
+   "id": "edustay",
+   "estado": "ok",
+   "vistos": 6,
+   "nuevos": 6
+  },
+  {
+   "id": "iberico",
+   "estado": "ok",
+   "vistos": 1,
+   "nuevos": 0
+  },
+  {
+   "id": "idec",
+   "estado": "ok",
+   "vistos": 0,
+   "nuevos": 0
+  }
+ ],
+ "nuevos": 67,
+ "yaConocidos": 56
+}
