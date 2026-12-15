@@ -105,8 +105,11 @@ const HTML = `<!doctype html><html lang="es"><body style="margin:0;padding:24px;
   </div>
 </div></body></html>`;
 
-const usuario = process.env.MAIL_USER || '';
-const clave = process.env.MAIL_PASS || '';
+// Google muestra la contraseña de aplicación en cuatro grupos de cuatro
+// caracteres ("abcd efgh ijkl mnop") y los espacios son decorativos: si se
+// pegan tal cual, AUTH LOGIN falla. Se limpian aquí, no en el secreto.
+const usuario = (process.env.MAIL_USER || '').trim();
+const clave = (process.env.MAIL_PASS || '').replace(/\s+/g, '');
 const destino = (process.env.MAIL_TO || 'jrgmartn@gmail.com').split(',').map(s => s.trim()).filter(Boolean);
 
 const estado = { fecha: new Date().toISOString(), nuevos: nuevos.length, pendientes: pendientes.length, enviado: false };
