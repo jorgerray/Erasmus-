@@ -2,33 +2,86 @@ name: Actualizar catálogo y enlaces
 
 on:
   schedule:
+    # El rastreo sigue siendo diario: mantiene fresca la cola de revisión y
+    # comprueba los enlaces cada día.
     - cron: '0 5 * * *'   # cada día a las 05:00 UTC
   workflow_dispatch:
+  # Cuando publicas aprobados desde la web, se reconstruye solo.
+  push:
+    paths:
+      - 'aprobados.json'
 
 permissions:
   contents: write
 
 jobs:
   actualizar:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
+    env:
+      # Sin estos secretos el paso del correo se salta y el resto sigue igual.
+      MAIL_USER: ${{ secrets.MAIL_USER }}
+      MAIL_PASS: ${{ secrets.MAIL_PASS }}
+      MAIL_TO: ${{ secrets.MAIL_TO }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+
       - name: Comprobar enlaces y detectar cursos nuevos
         run: node scripts/actualizar.mjs
         env:
           TOPE_NUEVOS: '120'
+
+      # Catálogo consolidado: descarga los cursos de las webs con API para que
+      # la búsqueda tenga todo el catálogo y no solo la hoja del centro.
+      - name: Descargar catálogo en vivo
+        run: node scripts/catalogo.mjs
+        env:
+          TOPE_CATALOGO: '700'
+
+      - name: Rastrear cursos nuevos (cola de revisión)
+        run: node scripts/rastreador.mjs
+
+      # Entidades candidatas: organizadoras, institutos, universidades e
+      # intermediarias que aparecen en páginas que ya conocemos. No publica.
+      - name: Rastrear entidades candidatas
+        run: node scripts/candidatas.mjs
+        env:
+          MAX_CURSOS: '20'
+          MAX_SOCIOS: '10'
+
+      - name: Publicar los cursos aprobados
+        run: node scripts/publicar-aprobados.mjs
+
+      # Resumen semanal: solo los lunes (o si lo lanzas a mano).
+      - name: Resumen semanal por correo
+        # Solo hace falta que haya credenciales; el día se decide dentro.
+        if: env.MAIL_USER != ''
+        run: |
+          echo "Correo configurado; hoy es $(date -u +%A)."
+          if [ "$(date -u +%u)" = "1" ] || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            node scripts/resumen-semanal.mjs
+          else
+            echo "Hoy no es lunes: no se envía resumen."
+          fi
+
       - name: Guardar cambios
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add assets/datos.js estado-actualizacion.json
-            git commit -m "Catálogo y enlaces actualizados ($(date -u +%F))"
-            git push
+            # Solo se añaden los archivos que existen: si falta alguno, el paso no falla.
+            for f in assets/datos.js assets/revisar.js assets/aprobados.js revisar.json descartados.json rastreo-informe.json estado-actualizacion.json estado-correo.json candidatas.json candidatas-informe.json catalogo.json catalogo-informe.json; do
+              [ -e "$f" ] && git add "$f"
+            done
+            if git diff --cached --quiet; then
+              echo "Sin cambios que confirmar"
+            else
+              git commit -m "Catálogo y enlaces actualizados ($(date -u +%F))"
+              git push
+            fi
           else
             echo "Sin cambios"
           fi
-
