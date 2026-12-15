@@ -1,0 +1,120 @@
+{
+ "fecha": "2026-12-15",
+ "fuentes": [
+  {
+   "id": "erasmuslearn",
+   "nombre": "ErasmusLearn",
+   "hallados": 69,
+   "guardados": 27
+  },
+  {
+   "id": "buinho",
+   "nombre": "Buinho Education",
+   "hallados": 0,
+   "guardados": 0
+  },
+  {
+   "id": "euneos",
+   "nombre": "Euneos",
+   "hallados": 166,
+   "guardados": 71
+  },
+  {
+   "id": "cultivating",
+   "nombre": "Cultivating Futures",
+   "hallados": 125,
+   "guardados": 8
+  },
+  {
+   "id": "projectland",
+   "nombre": "Project Land",
+   "hallados": 0,
+   "guardados": 0
+  },
+  {
+   "id": "croatia",
+   "nombre": "Erasmus Courses Croatia",
+   "hallados": 171,
+   "guardados": 89
+  },
+  {
+   "id": "tti",
+   "nombre": "Teacher Training Ireland",
+   "hallados": 0,
+   "guardados": 0
+  },
+  {
+   "id": "pms",
+   "nombre": "PMS Erasmus Plus",
+   "hallados": 66,
+   "guardados": 12
+  },
+  {
+   "id": "ntredu",
+   "nombre": "New Teaching Resources (NTR)",
+   "hallados": 31,
+   "guardados": 2
+  },
+  {
+   "id": "etimalta",
+   "nombre": "ETI Malta",
+   "hallados": 0,
+   "guardados": 0
+  },
+  {
+   "id": "englishmatters",
+   "nombre": "English Matters",
+   "hallados": 75,
+   "guardados": 31
+  },
+  {
+   "id": "itc",
+   "nombre": "ITC International",
+   "hallados": 0,
+   "guardados": 0
+  },
+  {
+   "id": "ela",
+   "nombre": "ELA · Erasmus Training Courses",
+   "hallados": 0,
+   "guardados": 0
+  },
+  {
+   "id": "learninstitute",
+   "nombre": "LEARN Institute",
+   "hallados": 0,
+   "guardados": 0
+  },
+  {
+   "id": "teachersrise",
+   "nombre": "Teachersrise",
+   "hallados": 95,
+   "guardados": 9
+  },
+  {
+   "id": "futurelearning",
+   "nombre": "Future Learning",
+   "hallados": 124,
+   "guardados": 50
+  },
+  {
+   "id": "azureducation",
+   "nombre": "Azur Education",
+   "hallados": 85,
+   "guardados": 4
+  },
+  {
+   "id": "frenchnormandy",
+   "nombre": "French in Normandy · IH",
+   "hallados": 279,
+   "guardados": 25
+  },
+  {
+   "id": "clic",
+   "nombre": "CLIC International House",
+   "hallados": 0,
+   "guardados": 0
+  }
+ ],
+ "total": 328
+}

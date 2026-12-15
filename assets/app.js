@@ -206,7 +206,7 @@
     var q = $('q') ? $('q').value.trim() : '';
     var consulta = ['Erasmus+ KA122 VET', 'job shadowing', q, destinos[pais] || (pais !== 'todos' ? pais : '')].filter(Boolean).join(' ');
     el.href = 'https://www.google.com/search?q=' + encodeURIComponent(consulta);
-    el.textContent = 'Búsqueda externa (no es un catálogo validado) ↗';
+    el.textContent = 'Búsqueda en internet ↗';
   }
 
   function filtros() {
@@ -232,10 +232,10 @@
     var q = $('q').value.trim();
     var activas = Object.keys(estado.activas);
     var temasOn = Object.keys(estado.temas).filter(function (k) { return estado.temas[k]; });
-    if (q.length < 2 && !activas.length && !temasOn.length) {
-      $('estado').textContent = (estado.vista === 'cursos')
-        ? 'Escribe al menos dos caracteres o elige un tema.'
-        : 'Escribe al menos dos caracteres o marca un perfil de competencia.';
+    // Se puede buscar solo con país (o sin nada): devuelve el catálogo filtrado.
+    var hayFiltro = ($('paisBusqueda') && $('paisBusqueda').value !== 'todos');
+    if (q.length === 1 && !activas.length && !temasOn.length && !hayFiltro) {
+      $('estado').textContent = 'Escribe al menos dos caracteres, elige un tema o un país.';
       return;
     }
     var turno = ++estado.ultimaBusqueda;
@@ -246,7 +246,24 @@
     llamar(fn, [q, filtros()], function (r) {
       if (turno !== estado.ultimaBusqueda) return;
       $('btnBuscar').disabled = false;
-      if (enCursos) { pintarCursos(r); return; }
+      if (enCursos) {
+        // Si el motor devuelve poco, se completa con la búsqueda textual sobre
+        // todo el catálogo: es lo que encuentra los cursos en inglés.
+        var qq = ($('q') && $('q').value) || '';
+        if (qq && (r.hits || []).length < 5) {
+          var locales = busquedaLocalCursos(qq);
+          var vistos = {};
+          (r.hits || []).forEach(function (h) { vistos[normTxt(h.titulo)] = true; });
+          var extra = locales.filter(function (h) { return !vistos[normTxt(h.titulo)]; });
+          if (extra.length) {
+            r.hits = (r.hits || []).concat(extra);
+            r.total = r.hits.length;
+            r.aviso = '';
+          }
+        }
+        pintarCursos(r);
+        return;
+      }
       pintarResultados(r);
       return;
     }, function () {
@@ -287,6 +304,67 @@
   }
 
 
+  // Sinónimos español → inglés: los catálogos Erasmus+ están casi todos en
+  // inglés, así que buscar "soldadura" o "inteligencia artificial" a secas no
+  // encontraba sus cursos. Se aplican solo a la búsqueda textual local.
+  var SINONIMOS = {
+    'inteligencia artificial': ['artificial intelligence', ' ai ', 'ai ', 'machine learning'],
+    'ia': ['artificial intelligence', ' ai '],
+    'soldadura': ['weld', 'soldering'],
+    'mecanizado': ['machining', 'cnc', 'machine tool'],
+    'metrologia': ['metrolog', 'dimension', 'measurement'],
+    'mantenimiento': ['maintenance', 'maintaining'],
+    'energia': ['energy', 'renewable', 'solar'],
+    'robotica': ['robot'],
+    'impresion 3d': ['3d print', '3d printing', 'additive'],
+    'automatizacion': ['automat', 'plc'],
+    'fabricacion': ['manufactur', 'fabrication'],
+    'digital': ['digital', 'ict', 'technology'],
+    'inclusion': ['inclus', 'diversity', 'special needs'],
+    'idiomas': ['english', 'language', 'clil'],
+    'metodologias': ['methodolog', 'project based', 'pbl', 'flipped'],
+    'sostenibilidad': ['sustainab', 'climate', 'environment'],
+    'clil': ['clil', 'aicle'],
+    'bienestar': ['wellbeing', 'well-being', 'mindful']
+  };
+
+  function terminosBusqueda(q) {
+    var n = normTxt(q).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!n) return [];
+    var out = [n];
+    Object.keys(SINONIMOS).forEach(function (k) {
+      if (n.indexOf(k) !== -1) out = out.concat(SINONIMOS[k]);
+    });
+    // Palabras sueltas de más de 3 letras, para búsquedas compuestas.
+    n.split(' ').forEach(function (w) { if (w.length > 3) out.push(w); });
+    return out.filter(function (x, i, a) { return a.indexOf(x) === i; });
+  }
+
+  /** Busca en el catálogo completo (hoja + catálogo consolidado) por texto. */
+  function busquedaLocalCursos(q) {
+    var hoja = (window.DATA && window.DATA.HOJA) || [];
+    var terminos = terminosBusqueda(q);
+    if (!terminos.length) return [];
+    var out = [];
+    hoja.forEach(function (c) {
+      var heno = normTxt((c.t || '') + ' ' + (c.o || '') + ' ' + (c.d || '') + ' ' + (c.pr || ''));
+      var cual = null;
+      for (var i = 0; i < terminos.length; i++) {
+        if (heno.indexOf(terminos[i]) !== -1) { cual = terminos[i]; break; }
+      }
+      if (!cual) return;
+      out.push({
+        titulo: c.t, organizadora: c.o, pais: c.p, ciudad: c.c, url: c.u,
+        duracion: c.d, precio: c.pr, coincide: 'título'
+      });
+    });
+    return out;
+  }
+
+  function normTxt(t) {
+    return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
   function pintarCursos(r) {
     var hits = r.hits || [];
     $('estado').textContent = hits.length
@@ -294,7 +372,34 @@
         (r.temas && r.temas.length ? ' Filtrado por tema.' : '')
       : (r.aviso || 'Ningún curso coincide.');
     if (!hits.length) {
+      // Sin resultados: decimos qué sí hay, en vez de dejar al usuario a ciegas.
+      var temas = [
+        ['inteligencia artificial', 'inteligencia artificial'],
+        ['CLIL', 'CLIL'],
+        ['metodologías activas', 'metodolog'],
+        ['inclusión', 'inclu'],
+        ['competencia digital', 'digital'],
+        ['sostenibilidad', 'sostenib'],
+        ['robótica y STEAM', 'robot'],
+        ['idiomas', 'english']
+      ];
+      var hoja = (window.DATA && window.DATA.HOJA) || [];
+      var disponibles = temas.map(function (t) {
+        var n = hoja.filter(function (c) { return normTxt((c.t || '') + ' ' + (c.d || '')).indexOf(t[1]) !== -1; }).length;
+        return { etiqueta: t[0], n: n };
+      }).filter(function (t) { return t.n > 0; });
+
       $('resultados').innerHTML = '<div class="vacio">' + esc(r.aviso || 'Sin coincidencias.') +
+        (disponibles.length
+          ? '<div style="margin-top:12px"><b>Temas que sí tienen cursos en el catálogo:</b>' +
+            '<div class="chips" style="margin-top:8px">' +
+            disponibles.map(function (t) {
+              return '<button type="button" class="chip" data-tema-c="' + esc(t.etiqueta) + '">' + esc(t.etiqueta) + ' · ' + t.n + '</button>';
+            }).join('') + '</div></div>'
+          : '') +
+        '<p style="margin:12px 0 0"><b>Los catálogos de formación docente no incluyen mecanizado, CNC ni soldadura.</b> ' +
+        'Esos contenidos se encuentran en el <b>job shadowing</b> de institutos de FP y empresas, no en cursos Erasmus+ de profesorado. ' +
+        '<a href="#/shadowing" data-ir="shadowing">Ver entidades de acogida</a>.</p>' +
         ' <a href="' + esc(($('busquedaWeb') && $('busquedaWeb').href) || '#') + '" target="_blank" rel="noopener">Buscar en internet ↗</a></div>';
       return;
     }
@@ -311,6 +416,13 @@
         '</article>';
     }).join('');
   }
+
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-tema-c]') : null;
+    if (!b) return;
+    if ($('q')) $('q').value = b.getAttribute('data-tema-c');
+    if ($('btnBuscar')) $('btnBuscar').click();
+  });
 
   function pintarResultados(r) {
     var hits = r.hits || [];
@@ -385,11 +497,16 @@
     }).join('');
     var beca = Number(($('cBeca') && $('cBeca').value) || 0);
     var dias = Math.max(1, Number(($('cDias') && $('cDias').value) || 1));
-    var saldo = beca - total;
+    // Se reserva un 20 % de la beca como margen de seguridad.
+    var disponible = Math.round(beca * 0.8);
+    var margen = beca - disponible;
+    var saldo = disponible - total;
     var dia = total / dias;
     salida.innerHTML = '<table>' + filas +
       '<tr><td class="tot">Coste total</td><td class="tot">' + euros(total) + '</td></tr>' +
       '<tr><td>Beca esperada</td><td>' + euros(beca) + '</td></tr>' +
+      '<tr><td>Margen de seguridad (20 %)</td><td>' + euros(margen) + '</td></tr>' +
+      '<tr><td class="tot">Presupuesto disponible</td><td class="tot">' + euros(disponible) + '</td></tr>' +
       '<tr><td class="tot">Saldo</td><td class="tot ' + (saldo >= 0 ? 'pos' : 'neg') + '">' +
         (saldo >= 0 ? '+' : '−') + euros(Math.abs(saldo)) + '</td></tr>' +
       '<tr><td>Coste por día (' + dias + ')</td><td>' + euros(dia) + '</td></tr>' +
@@ -498,7 +615,7 @@
     var l = corta();
     var est = estados();
     if (!l.length) {
-      caja.innerHTML = '<div class="vacio">Aún no has añadido fichas. Usa «Añadir a la lista corta» en los resultados o en las fichas.</div>';
+      caja.innerHTML = '<div class="vacio">Aún no has añadido fichas. </div>';
       return;
     }
     caja.innerHTML = '<div class="corta">' + l.map(function (id) {
@@ -566,7 +683,7 @@
 
   function irWzPaso(n) {
     var w = wzEstado();
-    w.paso = Math.min(3, Math.max(1, n));
+    w.paso = Math.min(2, Math.max(1, n));
     var paneles = document.querySelectorAll('[data-wz]');
     for (var i = 0; i < paneles.length; i++) {
       paneles[i].hidden = Number(paneles[i].getAttribute('data-wz')) !== w.paso;
@@ -578,16 +695,14 @@
       pasos[j].classList.toggle('hecho', k < w.paso);
     }
     if ($('wzAtras')) $('wzAtras').hidden = w.paso === 1;
-    if ($('wzSiguiente')) $('wzSiguiente').hidden = w.paso === 3;
-    if ($('wzBuscar')) $('wzBuscar').hidden = w.paso !== 3;
-    if (w.paso === 3) {
-      var m = { curso: 'Cursos de formación', shadowing: 'Job shadowing', todos: 'Cursos y job shadowing' }[w.modalidad] || 'Todo';
-      var tema = $('wzTema');
-      var et = tema && tema.value !== 'todos' ? tema.options[tema.selectedIndex].text : 'cualquier tema';
-      var pais = $('wzPais');
-      var ep = pais && pais.value !== 'todos' ? pais.value : 'cualquier país';
-      if ($('wzResumen')) $('wzResumen').textContent = m + ' · ' + et + ' · ' + ep;
-    }
+    if ($('wzSiguiente')) $('wzSiguiente').hidden = w.paso >= 2;
+    if ($('wzBuscar')) $('wzBuscar').hidden = w.paso !== 2;
+    var m = { curso: 'Cursos de formación', shadowing: 'Job shadowing', todos: 'Cursos y job shadowing' }[w.modalidad] || 'Todo';
+    var tema = $('wzTema');
+    var et = tema && tema.value !== 'todos' ? tema.options[tema.selectedIndex].text : 'cualquier tema';
+    var pais = $('wzPais');
+    var ep = pais && pais.value !== 'todos' ? pais.value : 'cualquier país';
+    if ($('wzResumen')) $('wzResumen').textContent = m + ' · ' + et + ' · ' + ep;
   }
 
   function pintarDocs() {
@@ -1222,7 +1337,7 @@
       return '<span class="resultado">' +
         '<span class="titulo">' + esc(f.nombre) + '</span>' +
         '<span class="meta">' + badgeTipo(f.tipo) + ' ' + esc(f.pais) +
-          ' · <span class="servicio">' + esc(f.ofrece ? etiquetaServicio(f.ofrece) : 'sin datos de servicio') + '</span></span>' +
+          (f.ofrece && f.ofrece !== 'cursos' ? ' · <span class="servicio">' + esc(etiquetaServicio(f.ofrece)) + '</span>' : '') + '</span>' +
         '<span class="abrir">' + enlace(f.web, 'Abrir su web') + '</span></span>';
     }).join('') : '<div class="vacio">Ninguna organizadora coincide con ese filtro.</div>';
   }
@@ -1314,6 +1429,744 @@
     sel.innerHTML = '<option value="todos">País: todos</option>' + (paises || []).map(function (p) {
       return '<option value="' + esc(p) + '">' + esc(p) + '</option>';
     }).join('');
+  }
+
+
+  // ------------------------------------------------ Rastreador · cola de revisión
+  var CLAVE_COLA = 'erasmus-cola-v1';
+
+  var CLAVE_DESC = 'erasmus-descartados';
+
+  /** Firma estable de un pendiente: título normalizado + fuente. */
+  function clavePendiente(p) {
+    return normaliza((p.titulo || '') + '|' + (p.fuente || ''));
+  }
+
+  function descartados() {
+    var locales = leer(CLAVE_DESC, []) || [];
+    var repo = (window.DESCARTADOS && window.DESCARTADOS.lista) || [];
+    var vetados = {};
+    (leer('erasmus-recuperados', []) || []).forEach(function (k) { vetados[k] = true; });
+    var vistos = {}, lista = [];
+    repo.concat(locales).forEach(function (d) {
+      var k = clavePendiente(d);
+      if (vistos[k] || vetados[k]) return;
+      vistos[k] = true;
+      lista.push(d);
+    });
+    return lista;
+  }
+
+  function clavesDescartadas() {
+    var set = {};
+    descartados().forEach(function (d) { set[clavePendiente(d)] = true; });
+    return set;
+  }
+
+  function cola() {
+    var c = leer(CLAVE_COLA, null);
+    if (!c || !c.pendientes) {
+      c = { pendientes: (window.REVISAR && window.REVISAR.pendientes) || [] };
+    }
+    // Un descarte es definitivo: se aplica también a lo que trae el rastreador.
+    var no = clavesDescartadas();
+    (leer('erasmus-recuperados', []) || []).forEach(function (k) { delete no[k]; });
+    var antes = c.pendientes.length;
+    c.pendientes = c.pendientes.filter(function (p) { return !no[clavePendiente(p)]; });
+    if (c.pendientes.length !== antes) guardar(CLAVE_COLA, c);
+    return c;
+  }
+
+  function guardarCola(c) { guardar(CLAVE_COLA, c); }
+
+  function revisaFiltrada(c) {
+    c = c || cola();
+    var q = normaliza(($('qRevisa') && $('qRevisa').value) || '');
+    var f = ($('fRevisaFuente') && $('fRevisaFuente').value) || 'todas';
+    return c.pendientes.filter(function (p) {
+      if (f !== 'todas' && p.fuente !== f) return false;
+      if (!q) return true;
+      return normaliza(p.titulo + ' ' + p.fuente).indexOf(q) !== -1;
+    });
+  }
+
+  function pintarRevisa() {
+    if ($('nTabPend')) $('nTabPend').textContent = cola().pendientes.length;
+    var caja = $('listaRevisa');
+    if (!caja) return;
+    var c = cola();
+    if ($('nPendientes')) $('nPendientes').textContent = c.pendientes.length;
+    if ($('revisaFecha')) {
+      var f = (window.REVISAR && window.REVISAR.fecha) || '';
+      $('revisaFecha').textContent = f ? new Date(f + 'T00:00:00').toLocaleDateString('es-ES') : '—';
+    }
+    var sel = $('fRevisaFuente');
+    if (sel && !sel.options.length) {
+      var fuentes = {};
+      c.pendientes.forEach(function (p) { fuentes[p.fuente] = true; });
+      sel.innerHTML = '<option value="todas">Fuente: todas</option>' +
+        Object.keys(fuentes).sort().map(function (f) {
+          return '<option value="' + esc(f) + '">' + esc(f) + '</option>';
+        }).join('');
+    }
+    var lista = revisaFiltrada(c);
+    if (!lista.length) {
+      caja.innerHTML = '<div class="vacio">' + (c.pendientes.length
+        ? 'Ningún pendiente con ese filtro.'
+        : 'No hay novedades pendientes. El rastreador las irá añadiendo cada día.') + '</div>';
+      return;
+    }
+    caja.innerHTML = lista.map(function (p, i) {
+      var idx = c.pendientes.indexOf(p);
+      return '<article class="rev" data-idx="' + idx + '">' +
+        '<div class="rev-cab"><span class="titulo">' + esc(p.titulo) + '</span></div>' +
+        '<div class="rev-meta"><span class="badge b-servicio">' + esc(p.fuente) + '</span>' +
+          (p.pais ? ' <span class="mono">' + esc(p.pais) + '</span>' : '') +
+          ' <span class="mono">detectado ' + esc(p.detectado || '') + '</span></div>' +
+        '<div class="rev-acc">' +
+          '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">Ver en su web ↗</a>' +
+          '<button type="button" data-aprobar="' + idx + '">Añadir al catálogo</button>' +
+          '<button type="button" class="sec" data-descartar="' + idx + '">Descartar</button>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  function aprobarPendiente(i) {
+    var c = cola();
+    var p = c.pendientes[i];
+    if (!p) return;
+    c.pendientes.splice(i, 1);
+    guardarCola(c);
+    var aprobados = leer('erasmus-aprobados', []) || [];
+    aprobados.push({ titulo: p.titulo, url: p.url, organizadora: p.fuente, pais: p.pais, aprobado: new Date().toISOString().slice(0, 10) });
+    guardar('erasmus-aprobados', aprobados);
+    pintarRevisa();
+    pintarDescartadas();
+    pintarAprobados();
+    if ($('revisaEstado')) $('revisaEstado').insertAdjacentHTML('afterbegin', '<span class="ok-txt">Añadido: ' + esc(p.titulo) + '</span> ');
+  }
+
+  function descartarPendiente(i) {
+    var c = cola();
+    if (!c.pendientes[i]) return;
+    var p = c.pendientes.splice(i, 1)[0];
+    guardarCola(c);
+    var d = descartados();
+    var k = clavePendiente(p);
+    if (!d.some(function (x) { return clavePendiente(x) === k; })) {
+      d.push({ titulo: p.titulo, url: p.url, fuente: p.fuente, descartado: new Date().toISOString().slice(0, 10) });
+      guardar(CLAVE_DESC, d);
+    }
+    pintarRevisa();
+    pintarDescartadas();
+  }
+
+
+  // ------------------------------------- Pestaña de descartadas
+  /** Deshace un descarte: vuelve a la cola de pendientes. */
+  function recuperarDescarte(titulo, sinPublicar) {
+    var k = normaliza(titulo || '');
+    var repo = (window.DESCARTADOS && window.DESCARTADOS.lista) || [];
+    var locales = leer(CLAVE_DESC, []) || [];
+    var todos = repo.concat(locales);
+    var original = null;
+    todos.forEach(function (d) { if (!original && normaliza(d.titulo) === k) original = d; });
+    if (!original) return;
+    var kFull = clavePendiente(original);
+
+    // 1) Fuera de los descartes locales
+    var quedan = locales.filter(function (d) { return normaliza(d.titulo) !== k; });
+    guardar(CLAVE_DESC, quedan);
+
+    // 2) Si venía del repositorio, se veta en local para que no reaparezca
+    if (repo.some(function (d) { return normaliza(d.titulo) === k; })) {
+      var r = leer('erasmus-recuperados', []) || [];
+      if (r.indexOf(kFull) === -1) { r.push(kFull); guardar('erasmus-recuperados', r); }
+    }
+
+    // 3) Vuelve a la cola de pendientes
+    var c = cola();
+    if (!c.pendientes.some(function (p) { return clavePendiente(p) === kFull || normaliza(p.titulo) === k; })) {
+      c.pendientes.unshift({
+        titulo: original.titulo, url: original.url || '',
+        fuente: original.fuente || '', pais: original.pais || '',
+        detectado: original.descartado || '', estado: 'pendiente',
+        motivo: 'Recuperado de descartadas'
+      });
+      guardarCola(c);
+    }
+    pintarRevisa();
+    pintarDescartadas();
+    if (!sinPublicar) return propagarVeto();
+  }
+
+  function recuperarTodosLosDescartes() {
+    var lista = descartados();
+    if (!lista.length) return;
+    if (!window.confirm('¿Recuperar ' + lista.length + (lista.length === 1 ? ' curso' : ' cursos') + '? Volverán a «Por revisar».')) return;
+    lista.forEach(function (d) { recuperarDescarte(d.titulo, true); });
+    return propagarVeto();
+  }
+
+  function pintarDescartadas() {
+    var caja = $('listaDesc');
+    if (!caja) return;
+    var lista = descartados();
+    if ($('nTabDesc')) $('nTabDesc').textContent = lista.length;
+    if (!lista.length) {
+      caja.innerHTML = '<div class="vacio">No has descartado ningún curso.</div>';
+      return;
+    }
+    caja.innerHTML = '<div class="corta">' + lista.map(function (d) {
+      return '<div class="rev desc-item">' +
+        '<div class="rev-cab"><b class="rev-tit">' + esc(d.titulo || '') + '</b>' +
+          (d.fuente ? '<span class="rev-fuente">' + esc(d.fuente) + '</span>' : '') +
+        '</div>' +
+        (d.url ? '<a class="rev-url" href="' + esc(d.url) + '" target="_blank" rel="noopener">Ver en su web ↗</a>' : '') +
+        (d.descartado ? '<div class="mono" style="margin-top:4px">descartado el ' + esc(d.descartado) + '</div>' : '') +
+        '<div class="acciones"><button type="button" data-recuperar="' + esc(d.titulo || '') + '">Recuperar</button></div>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  // ------------------------------------- Cursos detectados y aprobados
+  var CLAVE_APROBADOS = 'erasmus-aprobados';
+
+  function aprobados() { return leer(CLAVE_APROBADOS, []) || []; }
+
+  function guardarAprobados(l) { guardar(CLAVE_APROBADOS, l); }
+
+  function pintarAprobados() {
+    var caja = $('listaAprobados');
+    if (!caja) return;
+    // Los que ya están publicados en el repositorio + los aprobados en este navegador
+    var publicados = (window.APROBADOS && window.APROBADOS.cursos) || [];
+    var locales = aprobados();
+    var vistos = {};
+    var todos = [];
+    publicados.forEach(function (c) {
+      var k = normaliza(c.titulo);
+      if (vistos[k]) return;
+      vistos[k] = true;
+      todos.push({ titulo: c.titulo, url: c.url, organizadora: c.organizadora, pais: c.pais, aprobado: c.aprobado, origen: 'publicado' });
+    });
+    locales.forEach(function (c, i) {
+      var k = normaliza(c.titulo);
+      if (vistos[k]) return;
+      vistos[k] = true;
+      todos.push({ titulo: c.titulo, url: c.url, organizadora: c.organizadora, pais: c.pais, aprobado: c.aprobado, origen: 'local', idx: i });
+    });
+    if ($('nAprobados')) $('nAprobados').textContent = todos.length;
+    if (!todos.length) {
+      caja.innerHTML = '<div class="vacio">Todavía no has aprobado ningún curso. Los que apruebes en «Revisión de lo detectado» aparecerán aquí.</div>';
+      return;
+    }
+    caja.innerHTML = todos.map(function (c) {
+      return '<article class="rev">' +
+        '<div class="rev-cab"><span class="titulo">' +
+          (c.url ? enlace(c.url, c.titulo) : esc(c.titulo)) + '</span></div>' +
+        '<div class="rev-meta">' +
+          '<span class="badge b-servicio">detectado y aprobado</span>' +
+          (c.organizadora ? ' <span class="mono">' + esc(c.organizadora) + '</span>' : '') +
+          (c.pais ? ' <span class="mono">' + esc(c.pais) + '</span>' : '') +
+          (c.aprobado ? ' <span class="mono">aprobado ' + esc(c.aprobado) + '</span>' : '') +
+        '</div>' +
+        (c.origen === 'local'
+          ? '<div class="rev-acc"><button type="button" class="sec" data-quitar-aprobado="' + c.idx + '">Quitar</button></div>'
+          : '') +
+        '</article>';
+    }).join('');
+  }
+
+  function quitarAprobado(i) {
+    var l = aprobados();
+    if (!l[i]) return;
+    l.splice(i, 1);
+    guardarAprobados(l);
+    pintarAprobados();
+  }
+
+  // ------------------------------------------------ Entidades candidatas
+  var CLAVE_CAND = 'erasmus-cand-aprobadas';
+  var CLAVE_CAND_DESC = 'erasmus-cand-descartadas';
+  var CLAVE_CAND_TIPOS = 'erasmus-cand-tipos';
+
+  function candDetectadas() { return (window.CANDIDATAS && window.CANDIDATAS.candidatas) || []; }
+  function candAprobadas() {
+    return ((window.CANDIDATAS && window.CANDIDATAS.aprobadas) || []).concat(leer(CLAVE_CAND, []) || []);
+  }
+  function candDescartadas() {
+    return ((window.CANDIDATAS && window.CANDIDATAS.descartadas) || []).concat(leer(CLAVE_CAND_DESC, []) || []);
+  }
+  function claveCand(c) { return normaliza(c.nombre || '') + '|' + (c.dominio || ''); }
+  function candPendientes() {
+    var ap = {}, de = {};
+    candAprobadas().forEach(function (c) { ap[claveCand(c)] = true; });
+    candDescartadas().forEach(function (c) { de[claveCand(c)] = true; });
+    return candDetectadas().filter(function (c) { return !ap[claveCand(c)] && !de[claveCand(c)]; });
+  }
+  function tiposCand() { return leer(CLAVE_CAND_TIPOS, {}) || {}; }
+  function tipoDeCand(c) {
+    var g = tiposCand()[normaliza(c.nombre || '')];
+    return g !== undefined ? g : (c.tipo || '');
+  }
+
+  var ETIQUETA_TIPO_CAND = { instituto: 'Instituto', universidad: 'Universidad', intermediaria: 'Intermediaria', organizadora: 'Organizadora', '': 'Sin clasificar' };
+
+  function candFiltradas() {
+    var q = normaliza(($('qCand') && $('qCand').value) || '');
+    var t = ($('fCandTipo') && $('fCandTipo').value) || 'todos';
+    var pa = ($('fCandPais') && $('fCandPais').value) || 'todos';
+    return candPendientes().filter(function (c) {
+      if (t !== 'todos' && tipoDeCand(c) !== t) return false;
+      if (pa !== 'todos' && (c.pais || '') !== pa) return false;
+      if (!q) return true;
+      return normaliza((c.nombre || '') + ' ' + (c.pais || '') + ' ' + (c.web || '') + ' ' + (c.title || '')).indexOf(q) !== -1;
+    });
+  }
+
+  function estadoHttpCand(c) {
+    var n = Number(c.estado_http || 0);
+    if (!n) return '<span class="mono">sin comprobar</span>';
+    var ok = n >= 200 && n < 300;
+    return '<span class="mono" style="color:' + (ok ? 'var(--bien, #1a7f37)' : 'var(--aviso, #9a6700)') + '">' +
+      (ok ? 'responde ' : 'revisar ') + n + '</span>';
+  }
+
+  function pintarCandidatas() {
+    var caja = $('listaCand');
+    if (!caja) return;
+    var cola = candPendientes();
+    if ($('nCandidatas')) $('nCandidatas').textContent = cola.length;
+    if ($('nTabCand')) $('nTabCand').textContent = cola.length;
+    if ($('nTabCandDesc')) $('nTabCandDesc').textContent = candDescartadas().length;
+    if ($('candFecha')) {
+      var f = (window.CANDIDATAS && window.CANDIDATAS.generado) || '';
+      $('candFecha').textContent = f ? new Date(f + 'T00:00:00').toLocaleDateString('es-ES') : '—';
+    }
+    // Países del desplegable, sin inventar
+    var selP = $('fCandPais');
+    if (selP && selP.options.length <= 1) {
+      var paises = {};
+      candPendientes().forEach(function (c) { if (c.pais) paises[c.pais] = true; });
+      selP.innerHTML = '<option value="todos">País: todos</option>' + Object.keys(paises).sort(function (a, b) {
+        return normaliza(a).localeCompare(normaliza(b), 'es');
+      }).map(function (p) { return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
+    }
+    var lista = candFiltradas();
+    if (!lista.length) {
+      caja.innerHTML = '<div class="vacio">' + (cola.length
+        ? 'Ninguna candidata con ese filtro.'
+        : 'No hay entidades candidatas pendientes. El rastreador solo propone entidades que aparecen en páginas de cursos o de socios que ya conocemos, y añade las nuevas cuando las encuentra.') + '</div>';
+      return;
+    }
+    caja.innerHTML = lista.map(function (c) {
+      var k = encodeURIComponent(claveCand(c));
+      var t = tipoDeCand(c);
+      var opciones = ['instituto', 'universidad', 'intermediaria', 'organizadora', ''].map(function (x) {
+        return '<option value="' + x + '"' + (x === t ? ' selected' : '') + '>' + ETIQUETA_TIPO_CAND[x] + '</option>';
+      }).join('');
+      return '<article class="rev cand-item" data-clave="' + esc(k) + '">' +
+        '<div class="rev-cab"><span class="titulo">' + esc(c.nombre) + '</span></div>' +
+        '<div class="rev-meta">' +
+          (c.pais ? '<span class="mono">' + esc(c.pais) + '</span>' : '<span class="mono">país por confirmar</span>') +
+          (c.confianza === 'alta'
+            ? '<span class="badge b-servicio">evidencia directa</span>'
+            : '<span class="mono">de un enlace</span>') +
+          estadoHttpCand(c) +
+        '</div>' +
+        '<p class="cand-evidencia mono">' + esc(c.evidencia || 'sin evidencia registrada') + (c.title ? ' · «' + esc(c.title) + '»' : '') + '</p>' +
+        '<div class="rev-acc">' +
+          (c.web ? '<a href="' + esc(c.web) + '" target="_blank" rel="noopener">Abrir su web ↗</a>' : '<span class="mono">sin web</span>') +
+          '<label class="cand-tipo">Tipo <select data-tipo-cand="' + esc(k) + '">' + opciones + '</select></label>' +
+          '<button type="button" data-cand-aprobar="' + esc(k) + '">Añadir al directorio</button>' +
+          '<button type="button" class="sec" data-cand-descartar="' + esc(k) + '">Descartar</button>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  function buscarCand(clave) {
+    return candPendientes().filter(function (c) { return claveCand(c) === clave; })[0] || null;
+  }
+
+  function aprobarCand(clave, silencioso) {
+    var c = buscarCand(clave);
+    if (!c) return false;
+    var t = tipoDeCand(c);
+    if (!t) {
+      if (!silencioso) candEstado('Elige un tipo para «' + c.nombre + '» antes de añadirla: sin tipo no entra al directorio.', 'mal');
+      return false;
+    }
+    var lista = leer(CLAVE_CAND, []) || [];
+    lista.push({
+      nombre: c.nombre, web: c.web || '', dominio: c.dominio || '',
+      pais: c.pais || '', tipo: t,
+      evidencia: c.evidencia || '', confianza: c.confianza || 'media',
+      estado_http: c.estado_http || 0,
+      oid: '', contacto: '',
+      aprobado: new Date().toISOString().slice(0, 10)
+    });
+    guardar(CLAVE_CAND, lista);
+    if (!silencioso) pintarCandidatas();
+    return true;
+  }
+
+  function descartarCand(clave) {
+    var c = buscarCand(clave);
+    if (!c) return;
+    var lista = leer(CLAVE_CAND_DESC, []) || [];
+    lista.push({ nombre: c.nombre, dominio: c.dominio || '', web: c.web || '', evidencia: c.evidencia || '', descartado: new Date().toISOString().slice(0, 10) });
+    guardar(CLAVE_CAND_DESC, lista);
+    pintarCandidatas();
+    pintarCandDescartadas();
+  }
+
+  function recuperarCand(clave) {
+    // Solo se puede recuperar lo descartado: se quita de la lista local y se
+    // apunta como recuperado para que no vuelva a filtrarse lo publicado.
+    var lista = leer(CLAVE_CAND_DESC, []) || [];
+    var resta = lista.filter(function (c) { return normaliza(c.nombre) !== clave; });
+    if (resta.length !== lista.length) guardar(CLAVE_CAND_DESC, resta);
+    var rec = leer('erasmus-cand-recuperadas', []) || [];
+    if (rec.indexOf(clave) === -1) rec.push(clave);
+    guardar('erasmus-cand-recuperadas', rec);
+    pintarCandidatas();
+    pintarCandDescartadas();
+  }
+
+  function pintarCandDescartadas() {
+    var caja = $('listaCandDesc');
+    if (!caja) return;
+    var lista = candDescartadas();
+    if ($('nTabCandDesc')) $('nTabCandDesc').textContent = lista.length;
+    if (!lista.length) {
+      caja.innerHTML = '<div class="vacio">No has descartado ninguna entidad candidata.</div>';
+      return;
+    }
+    caja.innerHTML = '<div class="corta">' + lista.map(function (c) {
+      return '<div class="rev desc-item">' +
+        '<div class="rev-cab"><b class="rev-tit">' + esc(c.nombre || '') + '</b></div>' +
+        (c.web ? '<a class="rev-url" href="' + esc(c.web) + '" target="_blank" rel="noopener">Ver su web ↗</a>' : '') +
+        (c.descartado ? '<div class="mono" style="margin-top:4px">descartada el ' + esc(c.descartado) + '</div>' : '') +
+        '<div class="acciones"><button type="button" data-cand-recuperar="' + esc(encodeURIComponent(normaliza(c.nombre || ''))) + '">Recuperar</button></div>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  function aprobarTodasCand() {
+    var lista = candFiltradas();
+    if (!lista.length) return;
+    if (!window.confirm('¿Añadir ' + lista.length + ' entidad' + (lista.length === 1 ? '' : 'es') + ' al directorio con el tipo que muestra cada ficha?')) return;
+    var n = 0, sinTipo = 0;
+    lista.forEach(function (c) { if (aprobarCand(claveCand(c), true)) n++; else sinTipo++; });
+    pintarCandidatas();
+    var msg = 'Añadidas ' + n + ' al directorio';
+    if (sinTipo) msg += ' · ' + sinTipo + ' sin tipo, no se añaden';
+    if ($('candEstado')) $('candEstado').insertAdjacentHTML('afterbegin', '<span class="ok-txt">' + msg + '</span> ');
+  }
+
+  function descargarCandidatas() {
+    var lista = candAprobadas();
+    var cuerpo = JSON.stringify({ generado: new Date().toISOString().slice(0, 10), lista: lista }, null, 1);
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([cuerpo], { type: 'application/json' }));
+    a.download = 'candidatas-aprobadas.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    if ($('candAyuda')) $('candAyuda').textContent = 'Descargado candidatas-aprobadas.json con ' + lista.length + '. Súbelo a la raíz del repositorio.';
+  }
+
+  function candEstado(msg, tipo) {
+    var e = $('candPubEstado');
+    if (!e) return;
+    e.textContent = msg;
+    e.className = 'estado' + (tipo ? ' gh-' + tipo : '');
+  }
+
+  /** PUT de un JSON del repositorio; devuelve el código HTTP. */
+  function ghPut(ruta, objeto, mensaje, token, repo) {
+    var api = 'https://api.github.com/repos/' + repo + '/contents/' + ruta;
+    var cab = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(objeto, null, 1))));
+    return fetch(api, { headers: cab })
+      .then(function (r) { return r.status === 200 ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (actual) {
+        var cuerpo = { message: mensaje, content: b64, branch: 'main' };
+        if (actual && actual.sha) cuerpo.sha = actual.sha;
+        return fetch(api, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, cab), body: JSON.stringify(cuerpo) });
+      })
+      .then(function (r) { return r.status; })
+      .catch(function () { return 0; });
+  }
+
+  function publicarCandidatas() {
+    var token = leer(CLAVE_GH, '') || ghTexto('ghToken');
+    var repo = leer(CLAVE_REPO, 'jorgerray/Erasmus-') || ghTexto('ghRepo');
+    if (!token) { candEstado('Falta el token. Guárdalo en «Cursos detectados y aprobados» y vuelve a intentarlo.', 'mal'); return; }
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { candEstado('El repositorio debe ser usuario/repositorio.', 'mal'); return; }
+    var ap = candAprobadas(), de = candDescartadas();
+    if (!ap.length && !de.length) { candEstado('No hay nada que publicar todavía.', 'mal'); return; }
+    if (!window.confirm('¿Publicar ' + ap.length + ' aprobadas y ' + de.length + ' descartadas en ' + repo + '?')) return;
+    candEstado('Publicando…');
+    if ($('btnPublicarCand')) $('btnPublicarCand').disabled = true;
+    var hoy = new Date().toISOString().slice(0, 10);
+    ghPut('candidatas-aprobadas.json', { generado: hoy, lista: ap }, 'Candidatas aprobadas: ' + ap.length, token, repo)
+      .then(function (c1) {
+        return ghPut('candidatas-descartadas.json', { generado: hoy, lista: de }, 'Candidatas descartadas: ' + de.length, token, repo)
+          .then(function (c2) { return [c1, c2]; });
+      })
+      .then(function (cs) {
+        if (cs[0] === 200 || cs[0] === 201) {
+          guardar(CLAVE_GH, token); guardar(CLAVE_REPO, repo);
+          candEstado('Publicado: ' + ap.length + ' aprobadas y ' + de.length + ' descartadas. En un minuto el build las incorpora al directorio.', 'ok');
+        } else if (cs[0] === 401) candEstado('Token rechazado (401): puede haber caducado.', 'mal');
+        else if (cs[0] === 403) candEstado('Sin permiso (403): el token necesita Contents: Read and write.', 'mal');
+        else if (cs[0] === 404) candEstado('Repositorio no encontrado (404).', 'mal');
+        else candEstado('No se pudo publicar (HTTP ' + cs[0] + ').', 'mal');
+      })
+      .then(function () { if ($('btnPublicarCand')) $('btnPublicarCand').disabled = false; });
+  }
+
+  // ------------------------- Publicar en GitHub con token (Contents: Read and write)
+  var CLAVE_GH = 'erasmus-gh-token';
+  var CLAVE_REPO = 'erasmus-gh-repo';
+
+  function ghTexto(sel) { return ($(sel) && $(sel).value || '').trim(); }
+
+  function ghEstado(msg, tipo) {
+    var e = $('publicaEstado');
+    if (!e) return;
+    e.textContent = msg;
+    e.className = 'estado' + (tipo ? ' gh-' + tipo : '');
+  }
+
+  function cargarConfigGitHub() {
+    var t = leer(CLAVE_GH, '');
+    var r = leer(CLAVE_REPO, 'jorgerray/Erasmus-');
+    if ($('ghToken') && t) $('ghToken').value = t;
+    if ($('ghRepo') && r) $('ghRepo').value = r;
+  }
+
+  function guardarConfigGitHub() {
+    var t = ghTexto('ghToken');
+    var r = ghTexto('ghRepo');
+    if (!/^[\w.-]+\/[\w.-]+$/.test(r)) { ghEstado('El repositorio debe escribirse como usuario/repositorio.', 'mal'); return; }
+    if (!t) { ghEstado('Falta el token.', 'mal'); return; }
+    guardar(CLAVE_GH, t);
+    guardar(CLAVE_REPO, r);
+    ghEstado('Token guardado en este navegador.', 'ok');
+  }
+
+  function borrarTokenGitHub() {
+    try { localStorage.removeItem(CLAVE_GH); } catch (e) {}
+    try { localStorage.removeItem(CLAVE_REPO); } catch (e) {}
+    if ($('ghToken')) $('ghToken').value = '';
+    ghEstado('Token borrado de este navegador.', 'ok');
+  }
+
+  /** Lista completa de aprobados: los publicados más los de este navegador. */
+  function listaAprobadosCompleta() {
+    var publicados = (window.APROBADOS && window.APROBADOS.cursos) || [];
+    var locales = aprobados();
+    var vistos = {}, lista = [];
+    publicados.concat(locales).forEach(function (c) {
+      var k = normaliza(c.titulo);
+      if (vistos[k]) return;
+      vistos[k] = true;
+      lista.push({
+        titulo: c.titulo, url: c.url,
+        organizadora: c.organizadora || '', pais: c.pais || '',
+        aprobado: c.aprobado || new Date().toISOString().slice(0, 10)
+      });
+    });
+    return lista;
+  }
+
+  /** Sube descartados.json para que ningún rastreador los resucite. */
+  /** Sube descartados.json y devuelve { ok, lista, status }. */
+  function publicarDescartes(token, repo) {
+    var lista = descartados().filter(function (x) { return x && x.titulo; });
+    var apiVacia = 'https://api.github.com/repos/' + repo + '/contents/descartados.json';
+    var cabV = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    if (!lista.length) {
+      // Sin descartes: si el archivo existe en el repositorio, se borra.
+      return fetch(apiVacia, { headers: cabV })
+        .then(function (r) { return r.status === 200 ? r.json() : null; })
+        .then(function (f) {
+          if (!f || !f.sha) return { ok: true, lista: 0, vacio: true };
+          return fetch(apiVacia, { method: 'DELETE', headers: Object.assign({ 'Content-Type': 'application/json' }, cabV),
+            body: JSON.stringify({ message: 'Descartes: sin pendientes', sha: f.sha, branch: 'main' }) })
+            .then(function (r) { return { ok: r.status === 200 || r.status === 204, lista: 0, vacio: true, status: r.status }; });
+        })
+        .catch(function () { return { ok: false, lista: 0, status: 0 }; });
+    }
+    var cuerpo = JSON.stringify({ generado: new Date().toISOString().slice(0, 10), lista: lista }, null, 1);
+    var api = 'https://api.github.com/repos/' + repo + '/contents/descartados.json';
+    var cab = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    return fetch(api, { headers: cab })
+      .then(function (r) { return r.status === 200 ? r.json() : null; })
+      .then(function (actual) {
+        var put = { message: 'Descartes: ' + lista.length + (lista.length === 1 ? ' curso' : ' cursos'), content: btoa(unescape(encodeURIComponent(cuerpo))), branch: 'main' };
+        if (actual && actual.sha) put.sha = actual.sha;
+        return fetch(api, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, cab), body: JSON.stringify(put) });
+      })
+      .then(function (r) { return { ok: r.status === 200 || r.status === 201, lista: lista.length, status: r.status }; })
+      .catch(function () { return { ok: false, lista: lista.length, status: 0 }; });
+  }
+
+  /** Token y repositorio guardados en este navegador, si los hay. */
+  function credencialesGuardadas() {
+    var t = ghTexto('ghToken') || leer(CLAVE_GH, '') || '';
+    var r = ghTexto('ghRepo') || leer(CLAVE_REPO, 'jorgerray/Erasmus-') || '';
+    return { token: t, repo: r };
+  }
+
+  function descEstado(msg, tipo) {
+    var e = $('descEstado');
+    if (!e) return;
+    e.textContent = msg || '';
+    e.className = 'estado' + (tipo ? ' gh-' + tipo : '');
+  }
+
+  /** Propaga el veto al repositorio si hay token guardado. */
+  function propagarVeto() {
+    var c = credencialesGuardadas();
+    if (!c.token) { descEstado('Recuperado en este navegador. Sin token guardado, el cambio no se propaga a otros dispositivos.', 'aviso'); return Promise.resolve(); }
+    if (!/^[\w.-]+\/[\w.-]+$/.test(c.repo)) { descEstado('Recuperado en este navegador. El repositorio guardado no es válido.', 'mal'); return Promise.resolve(); }
+    descEstado('Publicando el cambio en el repositorio…');
+    return publicarDescartes(c.token, c.repo).then(function (r) {
+      if (r.ok) {
+        descEstado(r.vacio
+          ? 'Recuperados y publicado: ya no queda ningún descarte en el repositorio.'
+          : 'Recuperado y publicado. Otros dispositivos dejarán de verlo como descartado en un minuto.', 'ok');
+      } else if (r.status === 401) {
+        descEstado('Recuperado aquí, pero el token fue rechazado (401). El cambio no se propagó.', 'mal');
+      } else if (r.status === 403) {
+        descEstado('Recuperado aquí, pero sin permiso (403). Revisa Contents: Read and write.', 'mal');
+      } else {
+        descEstado('Recuperado aquí, pero no se pudo publicar (HTTP ' + r.status + '). El cambio queda solo en este navegador.', 'mal');
+      }
+    });
+  }
+
+  /** Escribe aprobados.json en el repositorio (crea o actualiza). */
+  function publicarEnGitHub() {
+    var token = ghTexto('ghToken') || leer(CLAVE_GH, '');
+    var repo = ghTexto('ghRepo') || leer(CLAVE_REPO, 'jorgerray/Erasmus-');
+    if (!token) { ghEstado('Falta el token. Pégalo y pulsa «Guardar token».', 'mal'); return; }
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { ghEstado('Repositorio mal escrito: debe ser usuario/repositorio.', 'mal'); return; }
+
+    var lista = listaAprobadosCompleta();
+    if (!lista.length) { ghEstado('No hay aprobados que publicar.', 'mal'); return; }
+    var confirmado = window.confirm('¿Publicar ' + lista.length + ' cursos en ' + repo + '?\n\nSe sustituye aprobados.json en el repositorio.');
+    if (!confirmado) return;
+
+    var cuerpo = JSON.stringify({ generado: new Date().toISOString().slice(0, 10), cursos: lista }, null, 1);
+    var b64 = btoa(unescape(encodeURIComponent(cuerpo)));
+    var api = 'https://api.github.com/repos/' + repo + '/contents/aprobados.json';
+    var cab = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+
+    ghEstado('Publicando…');
+    if ($('btnPublicar')) $('btnPublicar').disabled = true;
+
+    fetch(api, { headers: cab })
+      .then(function (r) { return r.status === 200 ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (actual) {
+        var cuerpoPut = { message: 'Aprobados: ' + lista.length + ' cursos (' + new Date().toISOString().slice(0, 10) + ')', content: b64, branch: 'main' };
+        if (actual && actual.sha) cuerpoPut.sha = actual.sha;
+        return fetch(api, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, cab), body: JSON.stringify(cuerpoPut) });
+      })
+      .then(function (r) {
+        if (r.status === 200 || r.status === 201) {
+          guardar(CLAVE_GH, token); guardar(CLAVE_REPO, repo);
+          // Los descartes viajan con la publicación para que no vuelvan nunca.
+          return publicarDescartes(token, repo).then(function () {
+            ghEstado('Publicado: ' + lista.length + (lista.length === 1 ? ' curso' : ' cursos') + '. En un minuto la Action reconstruye y aparecerán en la web.', 'ok');
+          });
+        } else if (r.status === 401) {
+          ghEstado('Token rechazado (401). Revisa que no haya caducado y que sea del repositorio correcto.', 'mal');
+        } else if (r.status === 403) {
+          ghEstado('Sin permiso (403). El token necesita Contents: Read and write en este repositorio.', 'mal');
+        } else if (r.status === 404) {
+          ghEstado('Repositorio no encontrado (404). Revisa el nombre o los permisos del token.', 'mal');
+        } else if (r.status === 409) {
+          ghEstado('Conflicto (409): el archivo cambió mientras publicabas. Vuelve a intentarlo.', 'mal');
+        } else {
+          ghEstado('No se pudo publicar (HTTP ' + r.status + ').', 'mal');
+        }
+      })
+      .catch(function () { ghEstado('No se pudo conectar con GitHub. Revisa la conexión.', 'mal'); })
+      .then(function () { if ($('btnPublicar')) $('btnPublicar').disabled = false; });
+  }
+
+  /** Aprueba de golpe los pendientes que cumplen el filtro actual. */
+  function aprobarTodosVisibles() {
+    var c = cola();
+    var lista = revisaFiltrada(c);
+    if (!lista.length) {
+      if ($('avisoAprobarTodos')) $('avisoAprobarTodos').textContent = 'No hay pendientes con ese filtro.';
+      return;
+    }
+    var confirmado = window.confirm('¿Aprobar ' + lista.length + ' cursos de golpe?\n\nSe añadirán al catálogo tal como están, sin revisarlos uno a uno. Después puedes quitar los que no encajen.');
+    if (!confirmado) return;
+
+    var aprobados = leer(CLAVE_APROBADOS, []) || [];
+    var yaEsta = {};
+    aprobados.forEach(function (a) { yaEsta[normaliza(a.titulo)] = true; });
+    var hoy = new Date().toISOString().slice(0, 10);
+    var n = 0;
+
+    // Se recorren de atrás hacia delante para poder borrar por índice sin descolocar la cola.
+    for (var i = c.pendientes.length - 1; i >= 0; i--) {
+      var p = c.pendientes[i];
+      if (lista.indexOf(p) === -1) continue;
+      c.pendientes.splice(i, 1);
+      if (!yaEsta[normaliza(p.titulo)]) {
+        yaEsta[normaliza(p.titulo)] = true;
+        aprobados.push({
+          titulo: p.titulo, url: p.url,
+          organizadora: p.fuente, pais: p.pais, aprobado: hoy
+        });
+        n++;
+      }
+    }
+    guardarCola(c);
+    guardar(CLAVE_APROBADOS, aprobados);
+    pintarRevisa();
+    pintarAprobados();
+    if ($('avisoAprobarTodos')) {
+      $('avisoAprobarTodos').textContent = 'Añadidos ' + n + ' cursos. Están en «Cursos detectados y aprobados».';
+    }
+  }
+
+  /** Descarga aprobados.json: se sube al repositorio y el build lo publica. */
+  function descargarAprobados() {
+    var publicados = (window.APROBADOS && window.APROBADOS.cursos) || [];
+    var locales = aprobados();
+    var vistos = {}, lista = [];
+    publicados.concat(locales).forEach(function (c) {
+      var k = normaliza(c.titulo);
+      if (vistos[k]) return;
+      vistos[k] = true;
+      lista.push({
+        titulo: c.titulo, url: c.url,
+        organizadora: c.organizadora || '', pais: c.pais || '',
+        aprobado: c.aprobado || new Date().toISOString().slice(0, 10)
+      });
+    });
+    if (!lista.length) {
+      if ($('aprobAyuda')) $('aprobAyuda').textContent = 'No hay cursos aprobados que descargar.';
+      return;
+    }
+    var json = JSON.stringify({ generado: new Date().toISOString().slice(0, 10), cursos: lista }, null, 1);
+    var blob = new Blob([json], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'aprobados.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    if ($('aprobAyuda')) $('aprobAyuda').textContent = 'Descargado aprobados.json con ' + lista.length + ' cursos. Súbelo a la raíz del repositorio y el build los publicará.';
   }
 
   // ------------------------------------------------------------- arranque
@@ -1543,12 +2396,12 @@
     if ($('tituloBusqueda')) {
       $('tituloBusqueda').textContent = esCursos
         ? 'Buscar cursos de formación'
-        : 'Buscar entidades de acogida para job shadowing';
+        : 'Buscar entidades de acogida (job shadowing)';
     }
     if ($('ayudaBusqueda')) {
       $('ayudaBusqueda').textContent = esCursos
-        ? 'Elige un tema (o escribe en español o en inglés) y verás solo los cursos del listado que coinciden, con su precio y duración.'
-        : 'Elige un perfil de competencia (o escribe en español o en inglés) y cada resultado dirá qué término coincide, en qué dato y con su fuente.';
+        ? 'Elige un tema y verás los cursos con su precio y duración.'
+        : 'Elige un perfil de competencia';
     }
     // al cambiar de vista no se arrastran resultados ni filtros de la otra
     if (estado.vistaPrevia !== v) {
@@ -1557,11 +2410,7 @@
       estado.vistaPrevia = v;
       if ($('resultados')) $('resultados').innerHTML = '';
       if ($('q')) $('q').value = '';
-      if ($('estado')) {
-        $('estado').textContent = esCursos
-          ? 'Elige un tema o escribe un término para ver los cursos del listado.'
-          : 'Elige un perfil de competencia o escribe un término.';
-      }
+      if ($('estado')) $('estado').textContent = '';
       if ($('chipsTemas')) $('chipsTemas').querySelectorAll('.chipT').forEach(function (b) { b.classList.remove('activo'); });
       if ($('chipsCompetencias')) $('chipsCompetencias').querySelectorAll('.chipC').forEach(function (b) { b.classList.remove('activo'); });
     }
@@ -1740,8 +2589,89 @@
     if ($('wzAtras')) $('wzAtras').addEventListener('click', function () { irWzPaso(wzEstado().paso - 1); });
     if ($('wzSiguiente')) $('wzSiguiente').addEventListener('click', function () { irWzPaso(wzEstado().paso + 1); });
     if ($('wzBuscar')) $('wzBuscar').addEventListener('click', aplicarWizard);
-    if ($('wzTema')) $('wzTema').addEventListener('change', function () { if (wzEstado().paso === 3) irWzPaso(3); });
-    if ($('wzPais')) $('wzPais').addEventListener('change', function () { if (wzEstado().paso === 3) irWzPaso(3); });
+    if ($('wzTema')) $('wzTema').addEventListener('change', function () { irWzPaso(wzEstado().paso); });
+    if ($('wzPais')) $('wzPais').addEventListener('change', function () { irWzPaso(wzEstado().paso); });
+    if ($('btnDescargarAprobados')) $('btnDescargarAprobados').addEventListener('click', descargarAprobados);
+    if ($('btnAprobarTodos')) $('btnAprobarTodos').addEventListener('click', aprobarTodosVisibles);
+    if ($('btnRecuperarTodos')) $('btnRecuperarTodos').addEventListener('click', recuperarTodosLosDescartes);
+    // Entidades candidatas
+    if ($('btnAprobarTodasCand')) $('btnAprobarTodasCand').addEventListener('click', aprobarTodasCand);
+    if ($('btnDescargarCand')) $('btnDescargarCand').addEventListener('click', descargarCandidatas);
+    if ($('btnPublicarCand')) $('btnPublicarCand').addEventListener('click', publicarCandidatas);
+    if ($('qCand')) $('qCand').addEventListener('input', pintarCandidatas);
+    if ($('fCandTipo')) $('fCandTipo').addEventListener('change', pintarCandidatas);
+    if ($('fCandPais')) $('fCandPais').addEventListener('change', pintarCandidatas);
+    if ($('btnRecuperarTodasCand')) $('btnRecuperarTodasCand').addEventListener('click', function () {
+      var de = candDescartadas();
+      if (!de.length) return;
+      if (!window.confirm('¿Recuperar ' + de.length + ' entidad' + (de.length === 1 ? '' : 'es') + ' descartada' + (de.length === 1 ? '' : 's') + '?')) return;
+      guardar(CLAVE_CAND_DESC, []);
+      var rec = leer('erasmus-cand-recuperadas', []) || [];
+      de.forEach(function (c) {
+        var k = normaliza(c.nombre || '');
+        if (rec.indexOf(k) === -1) rec.push(k);
+      });
+      guardar('erasmus-cand-recuperadas', rec);
+      pintarCandidatas(); pintarCandDescartadas();
+    });
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('.tab[data-tabcand]') : null;
+      if (t) {
+        var cual = t.getAttribute('data-tabcand');
+        document.querySelectorAll('.tab[data-tabcand]').forEach(function (x) { x.classList.toggle('activo', x === t); });
+        if ($('panelCand')) $('panelCand').hidden = cual !== 'pend';
+        if ($('panelCandDesc')) $('panelCandDesc').hidden = cual !== 'desc';
+        if (cual === 'desc') pintarCandDescartadas();
+        return;
+      }
+      var a = ev.target && ev.target.closest ? ev.target.closest('[data-cand-aprobar]') : null;
+      if (a) { aprobarCand(decodeURIComponent(a.getAttribute('data-cand-aprobar'))); return; }
+      var d = ev.target && ev.target.closest ? ev.target.closest('[data-cand-descartar]') : null;
+      if (d) { descartarCand(decodeURIComponent(d.getAttribute('data-cand-descartar'))); return; }
+      var r = ev.target && ev.target.closest ? ev.target.closest('[data-cand-recuperar]') : null;
+      if (r) { recuperarCand(decodeURIComponent(r.getAttribute('data-cand-recuperar'))); return; }
+    });
+    document.addEventListener('change', function (ev) {
+      var sel = ev.target && ev.target.closest ? ev.target.closest('[data-tipo-cand]') : null;
+      if (!sel) return;
+      var clave = decodeURIComponent(sel.getAttribute('data-tipo-cand'));
+      var nombre = clave.split('|')[0];
+      var g = tiposCand();
+      g[nombre] = sel.value;
+      guardar(CLAVE_CAND_TIPOS, g);
+    });
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('.tab[data-tabrev]') : null;
+      if (t) {
+        var cual = t.getAttribute('data-tabrev');
+        document.querySelectorAll('.tab[data-tabrev]').forEach(function (x) { x.classList.toggle('activo', x === t); });
+        if ($('panelPend')) $('panelPend').hidden = cual !== 'pend';
+        if ($('panelDesc')) $('panelDesc').hidden = cual !== 'desc';
+        if (cual === 'desc') pintarDescartadas();
+        return;
+      }
+      var r = ev.target && ev.target.closest ? ev.target.closest('[data-recuperar]') : null;
+      if (r) { recuperarDescarte(r.getAttribute('data-recuperar')); return; }
+    });
+    if ($('btnPublicar')) $('btnPublicar').addEventListener('click', publicarEnGitHub);
+    if ($('btnGuardarToken')) $('btnGuardarToken').addEventListener('click', guardarConfigGitHub);
+    if ($('btnBorrarToken')) $('btnBorrarToken').addEventListener('click', borrarTokenGitHub);
+    cargarConfigGitHub();
+    pintarAprobados();
+    if ($('qRevisa')) $('qRevisa').addEventListener('input', pintarRevisa);
+    if ($('fRevisaFuente')) $('fRevisaFuente').addEventListener('change', pintarRevisa);
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('[data-aprobar]') : null;
+      if (a) { aprobarPendiente(Number(a.getAttribute('data-aprobar'))); return; }
+      var d = ev.target && ev.target.closest ? ev.target.closest('[data-descartar]') : null;
+      if (d) { descartarPendiente(Number(d.getAttribute('data-descartar'))); ev.preventDefault(); return; }
+      var q = ev.target && ev.target.closest ? ev.target.closest('[data-quitar-aprobado]') : null;
+      if (q) { quitarAprobado(Number(q.getAttribute('data-quitar-aprobado'))); ev.preventDefault(); return; }
+    });
+    pintarRevisa();
+    pintarDescartadas();
+    pintarCandidatas();
+    pintarCandDescartadas();
     if ($('btnAvanzada')) $('btnAvanzada').addEventListener('click', function () {
       var caja = $('busquedaAvanzada');
       if (!caja) return;

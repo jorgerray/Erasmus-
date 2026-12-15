@@ -1,0 +1,155 @@
+{
+ "fecha": "2026-12-15",
+ "cursos": 19,
+ "socios": 2,
+ "nuevas": 1,
+ "fuentes": [
+  {
+   "url": "https://www.twinenglishcentres.com/courses/teacher-development",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.teacheracademy.eu/courses-location/florence/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.teacheracademy.eu/course/project-based-learning/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://mobilityfriends.org/job-shadowing/",
+   "tipo": "semilla",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.learning-together.eu/job-shadowing/",
+   "tipo": "semilla",
+   "estado": "error",
+   "codigo": 0,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.promimpresa.eu/job-shadowing-erasmus-mobility/",
+   "tipo": "semilla",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://infoleducation.com/erasmus-job-shadowing/",
+   "tipo": "semilla",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://smallcodes.com/index.php/en/job-shadowing-florence/",
+   "tipo": "semilla",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.lexema.net/job-shadowing",
+   "tipo": "semilla",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.projectedu.eu/our-courses/job-shadowing-in-malta",
+   "tipo": "semilla",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://shipcon.eu.com/erasmus-job-shadowing/",
+   "tipo": "semilla",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://mobilities.akmi-international.com/staff/job-shadowing/",
+   "tipo": "semilla",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.erasmus-croatia.com/job-shadowing",
+   "tipo": "semilla",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://piktalent.com/countries/spain/job-shadowing-internships",
+   "tipo": "semilla",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 1
+  },
+  {
+   "url": "https://www.dcas.ie/erasmus",
+   "tipo": "semilla",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.monadinstitute.com.tr/courses/apply-ai-robotics-automation-for-trainers/",
+   "tipo": "semilla",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://evbb.eu/members/",
+   "tipo": "semilla",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://erasmus-plus.ec.europa.eu/es/about-erasmus/contacts",
+   "tipo": "semilla",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://erasmustrainingcourses.com/erasmus-job-shadowing",
+   "tipo": "semilla",
+   "estado": "error",
+   "codigo": 0,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.twinenglishcentres.com/about-us",
+   "tipo": "socios",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://erasmuslearn.eu/job-shadowing",
+   "tipo": "socios",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  }
+ ]
+}

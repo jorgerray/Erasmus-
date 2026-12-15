@@ -122,4 +122,3 @@ fs.writeFileSync(rutaDatos, 'window.DATA = ' + JSON.stringify(D) + ';\n');
 fs.writeFileSync(path.join(raiz, 'estado-actualizacion.json'), JSON.stringify(informe, null, 1));
 console.log('enlaces:', JSON.stringify(informe.enlaces));
 console.log('fuentes consultadas:', Object.keys(informe.fuentes).length, '| cursos nuevos:', nuevos.length);
-
