@@ -1,8 +1,8 @@
 {
- "fecha": "2026-12-15",
- "cursos": 19,
- "socios": 2,
- "nuevas": 1,
+ "fecha": "2026-12-16",
+ "cursos": 36,
+ "socios": 8,
+ "nuevas": 3,
  "fuentes": [
   {
    "url": "https://www.twinenglishcentres.com/courses/teacher-development",
@@ -26,6 +26,125 @@
    "halladas": 0
   },
   {
+   "url": "https://www.teacheracademy.eu/course/intermediate-english/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "http://educademyprague.com/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.itc-international.eu/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.itc-international.eu/erasmusplus/ict-in-education",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://projectland.eu/",
+   "tipo": "curso",
+   "estado": "error",
+   "codigo": 0,
+   "halladas": 0
+  },
+  {
+   "url": "https://erasmuscoursescroatia.com/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://erasmus.courses/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.englishmatters.org/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.sistemaeducativofinlandes.com/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.edufuture.eu/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.euneoscourses.eu/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.cavilam.com/formations-professeurs-en-presentiel/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.learninstitute.net/home",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.lyon-bleu.fr/es/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 1
+  },
+  {
+   "url": "https://www.studytravel.es/cursos-de-frances-en-vichy",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.studytravel.es/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://erasmuslearn.eu/",
+   "tipo": "curso",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
    "url": "https://mobilityfriends.org/job-shadowing/",
    "tipo": "semilla",
    "estado": "ok",
@@ -35,8 +154,8 @@
   {
    "url": "https://www.learning-together.eu/job-shadowing/",
    "tipo": "semilla",
-   "estado": "error",
-   "codigo": 0,
+   "estado": "ok",
+   "codigo": 200,
    "halladas": 0
   },
   {
@@ -100,7 +219,7 @@
    "tipo": "semilla",
    "estado": "ok",
    "codigo": 200,
-   "halladas": 1
+   "halladas": 0
   },
   {
    "url": "https://www.dcas.ie/erasmus",
@@ -150,6 +269,48 @@
    "estado": "ok",
    "codigo": 200,
    "halladas": 0
+  },
+  {
+   "url": "https://buinho.education/partners",
+   "tipo": "socios",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.learning-together.eu/about",
+   "tipo": "socios",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.euneoscourses.eu/about",
+   "tipo": "socios",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://cultivatingfutures.eu/about",
+   "tipo": "socios",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://erasmuscoursescroatia.com/about",
+   "tipo": "socios",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://www.teacheracademy.eu/about-us",
+   "tipo": "socios",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 2
   }
  ]
 }

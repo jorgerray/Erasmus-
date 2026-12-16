@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-15",
+ "fecha": "2026-12-16",
  "fuentes": [
   {
    "id": "erasmuslearn",
@@ -17,7 +17,7 @@
    "id": "learning",
    "estado": "ok",
    "vistos": 14,
-   "nuevos": 1
+   "nuevos": 0
   },
   {
    "id": "cultivating",
@@ -104,6 +104,6 @@
    "nuevos": 0
   }
  ],
- "nuevos": 1,
+ "nuevos": 0,
  "yaConocidos": 0
 }
