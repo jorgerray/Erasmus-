@@ -622,6 +622,42 @@ u: "https://education.ec.europa.eu/news/16-new-erasmus-teacher-academies-to-prom
 d: "Noticia con las 16 academias nuevas. Informativo.",
 oid: false
 }
+,
+{
+n: "Erasmus+ Reino Unido · National Agency",
+g: "organizaciones",
+u: "https://www.erasmusplus.org.uk/",
+d: "Agencia nacional británica: el Reino Unido vuelve a Erasmus+ el 1 de enero de 2027. Su web bloquea la consulta automática.",
+oid: false
+},
+{
+n: "Movetia · Erasmus+ Suiza",
+g: "organizaciones",
+u: "https://movetia.ch/en/erasmus/for-international-partners",
+d: "Agencia nacional suiza: Suiza participa como país asociado desde el 1 de enero de 2027.",
+oid: false
+},
+{
+n: "Association of Colleges · Reino Unido",
+g: "organizaciones",
+u: "https://www.aoc.co.uk/",
+d: "Asociación nacional de los colleges de Formación Profesional (Further Education) del Reino Unido.",
+oid: false
+},
+{
+n: "Convocatoria 2027 · EAC/A11/2026",
+g: "normativa",
+u: "https://eur-lex.europa.eu/legal-content/ES/ALL/?uri=OJ:C_202606148",
+d: "Convocatoria oficial 2027 (18-11-2026, 5.360 M €). KA1 de FP, escuelas, adultos y educación superior: 18 de febrero de 2027; asociaciones: 9 de marzo de 2027.",
+oid: false
+},
+{
+n: "SEPIE · Suiza y Reino Unido en 2027",
+g: "normativa",
+u: "http://sepie.es/doc/comunicacion/prensa/2026/nota_aclaraciones_uk_suiza.pdf",
+d: "Aclaraciones del SEPIE (17-09-2026): mismas reglas que un Estado miembro, visados, carta ECHE obligatoria para universidades y regla de «newcomer».",
+oid: false
+}
 ];
 
 var FUENTES = [
@@ -1884,6 +1920,9 @@ function escribirJSON_(clave, valor) {
 function getAvisos_() {
   var a = leerJSON_(PROP_AVISOS, null);
   if (a && a.length) return a;
+  // En la versión estática los avisos van en datos.js (build.mjs); en Apps Script
+  // AVISOS no existe y esta rama no se ejecuta.
+  if (typeof AVISOS !== 'undefined' && AVISOS && AVISOS.length) return AVISOS;
   return [];  // sin aviso por defecto; se fija con setAvisos([...])
 }
 
@@ -2157,6 +2196,9 @@ function getMeta() {
   ENTIDADES.forEach(function (e) { paises[e.pais] = true; });
   var paisesFichas = {};
   FICHAS.forEach(function (f) { paisesFichas[f.pais] = true; });
+  // Reino Unido y Suiza son países asociados a Erasmus+ desde el 1 de enero de 2027:
+  // aparecen en todos los filtros y desplegables aunque aún no haya fichas suyas.
+  ['Reino Unido', 'Suiza'].forEach(function (p) { paises[p] = true; paisesFichas[p] = true; });
   return {
     tipos: tipos,
     paises: Object.keys(paises).sort(),
