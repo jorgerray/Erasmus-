@@ -14,6 +14,7 @@
     organizadora: { etiqueta: 'Organizadora', corto: 'Organizadora' }
   };
   var AYUDA_OFICIAL = D.AYUDA_OFICIAL || '';
+  var AVISOS = D.AVISOS || [];
   var COBERTURA = D.COBERTURA || {};
   var FUENTES_SERVICIOS = [];
   var PROP_DISP = 'disp', PROP_ENLACES = 'enlaces', PROP_AVISOS = 'avisos', PROP_CURSOR = 'cursor', PROP_ALERTAS = 'alertas';
@@ -342,6 +343,9 @@ function fragmentoCon_(texto, terminoNorm) {
 function getAvisos_() {
   var a = leerJSON_(PROP_AVISOS, null);
   if (a && a.length) return a;
+  // En la versión estática los avisos van en datos.js (build.mjs); en Apps Script
+  // AVISOS no existe y esta rama no se ejecuta.
+  if (typeof AVISOS !== 'undefined' && AVISOS && AVISOS.length) return AVISOS;
   return [];  // sin aviso por defecto; se fija con setAvisos([...])
 }
 
@@ -399,6 +403,9 @@ function getMeta() {
   ENTIDADES.forEach(function (e) { paises[e.pais] = true; });
   var paisesFichas = {};
   FICHAS.forEach(function (f) { paisesFichas[f.pais] = true; });
+  // Reino Unido y Suiza son países asociados a Erasmus+ desde el 1 de enero de 2027:
+  // aparecen en todos los filtros y desplegables aunque aún no haya fichas suyas.
+  ['Reino Unido', 'Suiza'].forEach(function (p) { paises[p] = true; paisesFichas[p] = true; });
   return {
     tipos: tipos,
     paises: Object.keys(paises).sort(),

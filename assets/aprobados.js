@@ -1,1 +1,1 @@
-window.APROBADOS = {"cursos":[{"titulo":"Erasmus+ Mobility Documents & Resources","url":"https://www.learning-together.eu/erasmus-mobility-documents/","organizadora":"Learning Together","pais":"Portugal","aprobado":"2026-12-15"},{"titulo":"Advanced Teaching with AI - Pedagogy and Assessment","url":"https://www.learning-together.eu/courses-training/advanced-teaching-with-ai-pedagogy-assessment/","organizadora":"Learning Together","pais":"Portugal","aprobado":"2026-12-15"}]};
+window.APROBADOS = { cursos: [] };

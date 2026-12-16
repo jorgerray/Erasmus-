@@ -78,6 +78,17 @@
     return '<a href="' + esc(ok) + '" target="_blank" rel="noopener"' + (clase ? ' class="' + clase + '"' : '') + '>' + esc(texto) + ' ↗</a>';
   }
 
+  // ------------------------------------------------ Países asociados en 2027
+  // Reino Unido y Suiza participan en Erasmus+ como países asociados desde el
+  // 1 de enero de 2027 (Convocatoria 2027: EAC/A11/2026). Deben aparecer en
+  // todos los filtros, desplegables y búsquedas aunque aún no haya datos suyos.
+  var PAISES_2027 = ['Reino Unido', 'Suiza'];
+  function conPaises2027(lista) {
+    var out = (lista || []).slice();
+    PAISES_2027.forEach(function (p) { if (out.indexOf(p) === -1) out.push(p); });
+    return out.sort(function (a, b) { return normaliza(a).localeCompare(normaliza(b), 'es'); });
+  }
+
   function normaliza(s) {
     return String(s || '').toLowerCase()
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -201,7 +212,7 @@
   function enlaceExterno() {
     var el = $('busquedaWeb');
     if (!el) return;
-    var destinos = { Irlanda: 'Ireland', España: 'Spain', 'España (agencia)': 'Spain', Italia: 'Italy', Francia: 'France', Alemania: 'Germany', Polonia: 'Poland', Finlandia: 'Finland', Grecia: 'Greece', Croacia: 'Croatia', Chipre: 'Cyprus', Chequia: 'Czechia', Hungría: 'Hungary', Islandia: 'Iceland', Portugal: 'Portugal', Malta: 'Malta', Austria: 'Austria' };
+    var destinos = { Irlanda: 'Ireland', España: 'Spain', 'España (agencia)': 'Spain', Italia: 'Italy', Francia: 'France', Alemania: 'Germany', Polonia: 'Poland', Finlandia: 'Finland', Grecia: 'Greece', Croacia: 'Croatia', Chipre: 'Cyprus', Chequia: 'Czechia', Hungría: 'Hungary', Islandia: 'Iceland', Portugal: 'Portugal', Malta: 'Malta', Austria: 'Austria', 'Países Bajos': 'Netherlands', Eslovenia: 'Slovenia', 'Reino Unido': 'United Kingdom', Suiza: 'Switzerland' };
     var pais = $('paisBusqueda') ? $('paisBusqueda').value : 'todos';
     var q = $('q') ? $('q').value.trim() : '';
     var consulta = ['Erasmus+ KA122 VET', 'job shadowing', q, destinos[pais] || (pais !== 'todos' ? pais : '')].filter(Boolean).join(' ');
@@ -552,7 +563,8 @@
     'Grecia':[39.07,21.82],'España':[40.46,-3.75],'España (agencia)':[40.46,-3.75],'Bélgica':[50.50,4.47],
     'Chipre':[35.13,33.43],'Croacia':[45.10,15.20],'Finlandia':[61.92,25.75],'Islandia':[64.96,-19.02],
     'Suecia':[60.13,18.64],'Turquía':[38.96,35.24],'Chequia':[49.82,15.47],'Reino Unido':[55.38,-3.44],
-    'Países Bajos':[52.13,5.29],'Hungría':[47.16,19.50],'Varias sedes':[50.00,10.00]
+    'Países Bajos':[52.13,5.29],'Hungría':[47.16,19.50],'Varias sedes':[50.00,10.00],
+    'Suiza':[46.82,8.23],'Eslovenia':[46.15,14.99]
   };
 
   function fichasPorPais() {
@@ -673,7 +685,7 @@
     selT.innerHTML = '<option value="todos">Cualquier tema</option>' + opciones.map(function (o) {
       return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>';
     }).join('');
-    var paises = (estado.meta && (estado.meta.paisesFichas || estado.meta.paises)) || [];
+    var paises = conPaises2027((estado.meta && (estado.meta.paisesFichas || estado.meta.paises)) || []);
     selP.innerHTML = '<option value="todos">Cualquier país</option>' + paises.map(function (x) {
       return '<option value="' + esc(x) + '">' + esc(x) + '</option>';
     }).join('');
@@ -1296,7 +1308,7 @@
     if (!sel) return;
     var vistos = {};
     (estado.fuentes || []).forEach(function (f) { if (f.pais) vistos[f.pais] = true; });
-    var paises = Object.keys(vistos).sort(function (x, y) { return normaliza(x).localeCompare(normaliza(y), 'es'); });
+    var paises = conPaises2027(Object.keys(vistos));
     sel.innerHTML = '<option value="todos">País: todos</option>' +
       paises.map(function (p) { return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
   }
@@ -1371,7 +1383,7 @@
     var vistos = {};
     (estado.hoja || []).forEach(function (c) { if (c.p) vistos[c.p] = true; });
     sel.innerHTML = '<option value="todos">País: todos</option>' +
-      Object.keys(vistos).sort().map(function (p) { return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
+      conPaises2027(Object.keys(vistos)).map(function (p) { return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
   }
 
   function pintarPortales() {
@@ -1749,9 +1761,9 @@
     if (selP && selP.options.length <= 1) {
       var paises = {};
       candPendientes().forEach(function (c) { if (c.pais) paises[c.pais] = true; });
-      selP.innerHTML = '<option value="todos">País: todos</option>' + Object.keys(paises).sort(function (a, b) {
-        return normaliza(a).localeCompare(normaliza(b), 'es');
-      }).map(function (p) { return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
+      selP.innerHTML = '<option value="todos">País: todos</option>' + conPaises2027(Object.keys(paises)).map(function (p) {
+        return '<option value="' + esc(p) + '">' + esc(p) + '</option>';
+      }).join('');
     }
     var lista = candFiltradas();
     if (!lista.length) {
@@ -1876,7 +1888,7 @@
   }
 
   function candEstado(msg, tipo) {
-    var e = $('candPubEstado');
+    var e = $('publicaEstadoJ');
     if (!e) return;
     e.textContent = msg;
     e.className = 'estado' + (tipo ? ' gh-' + tipo : '');
@@ -1900,15 +1912,15 @@
   }
 
   function publicarCandidatas() {
-    var token = leer(CLAVE_GH, '') || ghTexto('ghToken');
-    var repo = leer(CLAVE_REPO, 'jorgerray/Erasmus-') || ghTexto('ghRepo');
-    if (!token) { candEstado('Falta el token. Guárdalo en «Cursos detectados y aprobados» y vuelve a intentarlo.', 'mal'); return; }
+    var token = ghValorToken() || leer(CLAVE_GH, '');
+    var repo = ghValorRepo() || leer(CLAVE_REPO, 'jorgerray/Erasmus-');
+    if (!token) { candEstado('Falta el token. Pégalo arriba y pulsa «Guardar token».', 'mal'); return; }
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { candEstado('El repositorio debe ser usuario/repositorio.', 'mal'); return; }
     var ap = candAprobadas(), de = candDescartadas();
     if (!ap.length && !de.length) { candEstado('No hay nada que publicar todavía.', 'mal'); return; }
     if (!window.confirm('¿Publicar ' + ap.length + ' aprobadas y ' + de.length + ' descartadas en ' + repo + '?')) return;
     candEstado('Publicando…');
-    if ($('btnPublicarCand')) $('btnPublicarCand').disabled = true;
+    if ($('btnPublicarJ')) $('btnPublicarJ').disabled = true;
     var hoy = new Date().toISOString().slice(0, 10);
     ghPut('candidatas-aprobadas.json', { generado: hoy, lista: ap }, 'Candidatas aprobadas: ' + ap.length, token, repo)
       .then(function (c1) {
@@ -1924,7 +1936,7 @@
         else if (cs[0] === 404) candEstado('Repositorio no encontrado (404).', 'mal');
         else candEstado('No se pudo publicar (HTTP ' + cs[0] + ').', 'mal');
       })
-      .then(function () { if ($('btnPublicarCand')) $('btnPublicarCand').disabled = false; });
+      .then(function () { if ($('btnPublicarJ')) $('btnPublicarJ').disabled = false; });
   }
 
   // ------------------------- Publicar en GitHub con token (Contents: Read and write)
@@ -1933,35 +1945,59 @@
 
   function ghTexto(sel) { return ($(sel) && $(sel).value || '').trim(); }
 
-  function ghEstado(msg, tipo) {
-    var e = $('publicaEstado');
+  // El mismo bloque existe en dos vistas: Cursos (ids sin sufijo) y Job
+  // shadowing (ids con sufijo «J»). Los mensajes se escriben en el panel visible.
+  function ghEstado(msg, tipo, suf) {
+    var e = $('publicaEstado' + (suf || ''));
     if (!e) return;
     e.textContent = msg;
     e.className = 'estado' + (tipo ? ' gh-' + tipo : '');
   }
 
+  function ghEstadoAmbos(msg, tipo) {
+    ghEstado(msg, tipo, '');
+    ghEstado(msg, tipo, 'J');
+  }
+
+  /** Valor de los dos paneles: primero el de la vista activa, luego el otro. */
+  function ghValorToken() {
+    var activo = estado.vista === 'shadowing' ? 'ghTokenJ' : 'ghToken';
+    var otro = estado.vista === 'shadowing' ? 'ghToken' : 'ghTokenJ';
+    return ghTexto(activo) || ghTexto(otro);
+  }
+  function ghValorRepo() {
+    var activo = estado.vista === 'shadowing' ? 'ghRepoJ' : 'ghRepo';
+    var otro = estado.vista === 'shadowing' ? 'ghRepo' : 'ghRepoJ';
+    return ghTexto(activo) || ghTexto(otro);
+  }
+
   function cargarConfigGitHub() {
     var t = leer(CLAVE_GH, '');
     var r = leer(CLAVE_REPO, 'jorgerray/Erasmus-');
-    if ($('ghToken') && t) $('ghToken').value = t;
-    if ($('ghRepo') && r) $('ghRepo').value = r;
+    ['ghToken', 'ghTokenJ'].forEach(function (id) { if ($(id) && t) $(id).value = t; });
+    ['ghRepo', 'ghRepoJ'].forEach(function (id) { if ($(id) && r) $(id).value = r; });
   }
 
-  function guardarConfigGitHub() {
-    var t = ghTexto('ghToken');
-    var r = ghTexto('ghRepo');
-    if (!/^[\w.-]+\/[\w.-]+$/.test(r)) { ghEstado('El repositorio debe escribirse como usuario/repositorio.', 'mal'); return; }
-    if (!t) { ghEstado('Falta el token.', 'mal'); return; }
+  function guardarConfigGitHub(suf) {
+    // Con addEventListener llega un Event: solo se acepta 'J' o nada.
+    suf = (typeof suf === 'string' && suf === 'J') ? 'J' : '';
+    var otro = suf === 'J' ? '' : 'J';
+    var t = ghTexto('ghToken' + suf) || ghTexto('ghToken' + otro);
+    var r = ghTexto('ghRepo' + suf) || ghTexto('ghRepo' + otro);
+    if (!/^[\w.-]+\/[\w.-]+$/.test(r)) { ghEstadoAmbos('El repositorio debe escribirse como usuario/repositorio.', 'mal'); return; }
+    if (!t) { ghEstadoAmbos('Falta el token.', 'mal'); return; }
     guardar(CLAVE_GH, t);
     guardar(CLAVE_REPO, r);
-    ghEstado('Token guardado en este navegador.', 'ok');
+    ['ghToken', 'ghTokenJ'].forEach(function (id) { if ($(id)) $(id).value = t; });
+    ['ghRepo', 'ghRepoJ'].forEach(function (id) { if ($(id)) $(id).value = r; });
+    ghEstadoAmbos('Token guardado en este navegador.', 'ok');
   }
 
   function borrarTokenGitHub() {
     try { localStorage.removeItem(CLAVE_GH); } catch (e) {}
     try { localStorage.removeItem(CLAVE_REPO); } catch (e) {}
-    if ($('ghToken')) $('ghToken').value = '';
-    ghEstado('Token borrado de este navegador.', 'ok');
+    ['ghToken', 'ghTokenJ'].forEach(function (id) { if ($(id)) $(id).value = ''; });
+    ghEstadoAmbos('Token borrado de este navegador.', 'ok');
   }
 
   /** Lista completa de aprobados: los publicados más los de este navegador. */
@@ -2016,8 +2052,8 @@
 
   /** Token y repositorio guardados en este navegador, si los hay. */
   function credencialesGuardadas() {
-    var t = ghTexto('ghToken') || leer(CLAVE_GH, '') || '';
-    var r = ghTexto('ghRepo') || leer(CLAVE_REPO, 'jorgerray/Erasmus-') || '';
+    var t = ghValorToken() || leer(CLAVE_GH, '') || '';
+    var r = ghValorRepo() || leer(CLAVE_REPO, 'jorgerray/Erasmus-') || '';
     return { token: t, repo: r };
   }
 
@@ -2051,8 +2087,8 @@
 
   /** Escribe aprobados.json en el repositorio (crea o actualiza). */
   function publicarEnGitHub() {
-    var token = ghTexto('ghToken') || leer(CLAVE_GH, '');
-    var repo = ghTexto('ghRepo') || leer(CLAVE_REPO, 'jorgerray/Erasmus-');
+    var token = ghValorToken() || leer(CLAVE_GH, '');
+    var repo = ghValorRepo() || leer(CLAVE_REPO, 'jorgerray/Erasmus-');
     if (!token) { ghEstado('Falta el token. Pégalo y pulsa «Guardar token».', 'mal'); return; }
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { ghEstado('Repositorio mal escrito: debe ser usuario/repositorio.', 'mal'); return; }
 
@@ -2263,9 +2299,9 @@
       pintarWizard();
       pintarPaisesFuente();
       pintarMapa();
-      pintarPaisesBusqueda(m.paisesFichas || m.paises);
-      pintarPaisesFicha(m.paisesFichas || m.paises);
-      pintarPaises(m.paises);
+      pintarPaisesBusqueda(conPaises2027(m.paisesFichas || m.paises));
+      pintarPaisesFicha(conPaises2027(m.paisesFichas || m.paises));
+      pintarPaises(conPaises2027(m.paises));
       pintarPaisesHoja();
       pintarGruposPort();
       pintarPortales();
@@ -2283,7 +2319,7 @@
   }
 
   // ------------------------------------------------------------- vistas
-  var VISTAS = { inicio: 'Inicio', cursos: 'Cursos de formación', shadowing: 'Job shadowing' };
+  var VISTAS = { inicio: 'Inicio', cursos: 'Cursos de formación', shadowing: 'Job shadowing', revision: 'Revisión y aprobados' };
 
   function vistaDeUrl() {
     var h = (location.hash || '').replace(/^#\/?/, '').toLowerCase();
@@ -2304,7 +2340,8 @@
   var PAISES_SOCIO = ['todos', 'Irlanda', 'Malta', 'Portugal', 'Francia', 'Italia', 'Alemania',
     'Polonia', 'Finlandia', 'Suecia', 'Países Bajos', 'Bélgica', 'Austria', 'Grecia', 'Croacia',
     'Chequia', 'Hungría', 'Islandia', 'Estonia', 'Lituania', 'Letonia', 'Eslovenia', 'Eslovaquia',
-    'Rumanía', 'Bulgaria', 'Dinamarca', 'Noruega', 'Turquía', 'Chipre'];
+    'Rumanía', 'Bulgaria', 'Dinamarca', 'Noruega', 'Turquía', 'Chipre',
+    'Reino Unido', 'Suiza'];
 
   var ATAJOS_SOCIO = [
     { t: 'mecanizado CNC', p: 'todos', tipo: 'todas', e: 'Mecanizado y CNC' },
@@ -2312,7 +2349,9 @@
     { t: 'mantenimiento electromecánico automatización', p: 'todos', tipo: 'todas', e: 'Electromecánica' },
     { t: 'energía renovable eficiencia', p: 'todos', tipo: 'todas', e: 'Energía' },
     { t: 'job shadowing VET', p: 'Irlanda', tipo: 'todas', e: 'Job shadowing · Irlanda' },
-    { t: 'job shadowing VET', p: 'Malta', tipo: 'todas', e: 'Job shadowing · Malta' }
+    { t: 'job shadowing VET', p: 'Malta', tipo: 'todas', e: 'Job shadowing · Malta' },
+    { t: 'job shadowing VET', p: 'Reino Unido', tipo: 'todas', e: 'Job shadowing · Reino Unido' },
+    { t: 'job shadowing VET', p: 'Suiza', tipo: 'todas', e: 'Job shadowing · Suiza' }
   ];
 
   function enlacesSocio(tema, pais, tipo) {
@@ -2384,7 +2423,7 @@
 
     if (v !== 'inicio') {
       var sel = $('modalidad');
-      if (sel) sel.value = (v === 'cursos') ? 'curso' : v;
+      if (sel) sel.value = (v === 'cursos') ? 'curso' : (v === 'shadowing' ? 'shadowing' : 'curso');
       if ($('vistaActual')) $('vistaActual').textContent = VISTAS[v];
       document.title = VISTAS[v] + ' · Buscador Erasmus+';
     } else {
@@ -2597,7 +2636,6 @@
     // Entidades candidatas
     if ($('btnAprobarTodasCand')) $('btnAprobarTodasCand').addEventListener('click', aprobarTodasCand);
     if ($('btnDescargarCand')) $('btnDescargarCand').addEventListener('click', descargarCandidatas);
-    if ($('btnPublicarCand')) $('btnPublicarCand').addEventListener('click', publicarCandidatas);
     if ($('qCand')) $('qCand').addEventListener('input', pintarCandidatas);
     if ($('fCandTipo')) $('fCandTipo').addEventListener('change', pintarCandidatas);
     if ($('fCandPais')) $('fCandPais').addEventListener('change', pintarCandidatas);
@@ -2654,8 +2692,11 @@
       if (r) { recuperarDescarte(r.getAttribute('data-recuperar')); return; }
     });
     if ($('btnPublicar')) $('btnPublicar').addEventListener('click', publicarEnGitHub);
-    if ($('btnGuardarToken')) $('btnGuardarToken').addEventListener('click', guardarConfigGitHub);
+    if ($('btnGuardarToken')) $('btnGuardarToken').addEventListener('click', function () { guardarConfigGitHub(''); });
     if ($('btnBorrarToken')) $('btnBorrarToken').addEventListener('click', borrarTokenGitHub);
+    if ($('btnPublicarJ')) $('btnPublicarJ').addEventListener('click', publicarCandidatas);
+    if ($('btnGuardarTokenJ')) $('btnGuardarTokenJ').addEventListener('click', function () { guardarConfigGitHub('J'); });
+    if ($('btnBorrarTokenJ')) $('btnBorrarTokenJ').addEventListener('click', borrarTokenGitHub);
     cargarConfigGitHub();
     pintarAprobados();
     if ($('qRevisa')) $('qRevisa').addEventListener('input', pintarRevisa);
