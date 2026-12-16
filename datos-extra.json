@@ -1,5 +1,5 @@
 {
- "_nota": "Entidades y semillas verificadas por HTTP el 2026-12-15. Ningún dato inventado: los correos salen de las webs citadas en evidencia. OID solo cuando la fuente lo publica.",
+ "_nota": "Entidades y semillas verificadas por HTTP el 2026-12-15 y 2026-12-16. 16-12: 43 entidades de Reino Unido y Suiza y 3 fuentes UK, con correos tomados de sus webs; Ningún dato inventado: los correos salen de las webs citadas en evidencia. OID solo cuando la fuente lo publica.",
  "entidades": [
   {
    "id": "mobilityfriends",
@@ -9,7 +9,9 @@
    "ciudad": "Barcelos",
    "oid": "",
    "web": "https://mobilityfriends.org/job-shadowing/",
-   "emails": ["info@mobilityfriends.org"],
+   "emails": [
+    "info@mobilityfriends.org"
+   ],
    "telefono": "",
    "perfiles": "Acogida Erasmus+ con observación en escuelas y empresas locales",
    "nota": "Job shadowing de profesorado en Barcelos. Página comprobada el 2026-12-15 (HTTP 200). Correo de su página de contactos.",
@@ -24,7 +26,10 @@
    "ciudad": "Sicilia",
    "oid": "",
    "web": "https://www.promimpresa.eu/job-shadowing-erasmus-mobility/",
-   "emails": ["giulia.raimondi@promimpresa.it", "info@promimpresa.it"],
+   "emails": [
+    "giulia.raimondi@promimpresa.it",
+    "info@promimpresa.it"
+   ],
    "telefono": "",
    "perfiles": "Job shadowing en empresas y centros de FP sicilianos: agroalimentario, mecánica, turismo",
    "nota": "Página de job shadowing comprobada el 2026-12-15 (HTTP 200).",
@@ -39,7 +44,9 @@
    "ciudad": "Roma",
    "oid": "",
    "web": "https://infoleducation.com/erasmus-job-shadowing/",
-   "emails": ["info@infoleducation.com"],
+   "emails": [
+    "info@infoleducation.com"
+   ],
    "telefono": "",
    "perfiles": "Job shadowing KA1 en escuelas y centros de FP de Roma (3-5 días), con escuela de acogida asignada",
    "nota": "Página comprobada el 2026-12-15 (HTTP 200).",
@@ -54,7 +61,9 @@
    "ciudad": "Florencia",
    "oid": "",
    "web": "https://smallcodes.com/index.php/en/job-shadowing-florence/",
-   "emails": ["silvia.randaccio@smallcodes.com"],
+   "emails": [
+    "silvia.randaccio@smallcodes.com"
+   ],
    "telefono": "",
    "perfiles": "Job shadowing de 5 días en escuelas y centros de FP toscanos, con enfoque metodológico y TIC",
    "nota": "Correo de la responsable, publicado en su página de job shadowing (HTTP 200 el 2026-12-15).",
@@ -69,7 +78,9 @@
    "ciudad": "Sliema",
    "oid": "",
    "web": "https://www.lexema.net/job-shadowing",
-   "emails": ["info@lexema.net"],
+   "emails": [
+    "info@lexema.net"
+   ],
    "telefono": "",
    "perfiles": "Job shadowing KA1 en escuelas y empresas maltesas (3-5 días)",
    "nota": "Página comprobada el 2026-12-15 (HTTP 200). El rango de precio (~490 €/semana) lo publica su propia web: compruébalo por escrito.",
@@ -84,7 +95,9 @@
    "ciudad": "",
    "oid": "",
    "web": "https://www.projectedu.eu/our-courses/job-shadowing-in-malta",
-   "emails": ["info@projectedu.eu"],
+   "emails": [
+    "info@projectedu.eu"
+   ],
    "telefono": "",
    "perfiles": "Job shadowing de 5 días en escuelas de Malta para docentes y equipos directivos",
    "nota": "Página comprobada el 2026-12-15 (HTTP 200).",
@@ -99,7 +112,9 @@
    "ciudad": "Limassol",
    "oid": "",
    "web": "https://shipcon.eu.com/erasmus-job-shadowing/",
-   "emails": ["info@shipcon.eu.com"],
+   "emails": [
+    "info@shipcon.eu.com"
+   ],
    "telefono": "",
    "perfiles": "Job shadowing KA1 en escuelas y organizaciones chipriotas (3-5 días); también en Barcelona",
    "nota": "Página comprobada el 2026-12-15 (HTTP 200).",
@@ -114,7 +129,9 @@
    "ciudad": "Atenas",
    "oid": "",
    "web": "https://mobilities.akmi-international.com/staff/job-shadowing/",
-   "emails": ["euprojects@akmi-international.com"],
+   "emails": [
+    "euprojects@akmi-international.com"
+   ],
    "telefono": "",
    "perfiles": "Job shadowing de profesorado en escuelas y centros de FP griegos, de 2 a 14 días",
    "nota": "Página comprobada el 2026-12-15 (HTTP 200).",
@@ -129,7 +146,9 @@
    "ciudad": "Split",
    "oid": "",
    "web": "https://www.erasmus-croatia.com/job-shadowing",
-   "emails": ["teacher.training@jantar.hr"],
+   "emails": [
+    "teacher.training@jantar.hr"
+   ],
    "telefono": "",
    "perfiles": "Job shadowing en escuelas croatas, de 2 a 60 días, sin coste para el participante",
    "nota": "Su web anuncia job shadowing gratuito. Página comprobada el 2026-12-15 (HTTP 200). Confirmar por escrito qué incluye.",
@@ -144,7 +163,9 @@
    "ciudad": "Sevilla",
    "oid": "",
    "web": "https://piktalent.com/countries/spain/job-shadowing-internships",
-   "emails": ["info@piktalent.com"],
+   "emails": [
+    "info@piktalent.com"
+   ],
    "telefono": "",
    "perfiles": "Job shadowing KA1 en empresas y centros de FP españoles (Sevilla y otras sedes), 3-14 días",
    "nota": "Trabaja sobre todo con alumnado (prácticas); el job shadowing de profesorado hay que confirmarlo. Página HTTP 200 el 2026-12-15.",
@@ -159,7 +180,9 @@
    "ciudad": "Dublín",
    "oid": "",
    "web": "https://www.dcas.ie/erasmus",
-   "emails": ["ayesha@dcas.ie"],
+   "emails": [
+    "ayesha@dcas.ie"
+   ],
    "telefono": "",
    "perfiles": "Job shadowing en Dublín, incluido programa de IA y Computer Science, y formación de profesorado",
    "nota": "Página comprobada el 2026-12-15 (HTTP 200).",
@@ -174,7 +197,9 @@
    "ciudad": "Maia / Oporto",
    "oid": "",
    "web": "https://www.learning-together.eu/job-shadowing/",
-   "emails": ["learningtogether.eu@sinerconsult.pt"],
+   "emails": [
+    "learningtogether.eu@sinerconsult.pt"
+   ],
    "telefono": "",
    "perfiles": "Job shadowing en escuelas portuguesas, 3-5 días, con certificado Europass",
    "nota": "Ya estaba como fuente de cursos; esta es su página de job shadowing (HTTP 200 el 2026-12-15).",
@@ -189,7 +214,9 @@
    "ciudad": "Eindhoven",
    "oid": "",
    "web": "https://summa-onderwijs.nl/en/international-collaboration/",
-   "emails": ["internationalisering@summacollege.nl"],
+   "emails": [
+    "internationalisering@summacollege.nl"
+   ],
    "telefono": "",
    "perfiles": "Centro de FP con talleres de mecánica; movilidad de estudiantes y personal, visitas de estudio y job shadowing (Hospitationen)",
    "nota": "Página EN de colaboración internacional comprobada el 2026-12-15 (HTTP 200).",
@@ -204,7 +231,9 @@
    "ciudad": "",
    "oid": "",
    "web": "https://sites.google.com/tulliobuzzi.edu.it/erasmusplus-itsbuzzi/news",
-   "emails": ["potf010003@istruzione.it"],
+   "emails": [
+    "potf010003@istruzione.it"
+   ],
    "telefono": "",
    "perfiles": "Instituto técnico; ha acogido job shadowing de docentes europeos en Energía, Mecánica y talleres",
    "nota": "Página Erasmus+ propia del centro. Correo institucional del centro (PEC/istruzione).",
@@ -219,7 +248,9 @@
    "ciudad": "Kranj",
    "oid": "",
    "web": "https://www.sckr.si/mic/projekti/41-erasmus-plus/345-incoming-mobility-at-school-centre-kranj-erasmus-vet",
-   "emails": ["stasa.slapnik@sckr.si"],
+   "emails": [
+    "stasa.slapnik@sckr.si"
+   ],
    "telefono": "",
    "perfiles": "Acoge aprendices y personal entrante Erasmus+ VET, con talleres y empresas locales",
    "nota": "Correo de la coordinadora Erasmus+ publicado en su web.",
@@ -234,7 +265,9 @@
    "ciudad": "Vila Verde",
    "oid": "",
    "web": "https://epatv.pt/",
-   "emails": ["secretaria.vilaverde@epatv.pt"],
+   "emails": [
+    "secretaria.vilaverde@epatv.pt"
+   ],
    "telefono": "",
    "perfiles": "Escuela profesional; acoge profesorado europeo en job shadowing",
    "nota": "Correo de secretaría publicado en su web.",
@@ -249,7 +282,9 @@
    "ciudad": "Espoo",
    "oid": "E10084565",
    "web": "https://www.omnia.fi/en/about-omnia/development-and-cooperation/internationality-at-omnia/",
-   "emails": ["kv-palvelut@omnia.fi"],
+   "emails": [
+    "kv-palvelut@omnia.fi"
+   ],
    "telefono": "",
    "perfiles": "Centro de FP finlandés; recibe unos 170 estudiantes extranjeros al año y organiza study visits",
    "nota": "OID E10084565 según la ficha del centro. Correo de servicios centrales.",
@@ -264,7 +299,9 @@
    "ciudad": "Lübeck",
    "oid": "",
    "web": "https://www.epshl.de/",
-   "emails": ["europa@epshl.de"],
+   "emails": [
+    "europa@epshl.de"
+   ],
    "telefono": "",
    "perfiles": "Europaschule; intercambios de alumnado y profesorado con centros europeos",
    "nota": "Correo del equipo Europa publicado en su web.",
@@ -279,7 +316,9 @@
    "ciudad": "",
    "oid": "E10029959",
    "web": "https://www.verganinavarra.edu.it/pagine/en-erasmus",
-   "emails": ["feis011004@istruzione.it"],
+   "emails": [
+    "feis011004@istruzione.it"
+   ],
    "telefono": "",
    "perfiles": "Instituto; acoge movilidad internacional de alumnado y personal",
    "nota": "OID E10029959 según la fuente. Correo institucional del centro.",
@@ -294,7 +333,9 @@
    "ciudad": "Lisboa",
    "oid": "",
    "web": "https://cenfim.pt/",
-   "emails": ["jose.fonseca@cenfim.pt"],
+   "emails": [
+    "jose.fonseca@cenfim.pt"
+   ],
    "telefono": "",
    "perfiles": "Formación profesional para metalurgia y metalomecánica; acogió 40 horas de job shadowing de docentes tecnológicos",
    "nota": "Centro especializado en metal: encaje directo con Fabricación Mecánica.",
@@ -309,7 +350,9 @@
    "ciudad": "",
    "oid": "",
    "web": "https://www.dcterra.nl/",
-   "emails": ["internationalisering@dcterra.nl"],
+   "emails": [
+    "internationalisering@dcterra.nl"
+   ],
    "telefono": "",
    "perfiles": "Centro de FP con talleres de mecánica; equipo de internacionalización para proyectos y intercambios",
    "nota": "Correo del equipo de internacionalización.",
@@ -324,7 +367,9 @@
    "ciudad": "Cork",
    "oid": "",
    "web": "https://tramoreroadcampus.ie/erasmus-at-tramore-road-campus/",
-   "emails": ["tramoreroadcampus@corketb.ie"],
+   "emails": [
+    "tramoreroadcampus@corketb.ie"
+   ],
    "telefono": "",
    "perfiles": "Campus que acoge a profesorado y alumnado visitantes de centros socios europeos",
    "nota": "Campus distinto del Cork College of FET ya listado; se conserva por sede.",
@@ -354,22 +399,798 @@
    "ciudad": "Bergara",
    "oid": "",
    "web": "https://maltuna.eus/en/toward-the-learning-factory-eqf5-eqf6-course-based-on-lcamp-project-cove-in-advanced-manufacturing/",
-   "emails": ["info@maltuna.eus"],
+   "emails": [
+    "info@maltuna.eus"
+   ],
    "telefono": "",
    "perfiles": "Curso BIP 'Towards the Learning Factory EQF5/EQF6': Industria 4.0 y fabricación avanzada",
    "nota": "Centro de FP con curso propio de fabricación avanzada.",
    "estado": "por confirmar",
    "evidencia": "https://maltuna.eus/en/contact/"
+  },
+  {
+   "id": "wlc",
+   "nombre": "West London College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Londres",
+   "oid": "",
+   "web": "https://www.westlondoncollege.ac.uk/",
+   "emails": [
+    "international@wlc.ac.uk"
+   ],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Londres: cursos técnicos y aprendizajes.",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.westlondoncollege.ac.uk/"
+  },
+  {
+   "id": "cityofglasgow",
+   "nombre": "City of Glasgow College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Glasgow",
+   "oid": "",
+   "web": "https://www.cityofglasgowcollege.ac.uk/",
+   "emails": [
+    "international@cityofglasgowcollege.ac.uk"
+   ],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Glasgow: formación técnica y profesional.",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.cityofglasgowcollege.ac.uk/"
+  },
+  {
+   "id": "edinburghcol",
+   "nombre": "Edinburgh College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Edimburgo",
+   "oid": "",
+   "web": "https://www.edinburghcollege.ac.uk/",
+   "emails": [
+    "international@edinburghcollege.ac.uk"
+   ],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Edimburgo.",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.edinburghcollege.ac.uk/"
+  },
+  {
+   "id": "sheffcol",
+   "nombre": "The Sheffield College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Sheffield",
+   "oid": "",
+   "web": "https://www.sheffcol.ac.uk/",
+   "emails": [
+    "international.office@sheffcol.ac.uk"
+   ],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Sheffield.",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.sheffcol.ac.uk/"
+  },
+  {
+   "id": "blackpool",
+   "nombre": "Blackpool and The Fylde College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Blackpool",
+   "oid": "",
+   "web": "https://www.blackpool.ac.uk/",
+   "emails": [
+    "international@blackpool.ac.uk"
+   ],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Blackpool (Lancashire).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.blackpool.ac.uk/"
+  },
+  {
+   "id": "forthvalley",
+   "nombre": "Forth Valley College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Falkirk",
+   "oid": "",
+   "web": "https://www.forthvalley.ac.uk/",
+   "emails": [
+    "international@forthvalley.ac.uk"
+   ],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Falkirk (Escocia).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.forthvalley.ac.uk/"
+  },
+  {
+   "id": "cavc",
+   "nombre": "Cardiff and Vale College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Cardiff",
+   "oid": "",
+   "web": "https://www.cavc.ac.uk/",
+   "emails": [
+    "info@cavc.ac.uk"
+   ],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Cardiff (Gales).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027. Contacto general de su web (no consta correo de la oficina internacional).",
+   "estado": "por confirmar",
+   "evidencia": "https://www.cavc.ac.uk/"
+  },
+  {
+   "id": "belfastmet",
+   "nombre": "Belfast Metropolitan College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Belfast",
+   "oid": "",
+   "web": "https://www.belfastmet.ac.uk/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Belfast (Irlanda del Norte).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027. Sin correo publicado en la web; contacto por formulario.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.belfastmet.ac.uk/"
+  },
+  {
+   "id": "leicestercol",
+   "nombre": "Leicester College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Leicester",
+   "oid": "",
+   "web": "https://www.leicestercollege.ac.uk/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Leicester.",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.leicestercollege.ac.uk/"
+  },
+  {
+   "id": "nottinghamcol",
+   "nombre": "Nottingham College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Nottingham",
+   "oid": "",
+   "web": "https://www.nottinghamcollege.ac.uk/",
+   "emails": [
+    "enquiries@nottinghamcollege.ac.uk"
+   ],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Nottingham.",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027. Contacto general de su web (no consta correo de la oficina internacional).",
+   "estado": "por confirmar",
+   "evidencia": "https://www.nottinghamcollege.ac.uk/"
+  },
+  {
+   "id": "sunderlandcol",
+   "nombre": "Sunderland College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Sunderland",
+   "oid": "",
+   "web": "https://www.sunderlandcollege.ac.uk/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Sunderland.",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.sunderlandcollege.ac.uk/"
+  },
+  {
+   "id": "mbro",
+   "nombre": "Middlesbrough College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Middlesbrough",
+   "oid": "",
+   "web": "https://www.mbro.ac.uk/",
+   "emails": [
+    "courseinformation@mbro.ac.uk"
+   ],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Middlesbrough.",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027. Contacto general de su web (no consta correo de la oficina internacional).",
+   "estado": "por confirmar",
+   "evidencia": "https://www.mbro.ac.uk/"
+  },
+  {
+   "id": "nescol",
+   "nombre": "North East Scotland College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Aberdeen",
+   "oid": "",
+   "web": "https://www.nescol.ac.uk/",
+   "emails": [
+    "enquiry@nescol.ac.uk"
+   ],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Aberdeen (Escocia).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027. Contacto general de su web (no consta correo de la oficina internacional).",
+   "estado": "por confirmar",
+   "evidencia": "https://www.nescol.ac.uk/"
+  },
+  {
+   "id": "westoncol",
+   "nombre": "Weston College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Weston-super-Mare",
+   "oid": "",
+   "web": "https://www.weston.ac.uk/",
+   "emails": [
+    "enquiries@weston.ac.uk"
+   ],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Weston-super-Mare (Somerset).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027. Contacto general de su web (no consta correo de la oficina internacional).",
+   "estado": "por confirmar",
+   "evidencia": "https://www.weston.ac.uk/"
+  },
+  {
+   "id": "warwickshire",
+   "nombre": "Warwickshire College Group",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Leamington Spa",
+   "oid": "",
+   "web": "https://www.warwickshire.ac.uk/",
+   "emails": [
+    "info@warwickshire.ac.uk"
+   ],
+   "telefono": "",
+   "perfiles": "Grupo de colleges de Further Education (FP) con sede en Leamington Spa (Warwickshire).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027. Contacto general de su web (no consta correo de la oficina internacional).",
+   "estado": "por confirmar",
+   "evidencia": "https://www.warwickshire.ac.uk/"
+  },
+  {
+   "id": "barnsleycol",
+   "nombre": "Barnsley College",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Barnsley",
+   "oid": "",
+   "web": "https://www.barnsley.ac.uk/",
+   "emails": [
+    "info@barnsley.ac.uk"
+   ],
+   "telefono": "",
+   "perfiles": "College de Further Education (FP) en Barnsley (Yorkshire).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027. Contacto general de su web (no consta correo de la oficina internacional).",
+   "estado": "por confirmar",
+   "evidencia": "https://www.barnsley.ac.uk/"
+  },
+  {
+   "id": "ncg",
+   "nombre": "NCG (Newcastle College Group)",
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "ciudad": "Newcastle",
+   "oid": "",
+   "web": "https://www.ncg.ac.uk/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Grupo de colleges de Further Education (FP) con sede en Newcastle.",
+   "nota": "Web no comprobada: el sitio bloquea las peticiones automáticas (2026-12-16). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.ncg.ac.uk/"
+  },
+  {
+   "id": "nileuk",
+   "nombre": "NILE · Norwich Institute for Language Education",
+   "tipo": "organizadora",
+   "pais": "Reino Unido",
+   "ciudad": "Norwich",
+   "oid": "",
+   "web": "https://www.nile-elt.com/",
+   "emails": [
+    "info@nile-elt.com"
+   ],
+   "telefono": "",
+   "perfiles": "Escuela de formación de profesorado de inglés en Norwich; anuncia financiación Erasmus+ para sus cursos presenciales desde 2027.",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027. Contacto de su web. En «Cursos» ya figura como NILE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.nile-elt.com/"
+  },
+  {
+   "id": "pilgrims",
+   "nombre": "Pilgrims Teacher Training",
+   "tipo": "organizadora",
+   "pais": "Reino Unido",
+   "ciudad": "Canterbury",
+   "oid": "",
+   "web": "https://www.pilgrims.co.uk/",
+   "emails": [
+    "info@pilgrimsteachertraining.eu"
+   ],
+   "telefono": "",
+   "perfiles": "Formación de profesorado de inglés y metodología; publica «Teacher Training Courses 2027» y cómo financiar con Erasmus+.",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027. Contacto de su web.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.pilgrims.co.uk/"
+  },
+  {
+   "id": "ihlondon",
+   "nombre": "International House London",
+   "tipo": "organizadora",
+   "pais": "Reino Unido",
+   "ciudad": "Londres",
+   "oid": "",
+   "web": "https://www.ihlondon.com/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Escuela de idiomas y formación de profesorado (Teacher Training) en Londres.",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027. Sin correo publicado en la web.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.ihlondon.com/"
+  },
+  {
+   "id": "hilderstone",
+   "nombre": "Hilderstone College",
+   "tipo": "organizadora",
+   "pais": "Reino Unido",
+   "ciudad": "Broadstairs",
+   "oid": "",
+   "web": "https://www.hilderstone.ac.uk/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Colegio de inglés para adultos y formación de profesorado en Broadstairs (Kent).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Reino Unido vuelve a Erasmus+ como país asociado desde el 1 de enero de 2027. Sin correo publicado en la web.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.hilderstone.ac.uk/"
+  },
+  {
+   "id": "ehb",
+   "nombre": "EHB · Escuela Superior Federal de Formación Profesional",
+   "tipo": "instituto",
+   "pais": "Suiza",
+   "ciudad": "Zollikofen (Berna)",
+   "oid": "",
+   "web": "https://www.ehb.swiss/",
+   "emails": [
+    "erik.swars@ehb.swiss"
+   ],
+   "telefono": "",
+   "perfiles": "Escuela superior federal de formación profesional (EHB): formación de profesorado de FP e investigación.",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Contacto publicado en su web.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.ehb.swiss/"
+  },
+  {
+   "id": "gibb",
+   "nombre": "gibb Berufsfachschule Bern",
+   "tipo": "instituto",
+   "pais": "Suiza",
+   "ciudad": "Berna",
+   "oid": "",
+   "web": "https://www.gibb.ch/",
+   "emails": [
+    "info@gibb.ch"
+   ],
+   "telefono": "",
+   "perfiles": "Escuela profesional (Berufsfachschule) de Berna: formación inicial y continua.",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Contacto general de su web.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.gibb.ch/"
+  },
+  {
+   "id": "bbbaden",
+   "nombre": "BBB Berufsfachschule Baden",
+   "tipo": "instituto",
+   "pais": "Suiza",
+   "ciudad": "Baden",
+   "oid": "",
+   "web": "https://www.bbbaden.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Escuela profesional (Berufsfachschule) de Baden (Argovia).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.bbbaden.ch/"
+  },
+  {
+   "id": "bbw",
+   "nombre": "BBW Berufsbildungsschule Winterthur",
+   "tipo": "instituto",
+   "pais": "Suiza",
+   "ciudad": "Winterthur",
+   "oid": "",
+   "web": "https://www.bbw.ch/",
+   "emails": [
+    "info@bbw.ch"
+   ],
+   "telefono": "",
+   "perfiles": "Escuela de formación profesional de Winterthur (Zúrich).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Contacto general de su web.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.bbw.ch/"
+  },
+  {
+   "id": "cpnv",
+   "nombre": "CPNV · Centre professionnel du Nord vaudois",
+   "tipo": "instituto",
+   "pais": "Suiza",
+   "ciudad": "Yverdon-les-Bains",
+   "oid": "",
+   "web": "https://www.cpnv.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Centro profesional del norte del cantón de Vaud (Yverdon-les-Bains): formación profesional y técnica.",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.cpnv.ch/"
+  },
+  {
+   "id": "supsi",
+   "nombre": "SUPSI · Scuola universitaria professionale della Svizzera italiana",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Lugano",
+   "oid": "",
+   "web": "https://www.supsi.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.supsi.ch/"
+  },
+  {
+   "id": "zhaw",
+   "nombre": "ZHAW · Zürcher Hochschule für Angewandte Wissenschaften",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Winterthur",
+   "oid": "",
+   "web": "https://www.zhaw.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.zhaw.ch/"
+  },
+  {
+   "id": "bfh",
+   "nombre": "BFH · Berner Fachhochschule",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Berna",
+   "oid": "",
+   "web": "https://www.bfh.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.bfh.ch/"
+  },
+  {
+   "id": "hesso",
+   "nombre": "HES-SO · Haute école spécialisée de Suisse occidentale",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Lausana",
+   "oid": "",
+   "web": "https://www.hes-so.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.hes-so.ch/"
+  },
+  {
+   "id": "fhnw",
+   "nombre": "FHNW · Fachhochschule Nordwestschweiz",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Muttenz",
+   "oid": "",
+   "web": "https://www.fhnw.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.fhnw.ch/"
+  },
+  {
+   "id": "hslu",
+   "nombre": "HSLU · Hochschule Luzern",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Lucerna",
+   "oid": "",
+   "web": "https://www.hslu.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.hslu.ch/"
+  },
+  {
+   "id": "ost",
+   "nombre": "OST · Ostschweizer Fachhochschule",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Rapperswil",
+   "oid": "",
+   "web": "https://www.ost.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.ost.ch/"
+  },
+  {
+   "id": "ethz",
+   "nombre": "ETH Zürich",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Zúrich",
+   "oid": "",
+   "web": "https://ethz.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://ethz.ch/"
+  },
+  {
+   "id": "epfl",
+   "nombre": "EPFL",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Lausana",
+   "oid": "",
+   "web": "https://www.epfl.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.epfl.ch/"
+  },
+  {
+   "id": "unibe",
+   "nombre": "University of Bern",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Berna",
+   "oid": "",
+   "web": "https://www.unibe.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.unibe.ch/"
+  },
+  {
+   "id": "unibas",
+   "nombre": "University of Basel",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Basilea",
+   "oid": "",
+   "web": "https://www.unibas.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.unibas.ch/"
+  },
+  {
+   "id": "unige",
+   "nombre": "University of Geneva (UNIGE)",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Ginebra",
+   "oid": "",
+   "web": "https://www.unige.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.unige.ch/"
+  },
+  {
+   "id": "unil",
+   "nombre": "University of Lausanne (UNIL)",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Lausana",
+   "oid": "",
+   "web": "https://www.unil.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.unil.ch/"
+  },
+  {
+   "id": "unifr",
+   "nombre": "University of Fribourg",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Friburgo",
+   "oid": "",
+   "web": "https://www.unifr.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.unifr.ch/"
+  },
+  {
+   "id": "hsg",
+   "nombre": "University of St.Gallen (HSG)",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "San Galo",
+   "oid": "",
+   "web": "https://www.unisg.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.unisg.ch/"
+  },
+  {
+   "id": "uzh",
+   "nombre": "University of Zurich (UZH)",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Zúrich",
+   "oid": "",
+   "web": "https://www.uzh.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web comprobada el 2026-12-16 (HTTP 200). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.uzh.ch/"
+  },
+  {
+   "id": "usi",
+   "nombre": "Università della Svizzera italiana (USI)",
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "ciudad": "Lugano",
+   "oid": "",
+   "web": "https://www.usi.ch/",
+   "emails": [],
+   "telefono": "",
+   "perfiles": "Universidad o escuela superior suiza: movilidad de educación superior (carta ECHE).",
+   "nota": "Web no comprobada: responde 403 a las peticiones automáticas (2026-12-16). Suiza participa como país asociado desde el 1 de enero de 2027. Para movilidad de educación superior se exige carta ECHE.",
+   "estado": "por confirmar",
+   "evidencia": "https://www.usi.ch/"
   }
  ],
  "fuentes": [
-  { "id": "mobilityfriends", "nombre": "Mobility Friends", "pais": "Portugal", "tipo": "intermediaria", "base": "https://mobilityfriends.org/", "eps": [], "web": "https://mobilityfriends.org/job-shadowing/", "html": "" },
-  { "id": "shipcon", "nombre": "ShipCon Limassol Ltd", "pais": "Chipre", "tipo": "intermediaria", "base": "https://shipcon.eu.com/", "eps": [], "web": "https://shipcon.eu.com/erasmus-job-shadowing/", "html": "" },
-  { "id": "jantar", "nombre": "Jantar · International House Split", "pais": "Croacia", "tipo": "intermediaria", "base": "https://www.erasmus-croatia.com/", "eps": [], "web": "https://www.erasmus-croatia.com/job-shadowing", "html": "" },
-  { "id": "dcas", "nombre": "Dublin College of Advanced Studies (DCAS)", "pais": "Irlanda", "tipo": "intermediaria", "base": "https://www.dcas.ie/", "eps": [], "web": "https://www.dcas.ie/erasmus", "html": "" },
-  { "id": "piktalent", "nombre": "The Student Mobility S.L. (Piktalent)", "pais": "España", "tipo": "intermediaria", "base": "https://piktalent.com/", "eps": [], "web": "https://piktalent.com/countries/spain/job-shadowing-internships", "html": "" },
-  { "id": "monad", "nombre": "MONAD Institute", "pais": "Turquía", "tipo": "organizadora", "base": "https://www.monadinstitute.com.tr/", "eps": [], "web": "https://www.monadinstitute.com.tr/courses/apply-ai-robotics-automation-for-trainers/", "html": "" },
-  { "id": "maltuna", "nombre": "Miguel Altuna Lanbide Heziketa", "pais": "España", "tipo": "organizadora", "base": "https://maltuna.eus/", "eps": [], "web": "https://maltuna.eus/", "html": "" }
+  {
+   "id": "mobilityfriends",
+   "nombre": "Mobility Friends",
+   "pais": "Portugal",
+   "tipo": "intermediaria",
+   "base": "https://mobilityfriends.org/",
+   "eps": [],
+   "web": "https://mobilityfriends.org/job-shadowing/",
+   "html": ""
+  },
+  {
+   "id": "shipcon",
+   "nombre": "ShipCon Limassol Ltd",
+   "pais": "Chipre",
+   "tipo": "intermediaria",
+   "base": "https://shipcon.eu.com/",
+   "eps": [],
+   "web": "https://shipcon.eu.com/erasmus-job-shadowing/",
+   "html": ""
+  },
+  {
+   "id": "jantar",
+   "nombre": "Jantar · International House Split",
+   "pais": "Croacia",
+   "tipo": "intermediaria",
+   "base": "https://www.erasmus-croatia.com/",
+   "eps": [],
+   "web": "https://www.erasmus-croatia.com/job-shadowing",
+   "html": ""
+  },
+  {
+   "id": "dcas",
+   "nombre": "Dublin College of Advanced Studies (DCAS)",
+   "pais": "Irlanda",
+   "tipo": "intermediaria",
+   "base": "https://www.dcas.ie/",
+   "eps": [],
+   "web": "https://www.dcas.ie/erasmus",
+   "html": ""
+  },
+  {
+   "id": "piktalent",
+   "nombre": "The Student Mobility S.L. (Piktalent)",
+   "pais": "España",
+   "tipo": "intermediaria",
+   "base": "https://piktalent.com/",
+   "eps": [],
+   "web": "https://piktalent.com/countries/spain/job-shadowing-internships",
+   "html": ""
+  },
+  {
+   "id": "monad",
+   "nombre": "MONAD Institute",
+   "pais": "Turquía",
+   "tipo": "organizadora",
+   "base": "https://www.monadinstitute.com.tr/",
+   "eps": [],
+   "web": "https://www.monadinstitute.com.tr/courses/apply-ai-robotics-automation-for-trainers/",
+   "html": ""
+  },
+  {
+   "id": "maltuna",
+   "nombre": "Miguel Altuna Lanbide Heziketa",
+   "pais": "España",
+   "tipo": "organizadora",
+   "base": "https://maltuna.eus/",
+   "eps": [],
+   "web": "https://maltuna.eus/",
+   "html": ""
+  },
+  {
+   "id": "pilgrims",
+   "nombre": "Pilgrims Teacher Training",
+   "pais": "Reino Unido",
+   "tipo": "organizadora",
+   "base": "https://www.pilgrims.co.uk/",
+   "eps": [],
+   "web": "https://www.pilgrims.co.uk/",
+   "html": ""
+  },
+  {
+   "id": "ihlondon",
+   "nombre": "International House London",
+   "pais": "Reino Unido",
+   "tipo": "organizadora",
+   "base": "https://www.ihlondon.com/",
+   "eps": [],
+   "web": "https://www.ihlondon.com/",
+   "html": ""
+  },
+  {
+   "id": "hilderstone",
+   "nombre": "Hilderstone College",
+   "pais": "Reino Unido",
+   "tipo": "organizadora",
+   "base": "https://www.hilderstone.ac.uk/",
+   "eps": [],
+   "web": "https://www.hilderstone.ac.uk/",
+   "html": ""
+  }
  ],
  "semillas": [
   "https://mobilityfriends.org/job-shadowing/",
@@ -392,5 +1213,11 @@
  "semillas_no_leibles": [
   "https://school-education.ec.europa.eu/en/connect/partner-search",
   "https://school-education.ec.europa.eu/en/connect/partner-search/erasmus-partner-search-group-mobility-or-job-shadowing"
+ ],
+ "avisos": [
+  {
+   "texto": "Reino Unido y Suiza se asocian a Erasmus+ desde el 1 de enero de 2027",
+   "detalle": "Convocatoria 2027: hasta el 18 de febrero la movilidad de FP, escuelas, adultos y educación superior; hasta el 9 de marzo las asociaciones."
+  }
  ]
 }

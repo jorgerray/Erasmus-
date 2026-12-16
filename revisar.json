@@ -1,16 +1,6 @@
 {
  "pendientes": [
   {
-   "titulo": "Erasmus+ VET Courses for Teachers & Trainers",
-   "url": "https://www.learning-together.eu/vet-teacher-training/",
-   "fuente": "Learning Together",
-   "idFuente": "learning",
-   "pais": "Portugal",
-   "detectado": "2026-12-15",
-   "estado": "pendiente",
-   "motivo": "Detectado por la API de WordPress de Learning Together"
-  },
-  {
    "titulo": "Erasmus+ Mobility Documents & Resources",
    "url": "https://www.learning-together.eu/erasmus-mobility-documents/",
    "fuente": "Learning Together",
@@ -141,6 +131,46 @@
    "motivo": "Detectado por la API de WordPress de Learning Together"
   },
   {
+   "titulo": "Erasmus + Pedagogical Vegetable Gardens",
+   "url": "https://cultivatingfutures.eu/erasmus-vegetable-garden/",
+   "fuente": "Cultivating Futures",
+   "idFuente": "cultivating",
+   "pais": "Portugal",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Cultivating Futures"
+  },
+  {
+   "titulo": "Erasmus + vegetable gardenoriginal",
+   "url": "https://cultivatingfutures.eu/erasmus-vegetable-gardenoriginal/",
+   "fuente": "Cultivating Futures",
+   "idFuente": "cultivating",
+   "pais": "Portugal",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Cultivating Futures"
+  },
+  {
+   "titulo": "Erasmus Confirmed Courses 2026/2027",
+   "url": "https://erasmuscoursescroatia.com/erasmus-confirmed-courses/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Innovative Teaching Methods Experts | Teacher Training in Croatia | Erasmus Courses Croatia",
+   "url": "https://erasmuscoursescroatia.com/teaching-methods-experts/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
    "titulo": "Zagreb - English Course for Absolute Beginners",
    "url": "https://erasmuscoursescroatia.com/registration/zagreb-english-course-for-absolute-beginners/",
    "fuente": "Erasmus Courses Croatia",
@@ -163,6 +193,16 @@
   {
    "titulo": "Aruba - English Learning Course for All School Teachers and Staff",
    "url": "https://erasmuscoursescroatia.com/registration/aruba-english-learning-course-for-all-school-teachers-and-staff/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Language Learning and Teaching Experts | Teacher Training in Croatia | Erasmus Courses Croatia",
+   "url": "https://erasmuscoursescroatia.com/language-learning-experts/",
    "fuente": "Erasmus Courses Croatia",
    "idFuente": "croatia",
    "pais": "Croacia",
@@ -201,6 +241,16 @@
    "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
   },
   {
+   "titulo": "Mental Health and Well-Being Experts | Teacher Training in Croatia | Erasmus Courses Croatia",
+   "url": "https://erasmuscoursescroatia.com/mental-health-experts/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
    "titulo": "DUBROVNIK – Start Here: English Course for Absolute Beginners",
    "url": "https://erasmuscoursescroatia.com/registration/dubrovnik-start-here-english-course-for-absolute-beginners/",
    "fuente": "Erasmus Courses Croatia",
@@ -221,6 +271,16 @@
    "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
   },
   {
+   "titulo": "AI in Education Experts | AI Teacher Training in Croatia | Erasmus Courses Croatia",
+   "url": "https://erasmuscoursescroatia.com/ai-in-education-experts/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
    "titulo": "Split - English Course for Absolute Beginners",
    "url": "https://erasmuscoursescroatia.com/registration/split-english-course-for-absolute-beginners/",
    "fuente": "Erasmus Courses Croatia",
@@ -229,6 +289,176 @@
    "detectado": "2026-12-15",
    "estado": "pendiente",
    "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Where to Find ESEP Courses Now?",
+   "url": "https://erasmuscoursescroatia.com/2026/06/26/where-to-find-esep-courses-now/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Courses in Porto",
+   "url": "https://erasmuscoursescroatia.com/courses-in-porto/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Courses in Lisbon",
+   "url": "https://erasmuscoursescroatia.com/courses-in-lisbon/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Job Shadowing in Croatia with Erasmus+ Courses Croatia",
+   "url": "https://erasmuscoursescroatia.com/2025/11/10/job-shadowing-in-croatia/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Courses in Azores Portugal",
+   "url": "https://erasmuscoursescroatia.com/courses-in-azores-portugal/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Courses in Zagreb",
+   "url": "https://erasmuscoursescroatia.com/courses-in-zagreb/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Courses in Dubrovnik",
+   "url": "https://erasmuscoursescroatia.com/courses-in-dubrovnik/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Courses in Split",
+   "url": "https://erasmuscoursescroatia.com/courses-in-split/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Erasmus Courses Croatia",
+   "url": "https://erasmuscoursescroatia.com/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Unlocking the Potential: The Significance of Erasmus Courses for Preschool Teachers",
+   "url": "https://erasmuscoursescroatia.com/2024/01/15/unlocking-the-potential-the-significance-of-erasmus-courses-for-preschool-teachers/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Join the Exciting World of Erasmus+ Courses Croatia",
+   "url": "https://erasmuscoursescroatia.com/2023/09/28/join-the-exciting-world-of-erasmus-courses-croatia/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Experience Erasmus+ Teacher Training Courses in Enchanting Split, Croatia!",
+   "url": "https://erasmuscoursescroatia.com/2023/04/14/erasmus-teacher-training-courses-split/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "New KA1 Courses 2023",
+   "url": "https://erasmuscoursescroatia.com/2023/02/08/new-ka1-courses-2023/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Explore magical ICELAND with Erasmus+ Courses Croatia",
+   "url": "https://erasmuscoursescroatia.com/2022/11/24/explore-magical-iceland-with-erasmus-courses-croatia/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "Perfect courses for improving English language skills",
+   "url": "https://erasmuscoursescroatia.com/2022/11/11/perfect-courses-for-improving-english-language-skills/",
+   "fuente": "Erasmus Courses Croatia",
+   "idFuente": "croatia",
+   "pais": "Croacia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
+  },
+  {
+   "titulo": "INTENSIVE FRENCH LANGUAGE COURSE. IMPROVING YOUR LEVEL FROM A2 TO B2",
+   "url": "https://pmserasmusplus.com/language-teaching/intensive-french-language-course-improving-your-level-from-a2-to-b2/",
+   "fuente": "PMS Erasmus Plus",
+   "idFuente": "pms",
+   "pais": "Islandia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de PMS Erasmus Plus"
+  },
+  {
+   "titulo": "GENERAL ENGLISH LANGUAGE COURSE. IMPROVING YOUR LEVEL FROM A2 TO C1",
+   "url": "https://pmserasmusplus.com/language-teaching/general-english-language-course-improving-your-level-from-a2-to-c1/",
+   "fuente": "PMS Erasmus Plus",
+   "idFuente": "pms",
+   "pais": "Islandia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de PMS Erasmus Plus"
   },
   {
    "titulo": "Icelandic Educational System",
@@ -241,6 +471,56 @@
    "motivo": "Detectado por la API de WordPress de PMS Erasmus Plus"
   },
   {
+   "titulo": "KA1 - BUDAPEST (HR) - Fostering LGBTQ+ students´ inclusion and well-being",
+   "url": "https://ntredu.com/ka1-budapest-hr-fostering-lgbtq-students/",
+   "fuente": "New Teaching Resources (NTR)",
+   "idFuente": "ntredu",
+   "pais": "Islandia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de New Teaching Resources (NTR)"
+  },
+  {
+   "titulo": "KA1 MARTINIQUE (FR): EcoSteps: Promoting Inclusion Through Outdoor Ed. Activities",
+   "url": "https://ntredu.com/ka1-reunion-island-fr-minorities-integration-through-outdoor-ed/",
+   "fuente": "New Teaching Resources (NTR)",
+   "idFuente": "ntredu",
+   "pais": "Islandia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de New Teaching Resources (NTR)"
+  },
+  {
+   "titulo": "Teacher Training and Erasmus+ Courses",
+   "url": "https://futurelearning.ie/teacher-training-and-erasmus-courses/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Book your Course",
+   "url": "https://futurelearning.ie/book-your-course/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "FL Adult Courses",
+   "url": "https://futurelearning.ie/what-we-offer/fl-adult-courses/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
    "titulo": "Erasmus+ & Teacher Training Gallery",
    "url": "https://futurelearning.ie/gallery/erasmus-teacher-training-gallery/",
    "fuente": "Future Learning",
@@ -249,6 +529,206 @@
    "detectado": "2026-12-15",
    "estado": "pendiente",
    "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Erasmus+ Pathway to Further Studies",
+   "url": "https://futurelearning.ie/what-we-offer/fl-erasmus/erasmus-language-courses/erasmus-pathway-to-further-studies/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Erasmus+ English for Career Development",
+   "url": "https://futurelearning.ie/what-we-offer/fl-erasmus/erasmus-language-courses/erasmus-english-for-career-development/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Adult English Year-Round",
+   "url": "https://futurelearning.ie/gallery/adult-english-year-round-gallery/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Erasmus+ Shadowing Project-based Learning",
+   "url": "https://futurelearning.ie/what-we-offer/fl-erasmus/erasmus-teacher-training/erasmus-shadowing-project-based-learning/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Erasmus+ Mindfulness & Yoga in the Classroom",
+   "url": "https://futurelearning.ie/what-we-offer/fl-erasmus/erasmus-teacher-training/erasmus-mindfulness-yoga-in-the-classroom/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Erasmus+ Meditation & Mindfulness in the Classroom",
+   "url": "https://futurelearning.ie/what-we-offer/fl-erasmus/erasmus-teacher-training/erasmus-mindfulness-meditation-in-the-classroom/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Erasmus+ Certificate for Practising Teachers",
+   "url": "https://futurelearning.ie/what-we-offer/fl-erasmus/erasmus-teacher-training/erasmus-certificate-for-practising-teachers/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Erasmus+ Making Technology Work in the Classroom",
+   "url": "https://futurelearning.ie/what-we-offer/fl-erasmus/erasmus-teacher-training/erasmus-making-technology-work-in-the-classroom/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Erasmus+ Foundation for Study through English",
+   "url": "https://futurelearning.ie/what-we-offer/fl-erasmus/erasmus-language-courses/erasmus-foundation-for-study-through-english/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Erasmus+ Life Skills through English",
+   "url": "https://futurelearning.ie/what-we-offer/fl-erasmus/erasmus-language-courses/erasmus-life-skills-through-english/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Erasmus+ Language & Culture Experience",
+   "url": "https://futurelearning.ie/what-we-offer/fl-erasmus/erasmus-language-courses/erasmus-language-culture-experience/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Erasmus+ Young Adults: Stories and Drama",
+   "url": "https://futurelearning.ie/what-we-offer/fl-erasmus/erasmus-young-adults/erasmus-ya-stories-and-drama/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Erasmus+ Young Learners Stories and Drama",
+   "url": "https://futurelearning.ie/what-we-offer/fl-erasmus/erasmus-young-learners-2/erasmus-yl-stories-and-drama/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "Foundation for Study Through English",
+   "url": "https://futurelearning.ie/what-we-offer/fl-adult-courses/adult-english/foundation-for-study-through-english/",
+   "fuente": "Future Learning",
+   "idFuente": "futurelearning",
+   "pais": "Irlanda",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Future Learning"
+  },
+  {
+   "titulo": "French Teacher Training Erasmus+",
+   "url": "https://www.frenchinnormandy.com/french-teacher-training-erasmus/",
+   "fuente": "French in Normandy · IH",
+   "idFuente": "frenchnormandy",
+   "pais": "Francia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de French in Normandy · IH"
+  },
+  {
+   "titulo": "EPFR8 French Language: Cuisine et Gastronomie",
+   "url": "https://www.frenchinnormandy.com/french-cuisine-course/",
+   "fuente": "French in Normandy · IH",
+   "idFuente": "frenchnormandy",
+   "pais": "Francia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de French in Normandy · IH"
+  },
+  {
+   "titulo": "EPFR7 Intensive French + CLIL",
+   "url": "https://www.frenchinnormandy.com/french-clil/",
+   "fuente": "French in Normandy · IH",
+   "idFuente": "frenchnormandy",
+   "pais": "Francia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de French in Normandy · IH"
+  },
+  {
+   "titulo": "EPFR3 French & Language Teaching Methodology",
+   "url": "https://www.frenchinnormandy.com/language-teaching-methodology/",
+   "fuente": "French in Normandy · IH",
+   "idFuente": "frenchnormandy",
+   "pais": "Francia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de French in Normandy · IH"
+  },
+  {
+   "titulo": "EPFR2 Methodology of Teaching French as a Foreign Language (FLE)",
+   "url": "https://www.frenchinnormandy.com/teaching-french-foreign-language/",
+   "fuente": "French in Normandy · IH",
+   "idFuente": "frenchnormandy",
+   "pais": "Francia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de French in Normandy · IH"
+  },
+  {
+   "titulo": "EPFR1 Intensive French Language",
+   "url": "https://www.frenchinnormandy.com/french-for-teachers/",
+   "fuente": "French in Normandy · IH",
+   "idFuente": "frenchnormandy",
+   "pais": "Francia",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de French in Normandy · IH"
   },
   {
    "titulo": "English Course in Liverpool | 20% Discount | Atlas",
@@ -669,6 +1149,16 @@
    "detectado": "2026-12-15",
    "estado": "pendiente",
    "motivo": "Detectado por la API de WordPress de Edu Stay Navigator"
+  },
+  {
+   "titulo": "Erasmus+ VET Courses for Teachers & Trainers",
+   "url": "https://www.learning-together.eu/vet-teacher-training/",
+   "fuente": "Learning Together",
+   "idFuente": "learning",
+   "pais": "Portugal",
+   "detectado": "2026-12-15",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de Learning Together"
   }
  ],
  "aprobados": [],

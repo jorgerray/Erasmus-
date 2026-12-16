@@ -17,7 +17,7 @@
    "id": "learning",
    "estado": "ok",
    "vistos": 14,
-   "nuevos": 14
+   "nuevos": 1
   },
   {
    "id": "cultivating",
@@ -29,13 +29,13 @@
    "id": "croatia",
    "estado": "ok",
    "vistos": 38,
-   "nuevos": 9
+   "nuevos": 0
   },
   {
    "id": "pms",
    "estado": "ok",
    "vistos": 3,
-   "nuevos": 1
+   "nuevos": 0
   },
   {
    "id": "ntredu",
@@ -53,7 +53,7 @@
    "id": "futurelearning",
    "estado": "ok",
    "vistos": 25,
-   "nuevos": 1
+   "nuevos": 0
   },
   {
    "id": "azureducation",
@@ -71,7 +71,7 @@
    "id": "atlas",
    "estado": "ok",
    "vistos": 17,
-   "nuevos": 17
+   "nuevos": 0
   },
   {
    "id": "lyonbleu",
@@ -83,13 +83,13 @@
    "id": "erasmusireland",
    "estado": "ok",
    "vistos": 19,
-   "nuevos": 19
+   "nuevos": 0
   },
   {
    "id": "edustay",
    "estado": "ok",
    "vistos": 6,
-   "nuevos": 6
+   "nuevos": 0
   },
   {
    "id": "iberico",
@@ -104,6 +104,6 @@
    "nuevos": 0
   }
  ],
- "nuevos": 67,
- "yaConocidos": 56
+ "nuevos": 1,
+ "yaConocidos": 0
 }

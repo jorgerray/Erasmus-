@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-15T19:01:58.437Z",
+ "cuando": "2026-12-14T13:21:40.055Z",
  "enlaces": {
   "total": 92,
-  "ok": 80,
-  "bloqueados": 12,
+  "ok": 76,
+  "bloqueados": 16,
   "rotos": 0
  },
  "fuentes": {
@@ -17,29 +17,24 @@
    "detectados": 0,
    "añadidos": 0
   },
-  "erasmuslearn": {
-   "nombre": "ErasmusLearn",
-   "detectados": 0,
-   "añadidos": 0
+  "croatia": {
+   "nombre": "Erasmus Courses Croatia",
+   "detectados": 143,
+   "añadidos": 25
+  },
+  "pms": {
+   "nombre": "PMS Erasmus Plus",
+   "detectados": 4,
+   "añadidos": 4
   },
   "cultivating": {
    "nombre": "Cultivating Futures",
    "detectados": 0,
    "añadidos": 0
   },
-  "croatia": {
-   "nombre": "Erasmus Courses Croatia",
-   "detectados": 143,
-   "añadidos": 6
-  },
-  "pms": {
-   "nombre": "PMS Erasmus Plus",
-   "detectados": 4,
-   "añadidos": 0
-  },
-  "englishmatters": {
-   "nombre": "English Matters",
-   "detectados": 75,
+  "erasmuslearn": {
+   "nombre": "ErasmusLearn",
+   "detectados": 0,
    "añadidos": 0
   },
   "etimalta": {
@@ -47,28 +42,23 @@
    "detectados": 0,
    "añadidos": 0
   },
-  "euneos": {
-   "nombre": "Euneos",
-   "detectados": 99,
-   "añadidos": 9
-  },
-  "ntredu": {
-   "nombre": "New Teaching Resources (NTR)",
-   "detectados": 1,
-   "añadidos": 0
-  },
-  "learninstitute": {
-   "nombre": "LEARN Institute",
+  "itc": {
+   "nombre": "ITC International",
    "detectados": 0,
    "añadidos": 0
   },
-  "teachersrise": {
-   "nombre": "Teachersrise",
-   "detectados": 6,
-   "añadidos": 0
+  "euneos": {
+   "nombre": "Euneos",
+   "detectados": 98,
+   "añadidos": 25
   },
-  "itc": {
-   "nombre": "ITC International",
+  "englishmatters": {
+   "nombre": "English Matters",
+   "detectados": 75,
+   "añadidos": 25
+  },
+  "learninstitute": {
+   "nombre": "LEARN Institute",
    "detectados": 0,
    "añadidos": 0
   },
@@ -76,6 +66,11 @@
    "nombre": "ELA · Erasmus Training Courses",
    "detectados": 0,
    "añadidos": 0
+  },
+  "teachersrise": {
+   "nombre": "Teachersrise",
+   "detectados": 6,
+   "añadidos": 6
   },
   "clic": {
    "nombre": "CLIC International House",
@@ -85,23 +80,28 @@
   "futurelearning": {
    "nombre": "Future Learning",
    "detectados": 38,
-   "añadidos": 0
+   "añadidos": 25
   },
-  "azureducation": {
-   "nombre": "Azur Education",
-   "detectados": 2,
-   "añadidos": 0
+  "ntredu": {
+   "nombre": "New Teaching Resources (NTR)",
+   "detectados": 1,
+   "añadidos": 1
   },
   "frenchnormandy": {
    "nombre": "French in Normandy · IH",
    "detectados": 12,
-   "añadidos": 0
+   "añadidos": 8
   },
   "buinho": {
    "nombre": "Buinho Education",
    "detectados": 0,
    "añadidos": 0
+  },
+  "azureducation": {
+   "nombre": "Azur Education",
+   "detectados": 2,
+   "añadidos": 1
   }
  },
- "nuevos": 15
+ "nuevos": 120
 }

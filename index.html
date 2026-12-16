@@ -6,11 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buscador Erasmus+ FP · Cursos y Job Shadowing</title>
 <meta name="theme-color" content="#13379e">
-<link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- Iconos en la raíz y con tipos explícitos: Safari ignora sizes="any" y no
+     soporta SVG en marcadores, así que nunca recibía un icono válido. -->
+<link rel="shortcut icon" href="favicon.ico?v=20261216" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261216">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261216">
+<link rel="icon" type="image/x-icon" sizes="48x48" href="favicon.ico?v=20261216">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261216">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261216">
+<link rel="manifest" href="site.webmanifest?v=20261216">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Buscador Erasmus+ FP · Cursos y Job Shadowing">
 <meta property="og:description" content="Cursos de formación y entidades de acogida para job shadowing Erasmus+, para profesorado de Formación Profesional.">
@@ -87,6 +91,7 @@
     font-family:inherit; cursor:pointer; text-decoration:none;
   }
   .btn-vista:hover{border-color:var(--marco); background:var(--linea-suave)}
+  .btn-vista.ancha{grid-column:1/-1}
   .btn-vista .t{display:block; font-size:24px; font-weight:800; letter-spacing:-.01em; color:var(--marco); line-height:1.15}
   .btn-vista .d{display:block; margin-top:6px; font-size:13.5px; color:var(--texto-3); line-height:1.45}
   .btn-vista .n{display:block; margin-top:12px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gris)}
@@ -109,7 +114,8 @@
   body[data-v="cursos"] [data-vista="ambas"],
   body[data-v="cursos"] [data-vista="cursos"],
   body[data-v="shadowing"] [data-vista="ambas"],
-  body[data-v="shadowing"] [data-vista="shadowing"]{display:block}
+  body[data-v="shadowing"] [data-vista="shadowing"],
+  body[data-v="revision"] [data-vista="revision"]{display:block}
   @media(max-width:640px){ .portada-botones{grid-template-columns:1fr; gap:12px} }
   .cabecera-derecha{display:flex; flex-direction:column; align-items:flex-end; gap:12px}
   .stats{display:flex; gap:22px}
@@ -588,6 +594,11 @@
       <span class="d">Entidades de acogida para observar: institutos públicos de FP, universidades e intermediarias, con contacto, encaje técnico y qué falta por confirmar.</span>
       <span class="n">Buscar entidades →</span>
     </button>
+    <button type="button" class="btn-vista ancha" data-ir="revision">
+      <span class="t">Revisión y aprobados</span>
+      <span class="d">Lo que el rastreador ha encontrado y espera tu decisión: cursos por revisar, cursos aprobados y entidades candidatas, en un solo sitio.</span>
+      <span class="n">Revisar lo detectado →</span>
+    </button>
   </div>
 </section>
 
@@ -835,7 +846,87 @@
     <div id="listaPaisesMapa" class="paises-mapa"></div>
   </section>
 
-  <section id="s13" data-vista="shadowing">
+  
+
+<section id="s6" data-vista="cursos">
+    <h2>4 · Organizadoras e intermediarias de cursos</h2>
+    <p class="estado texto-guia" style="margin-top:0">Las <b>organizadoras</b> imparten el curso; las <b>intermediarias</b> lo gestionan y además pueden ofrecer job shadowing o alumnado. Los institutos y universidades acogen pero no venden cursos.</p>
+    <div class="buscador" style="margin-bottom:8px">
+      <input id="qFuente" type="text" autocomplete="off" placeholder="Nombre o país…">
+      <select id="pFuente" aria-label="País de la organizadora"></select>
+      <select id="tFuente" aria-label="Tipo">
+        <option value="todos">Tipo: todos</option>
+        <option value="organizadora">Organizadoras (dan el curso)</option>
+        <option value="intermediaria">Intermediarias (lo gestionan)</option>
+      </select>
+      <select id="sFuente" aria-label="Qué ofrece">
+        <option value="todos">Qué ofrece: todo</option>
+        <option value="cursos">Con cursos</option>
+        <option value="sin_datos">Sin datos</option>
+      </select>
+    </div>
+    <p class="estado" id="estadoFuente" style="margin:0 0 8px"><b id="nFuenteFiltro">0</b> organizadoras · ordenadas por país y nombre</p>
+    <div id="listaFuentes"></div>
+  </section>
+
+  
+  <section id="s11" data-vista="revision">
+    <h2 id="hRevisa">Revisión de lo detectado</h2>
+    <p class="estado" style="margin-top:0">Cursos que el rastreador ha encontrado en las webs de las organizadoras y que <b>todavía no están en el catálogo</b>. Nada entra sin que lo apruebes: aprueba lo que encaje y descarta el resto.</p>
+    <p class="estado" id="revisaEstado" role="status" aria-live="polite"><b id="nPendientes">0</b> pendientes · actualizado <span id="revisaFecha">—</span></p>
+    <div class="tabs" id="tabsRevisa">
+      <button type="button" class="tab activo" data-tabrev="pend">Por revisar <span class="cuenta" id="nTabPend">—</span></button>
+      <button type="button" class="tab" data-tabrev="desc">Descartadas <span class="cuenta" id="nTabDesc">—</span></button>
+    </div>
+
+    <div id="panelPend">
+    <div class="buscador" style="margin-bottom:12px">
+      <input id="qRevisa" type="text" autocomplete="off" placeholder="Filtrar por título o fuente…">
+      <select id="fRevisaFuente" aria-label="Fuente"></select>
+    </div>
+    <div class="acciones" style="margin:0 0 14px">
+      <button type="button" id="btnAprobarTodos">Aprobar todos los que se ven</button>
+      <span class="ayuda-json" id="avisoAprobarTodos">Añade al catálogo los cursos que cumplen el filtro actual. Úsalo con cuidado: aprueba también lo que no hayas mirado.</span>
+    </div>
+    <div id="listaRevisa"></div>
+    </div>
+
+    <div id="panelDesc" hidden>
+      <p class="estado" style="margin-top:0">Cursos que has descartado. No vuelven a aparecer en «Por revisar». Al pulsar <b>Recuperar</b>, vuelven a la cola y —si tienes el token guardado— el cambio se publica solo, para que otros dispositivos dejen de verlos como descartados.</p>
+      <p class="estado" id="descEstado" role="status" aria-live="polite"></p>
+      <div class="acciones" style="margin:0 0 14px">
+        <button type="button" id="btnRecuperarTodos">Recuperar todas</button>
+        <span class="ayuda-json">Devuelve a la cola todos los descartes listados.</span>
+      </div>
+      <div id="listaDesc"></div>
+    </div>
+  </section>
+
+  <section id="s12" data-vista="revision">
+    <h2>Cursos detectados y aprobados</h2>
+    <p class="estado" style="margin-top:0">Cursos que el rastreador encontró y que tú has aprobado. Se guardan aparte del listado del IES VP: estos no vienen de tu hoja, sino de las webs de las organizadoras.</p>
+    <details class="publica" id="panelPublica">
+      <summary><b>Publicar directamente en GitHub</b> · con un token tuyo, sin descargar nada</summary>
+      <p class="aviso-comun">El token se guarda <b>solo en este navegador</b> y nunca se escribe en el código de la web. Crea un token <i>Fine-grained</i> con acceso a este repositorio y permiso <b>Contents: Read and write</b>. Si alguien usa este navegador, podría leerlo: ponle caducidad y bórralo cuando termines.</p>
+      <div class="publica-campos">
+        <label>Repositorio
+          <input id="ghRepo" type="text" autocomplete="off" placeholder="usuario/repositorio" value="jorgerray/Erasmus-">
+        </label>
+        <label>Token de GitHub
+          <input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…">
+        </label>
+      </div>
+      <div class="acciones" style="margin:10px 0 6px">
+        <button type="button" class="principal" id="btnPublicar">Publicar aprobados</button>
+        <button type="button" class="sec" id="btnGuardarToken">Guardar token</button>
+        <button type="button" class="sec" id="btnBorrarToken">Borrar token</button>
+      </div>
+      <p class="estado" id="publicaEstado" role="status" aria-live="polite" style="margin:6px 0 0"></p>
+    </details>
+    <div id="listaAprobados"></div>
+  </section>
+
+  <section id="s13" data-vista="revision">
     <h2>Entidades candidatas</h2>
     <p class="estado" style="margin-top:0">Institutos, universidades, organizadoras e intermediarias que el rastreador encuentra en páginas que ya conocemos y que <b>no están en el directorio</b>. Llegan con lo que se puede comprobar: nombre, web, estado HTTP y de dónde salió. <b>El OID y el contacto van vacíos a propósito</b>: esos dos solo los rellena una persona que los compruebe. Nada entra sin que lo apruebes.</p>
     <p class="estado" id="candEstado" role="status" aria-live="polite"><b id="nCandidatas">0</b> candidatas · actualizado <span id="candFecha">—</span></p>
@@ -877,107 +968,24 @@
     </div>
 
     <details class="publica" id="panelPublicaCand">
-      <summary><b>Publicar candidatas en GitHub</b> · con tu token, sin descargar nada</summary>
-      <p class="aviso-comun">Sube <code>candidatas-aprobadas.json</code> y <code>candidatas-descartadas.json</code>. Se usa el mismo token que en «Cursos detectados y aprobados»: si ya lo guardaste allí, no hace falta pegarlo otra vez.</p>
-      <p class="estado" id="candPubEstado" role="status" aria-live="polite"></p>
-      <div class="acciones"><button type="button" class="principal" id="btnPublicarCand">Publicar candidatas</button></div>
-    </details>
-  </section>
-
-<section id="s6" data-vista="cursos">
-    <h2>4 · Organizadoras e intermediarias de cursos</h2>
-    <p class="estado texto-guia" style="margin-top:0">Las <b>organizadoras</b> imparten el curso; las <b>intermediarias</b> lo gestionan y además pueden ofrecer job shadowing o alumnado. Los institutos y universidades acogen pero no venden cursos.</p>
-    <div class="buscador" style="margin-bottom:8px">
-      <input id="qFuente" type="text" autocomplete="off" placeholder="Nombre o país…">
-      <select id="pFuente" aria-label="País de la organizadora"></select>
-      <select id="tFuente" aria-label="Tipo">
-        <option value="todos">Tipo: todos</option>
-        <option value="organizadora">Organizadoras (dan el curso)</option>
-        <option value="intermediaria">Intermediarias (lo gestionan)</option>
-      </select>
-      <select id="sFuente" aria-label="Qué ofrece">
-        <option value="todos">Qué ofrece: todo</option>
-        <option value="cursos">Con cursos</option>
-        <option value="sin_datos">Sin datos</option>
-      </select>
-    </div>
-    <p class="estado" id="estadoFuente" style="margin:0 0 8px"><b id="nFuenteFiltro">0</b> organizadoras · ordenadas por país y nombre</p>
-    <div id="listaFuentes"></div>
-  </section>
-
-  
-  <section id="s11" data-vista="cursos">
-    <h2 id="hRevisa">Revisión de lo detectado</h2>
-    <p class="estado" style="margin-top:0">Cursos que el rastreador ha encontrado en las webs de las organizadoras y que <b>todavía no están en el catálogo</b>. Nada entra sin que lo apruebes: aprueba lo que encaje y descarta el resto.</p>
-    <p class="estado" id="revisaEstado" role="status" aria-live="polite"><b id="nPendientes">0</b> pendientes · actualizado <span id="revisaFecha">—</span></p>
-    <div class="tabs" id="tabsRevisa">
-      <button type="button" class="tab activo" data-tabrev="pend">Por revisar <span class="cuenta" id="nTabPend">—</span></button>
-      <button type="button" class="tab" data-tabrev="desc">Descartadas <span class="cuenta" id="nTabDesc">—</span></button>
-    </div>
-
-    <div id="panelPend">
-    <div class="buscador" style="margin-bottom:12px">
-      <input id="qRevisa" type="text" autocomplete="off" placeholder="Filtrar por título o fuente…">
-      <select id="fRevisaFuente" aria-label="Fuente"></select>
-    </div>
-    <div class="acciones" style="margin:0 0 14px">
-      <button type="button" id="btnAprobarTodos">Aprobar todos los que se ven</button>
-      <span class="ayuda-json" id="avisoAprobarTodos">Añade al catálogo los cursos que cumplen el filtro actual. Úsalo con cuidado: aprueba también lo que no hayas mirado.</span>
-    </div>
-    <div id="listaRevisa"></div>
-    </div>
-
-    <div id="panelDesc" hidden>
-      <p class="estado" style="margin-top:0">Cursos que has descartado. No vuelven a aparecer en «Por revisar». Al pulsar <b>Recuperar</b>, vuelven a la cola y —si tienes el token guardado— el cambio se publica solo, para que otros dispositivos dejen de verlos como descartados.</p>
-      <p class="estado" id="descEstado" role="status" aria-live="polite"></p>
-      <div class="acciones" style="margin:0 0 14px">
-        <button type="button" id="btnRecuperarTodos">Recuperar todas</button>
-        <span class="ayuda-json">Devuelve a la cola todos los descartes listados.</span>
-      </div>
-      <div id="listaDesc"></div>
-    </div>
-  </section>
-
-  <section id="s12" data-vista="cursos">
-    <h2>Cursos detectados y aprobados</h2>
-    <p class="estado" style="margin-top:0">Cursos que el rastreador encontró y que tú has aprobado. Se guardan aparte del listado del IES VP: estos no vienen de tu hoja, sino de las webs de las organizadoras.</p>
-    <p class="estado" id="aprobEstado" role="status" aria-live="polite"><b id="nAprobados">0</b> aprobados</p>
-
-    <details class="como" open>
-      <summary><b>Cómo publicar un curso aprobado</b> · cuatro pasos</summary>
-      <ol>
-        <li>Apruebas los cursos que encajan en «Revisión de lo detectado». Puedes ir uno a uno o usar <b>Aprobar todos</b>.</li>
-        <li>Pulsas <b>Descargar aprobados</b> y obtienes <code>aprobados.json</code>.</li>
-        <li>Subes ese archivo a la <b>raíz del repositorio</b> (Add file → Upload files) y haces commit.</li>
-        <li>El build lo publica en esta sección y la GitHub Action guarda <code>assets/aprobados.js</code>. En uno o dos minutos están visibles.</li>
-      </ol>
-      <p class="aviso-como">El archivo se reemplaza entero cada vez: <code>aprobados.json</code> lleva todos los aprobados que ves aquí. Para quitar uno ya publicado hay que editarlo en el repositorio. Los aprobados que solo están en este navegador desaparecen si borras los datos del navegador.</p>
-    </details>
-
-    <div class="acciones" style="margin:8px 0 14px">
-      <button type="button" class="principal" id="btnDescargarAprobados">Descargar aprobados</button>
-      <span class="ayuda-json" id="aprobAyuda">Descarga un archivo para publicar en el repositorio; no hace falta tocar código.</span>
-    </div>
-
-    <details class="publica" id="panelPublica">
       <summary><b>Publicar directamente en GitHub</b> · con un token tuyo, sin descargar nada</summary>
       <p class="aviso-comun">El token se guarda <b>solo en este navegador</b> y nunca se escribe en el código de la web. Crea un token <i>Fine-grained</i> con acceso a este repositorio y permiso <b>Contents: Read and write</b>. Si alguien usa este navegador, podría leerlo: ponle caducidad y bórralo cuando termines.</p>
       <div class="publica-campos">
         <label>Repositorio
-          <input id="ghRepo" type="text" autocomplete="off" placeholder="usuario/repositorio" value="jorgerray/Erasmus-">
+          <input id="ghRepoJ" type="text" autocomplete="off" placeholder="usuario/repositorio" value="jorgerray/Erasmus-">
         </label>
         <label>Token de GitHub
-          <input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…">
+          <input id="ghTokenJ" type="password" autocomplete="off" placeholder="github_pat_…">
         </label>
       </div>
       <div class="acciones" style="margin:10px 0 6px">
-        <button type="button" class="principal" id="btnPublicar">Publicar aprobados</button>
-        <button type="button" class="sec" id="btnGuardarToken">Guardar token</button>
-        <button type="button" class="sec" id="btnBorrarToken">Borrar token</button>
+        <button type="button" class="principal" id="btnPublicarJ">Publicar aprobados</button>
+        <button type="button" class="sec" id="btnGuardarTokenJ">Guardar token</button>
+        <button type="button" class="sec" id="btnBorrarTokenJ">Borrar token</button>
       </div>
-      <p class="estado" id="publicaEstado" role="status" aria-live="polite" style="margin:6px 0 0"></p>
+      <p class="estado" id="publicaEstadoJ" role="status" aria-live="polite" style="margin:6px 0 0"></p>
+      <p class="aviso-comun" style="margin:8px 0 0">Sube <code>candidatas-aprobadas.json</code> y <code>candidatas-descartadas.json</code>. El token y el repositorio son los mismos que en «Cursos detectados y aprobados»: si ya los guardaste allí, no hace falta volver a pegarlos.</p>
     </details>
-    <div id="listaAprobados"></div>
   </section>
 
   <section id="s7" data-vista="cursos">
