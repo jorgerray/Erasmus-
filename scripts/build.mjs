@@ -45,6 +45,11 @@ for (const e of (extra.entidades || [])) {
   datosObj.ENTIDADES.push(e);
   extraEnt++;
 }
+// Avisos del tablón (datos-extra.json): se suman a los que ya traiga la exportación.
+const extraAvisos = (extra.avisos || []).filter(a => a && a.texto && !(datosObj.AVISOS || []).some(x => x.texto === a.texto));
+datosObj.AVISOS = (datosObj.AVISOS || []).concat(extraAvisos);
+if (extraAvisos.length) console.log('· avisos:', extraAvisos.length, 'aviso(s) del tablón');
+
 for (const f of (extra.fuentes || [])) {
   datosObj.FUENTES = datosObj.FUENTES || [];
   if (datosObj.FUENTES.some(x => x.id === f.id || normNombre(x.nombre) === normNombre(f.nombre))) continue;
@@ -165,6 +170,7 @@ const cabeza = `(function () {
     organizadora: { etiqueta: 'Organizadora', corto: 'Organizadora' }
   };
   var AYUDA_OFICIAL = D.AYUDA_OFICIAL || '';
+  var AVISOS = D.AVISOS || [];
   var COBERTURA = D.COBERTURA || {};
   var FUENTES_SERVICIOS = [];
   var PROP_DISP = 'disp', PROP_ENLACES = 'enlaces', PROP_AVISOS = 'avisos', PROP_CURSOR = 'cursor', PROP_ALERTAS = 'alertas';
@@ -206,4 +212,16 @@ idx = idx.replace("<?!= include('AppJs'); ?>", `<script src="assets/datos.js"></
 fs.writeFileSync('index.html', idx);
 
 for (const tmp of ['datos.json', 'engine_funcs.js']) fs.rmSync(tmp, { force: true });
+// Safari pide los iconos en la raíz del sitio y no acepta SVG en marcadores.
+// Se copian en cada build para que no se pierdan al reconstruir.
+for (const [origen, destino] of [
+  ['assets/favicon.ico', 'favicon.ico'],
+  ['assets/favicon-16.png', 'favicon-16.png'],
+  ['assets/favicon-32.png', 'favicon-32.png'],
+  ['assets/favicon.svg', 'favicon.svg'],
+  ['assets/apple-touch-icon.png', 'apple-touch-icon.png'],
+]) {
+  if (fs.existsSync(path.join(raiz, origen))) fs.copyFileSync(path.join(raiz, origen), path.join(raiz, destino));
+}
+
 console.log('Listo. Publica la carpeta tal cual en GitHub Pages.');

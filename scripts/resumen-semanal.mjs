@@ -51,6 +51,10 @@ const filas = Object.entries(porFuente).sort((a, b) => b[1] - a[1]);
 const hoy = new Date();
 const fechaTexto = hoy.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
 
+// El correo se lanza a mano para probar; el pie no debe afirmar que es automático.
+const esLunes = new Intl.DateTimeFormat('es-ES', { weekday: 'long', timeZone: 'Europe/Madrid' })
+  .format(hoy).toLowerCase().startsWith('lunes');
+
 const asunto = nuevos.length
   ? `Erasmus+ FP · ${nuevos.length} curso${nuevos.length === 1 ? '' : 's'} nuevo${nuevos.length === 1 ? '' : 's'} esta semana`
   : `Erasmus+ FP · resumen semanal, sin cursos nuevos`;
@@ -68,8 +72,8 @@ const texto = [
   filas.length ? 'Nuevos, por organizadora:' : 'Sin cursos nuevos esta semana.',
   ...filas.map(([k, v]) => `  · ${v}  ${k}`),
   '',
-  `Revisar: ${WEB}#/cursos`,
-  'Sección «Revisión de lo detectado».',
+  `Revisar: ${WEB}#/revision`,
+  'Pestaña «Revisión y aprobados»: cursos por revisar, aprobados y entidades candidatas.',
   '',
   'Aviso: el correo solo informa; aprobar o descartar se hace en la web.',
 ].filter(l => l !== null).join('\n');
@@ -98,10 +102,10 @@ const HTML = `<!doctype html><html lang="es"><body style="margin:0;padding:24px;
     ${filas.length ? '' : '<p style="margin:0 0 18px;font-size:15px;color:#3b4250">Sin cursos nuevos esta semana. No hay nada que revisar.</p>'}
     <p style="margin:0 0 18px;font-size:14px;line-height:1.5;color:#3b4250">Entidades candidatas por revisar: <b>${(cand.candidatas || []).length}</b>. Aprobar o descartar se hace en la web.</p>
     <p style="margin:0 0 18px;font-size:14px;line-height:1.5;color:#3b4250">El correo solo informa. Aprobar o descartar se hace en la web.</p>
-    <a href="${WEB}#/cursos" style="display:inline-block;background:#13379e;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px">Abrir la revisión</a>
+    <a href="${WEB}#/revision" style="display:inline-block;background:#13379e;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px">Abrir la revisión</a>
   </div>
   <div style="padding:14px 24px;background:#f7f8fa;border-top:1px solid #e2e5ec;font-size:12px;color:#5b6270">
-    Enviado automáticamente cada lunes por la mañana.
+    ${esLunes ? 'Enviado automáticamente cada lunes por la mañana.' : 'Envío manual: el automático sale los lunes por la mañana.'}
   </div>
 </div></body></html>`;
 
