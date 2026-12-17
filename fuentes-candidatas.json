@@ -1,25 +1,6 @@
 {
- "generado": "2026-12-16",
+ "generado": "2026-12-17",
  "candidatas": [
-  {
-   "dominio": "teachersroom.eu",
-   "base": "https://teachersroom.eu/",
-   "web": "https://teachersroom.eu/",
-   "nombre": "Teachers’ Room",
-   "pais": "",
-   "tipo": "organizadora",
-   "api": true,
-   "eps": [
-    "pages",
-    "product"
-   ],
-   "html": "",
-   "estado_http": 200,
-   "title": "Online Courses for Teachers, Free & Paid | Teachers’ Room",
-   "evidencia": "enlace desde https://www.teacheracademy.eu/ · «Online Courses for Teachers»",
-   "confianza": "media",
-   "detectado": "2026-12-16"
-  },
   {
    "dominio": "ibdpartnership.co.uk",
    "base": "https://ibdpartnership.co.uk/",
@@ -76,6 +57,121 @@
    "evidencia": "filtro IA (Gemini): Empresa intermediaria que gestiona movilidades Erasmus+ y prácticas. · «Internship in Spain — Paid Internships & Erasmus+ | Spain Internship»",
    "confianza": "alta",
    "detectado": "2026-12-16",
+   "origen": "llm"
+  },
+  {
+   "dominio": "trainingeurope.eu",
+   "base": "https://trainingeurope.eu/",
+   "web": "https://trainingeurope.eu/job-shadowing-spain/",
+   "nombre": "Training Europe",
+   "pais": "",
+   "tipo": "organizadora",
+   "api": true,
+   "eps": [
+    "posts",
+    "pages"
+   ],
+   "html": "",
+   "estado_http": 200,
+   "title": "Training Europe | Erasmus+ mobility projects in Spain ✈️🌍",
+   "evidencia": "búsqueda web «Erasmus+ teacher training courses Spain \"job shadowing\"» · «Job shadowing in Spain ✈️»",
+   "confianza": "media",
+   "detectado": "2026-12-17",
+   "origen": "serpapi"
+  },
+  {
+   "dominio": "understanding-academy.eu",
+   "base": "https://understanding-academy.eu/",
+   "web": "https://understanding-academy.eu/blog/why-join-erasmus-teacher-training-course/",
+   "nombre": "Understanding Academy",
+   "pais": "",
+   "tipo": "organizadora",
+   "api": false,
+   "eps": [],
+   "html": "https://understanding-academy.eu/?s=",
+   "estado_http": 200,
+   "title": "Erasmus+ Teacher Training Courses in Europe | Understanding Academy",
+   "evidencia": "búsqueda web «\"Erasmus+\" \"staff mobility\" courses teachers training provider» · «Why Join an Erasmus+ Teacher Training Course? 7 Benefits»",
+   "confianza": "media",
+   "detectado": "2026-12-17",
+   "origen": "serpapi"
+  },
+  {
+   "dominio": "ictskillnet.ie",
+   "base": "https://ictskillnet.ie/",
+   "web": "https://ictskillnet.ie/",
+   "nombre": "Technology Ireland ICT Skillnet",
+   "pais": "Irlanda",
+   "tipo": "organizadora",
+   "api": true,
+   "eps": [
+    "posts",
+    "pages",
+    "masterclasses",
+    "team",
+    "training",
+    "events"
+   ],
+   "html": "",
+   "estado_http": 200,
+   "title": "View all courses | Technology Ireland ICT Skillnet",
+   "evidencia": "filtro IA (Gemini): Ofrece cursos tecnológicos que podrían interesar para formación continua. · «View all courses | Technology Ireland ICT Skillnet»",
+   "confianza": "media",
+   "detectado": "2026-12-17",
+   "origen": "llm"
+  },
+  {
+   "dominio": "nuigalway.ie",
+   "base": "https://nuigalway.ie/",
+   "web": "https://nuigalway.ie/",
+   "nombre": "University of Galway",
+   "pais": "Irlanda",
+   "tipo": "universidad",
+   "api": false,
+   "eps": [],
+   "html": "https://nuigalway.ie/?s=",
+   "estado_http": 200,
+   "title": "How to Apply - University of Galway",
+   "evidencia": "filtro IA (Gemini): Universidad que ofrece cursos y puede acoger movilidad Erasmus+. · «How to Apply - University of Galway»",
+   "confianza": "alta",
+   "detectado": "2026-12-17",
+   "origen": "llm"
+  },
+  {
+   "dominio": "trainingcentre.gr",
+   "base": "https://trainingcentre.gr/",
+   "web": "https://trainingcentre.gr/",
+   "nombre": "Training Centre",
+   "pais": "GR",
+   "tipo": "organizadora",
+   "api": true,
+   "eps": [
+    "pages",
+    "event_listing"
+   ],
+   "html": "",
+   "estado_http": 200,
+   "title": "Training Centre – IDEC Training Centre",
+   "evidencia": "filtro IA (Gemini): Ofrece cursos de formación y movilidades VET financiadas por Erasmus+. · «Training Centre – IDEC Training Centre»",
+   "confianza": "alta",
+   "detectado": "2026-12-17",
+   "origen": "llm"
+  },
+  {
+   "dominio": "asociacionmundus.com",
+   "base": "https://asociacionmundus.com/",
+   "web": "https://asociacionmundus.com/",
+   "nombre": "Mundus",
+   "pais": "ES",
+   "tipo": "intermediaria",
+   "api": false,
+   "eps": [],
+   "html": "https://asociacionmundus.com/?s=",
+   "estado_http": 200,
+   "title": "Mundus Group: International Mobility Specialists",
+   "evidencia": "filtro IA (Gemini): Empresa especializada en gestión de movilidades y formación para profesorado. · «Mundus Group: International Mobility Specialists»",
+   "confianza": "alta",
+   "detectado": "2026-12-17",
    "origen": "llm"
   }
  ]

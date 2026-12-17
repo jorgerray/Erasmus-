@@ -1,8 +1,8 @@
 {
- "fecha": "2026-12-16",
+ "fecha": "2026-12-17",
  "cursos": 36,
  "socios": 8,
- "nuevas": 0,
+ "nuevas": 3,
  "fuentes": [
   {
    "url": "https://www.twinenglishcentres.com/courses/teacher-development",
@@ -121,7 +121,7 @@
    "tipo": "curso",
    "estado": "ok",
    "codigo": 200,
-   "halladas": 0
+   "halladas": 1
   },
   {
    "url": "https://www.studytravel.es/cursos-de-frances-en-vichy",
@@ -175,8 +175,8 @@
   {
    "url": "https://smallcodes.com/index.php/en/job-shadowing-florence/",
    "tipo": "semilla",
-   "estado": "ok",
-   "codigo": 200,
+   "estado": "error",
+   "codigo": 0,
    "halladas": 0
   },
   {
@@ -231,8 +231,8 @@
   {
    "url": "https://www.monadinstitute.com.tr/courses/apply-ai-robotics-automation-for-trainers/",
    "tipo": "semilla",
-   "estado": "ok",
-   "codigo": 200,
+   "estado": "error",
+   "codigo": 0,
    "halladas": 0
   },
   {
@@ -310,7 +310,7 @@
    "tipo": "socios",
    "estado": "ok",
    "codigo": 200,
-   "halladas": 0
+   "halladas": 2
   }
  ]
 }

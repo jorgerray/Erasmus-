@@ -1,11 +1,11 @@
 {
- "fecha": "2026-12-15",
+ "fecha": "2026-12-17",
  "fuentes": [
   {
    "id": "erasmuslearn",
    "nombre": "ErasmusLearn",
    "hallados": 69,
-   "guardados": 27
+   "guardados": 0
   },
   {
    "id": "buinho",
@@ -17,13 +17,13 @@
    "id": "euneos",
    "nombre": "Euneos",
    "hallados": 166,
-   "guardados": 71
+   "guardados": 0
   },
   {
    "id": "cultivating",
    "nombre": "Cultivating Futures",
    "hallados": 125,
-   "guardados": 8
+   "guardados": 0
   },
   {
    "id": "projectland",
@@ -35,7 +35,7 @@
    "id": "croatia",
    "nombre": "Erasmus Courses Croatia",
    "hallados": 171,
-   "guardados": 89
+   "guardados": 0
   },
   {
    "id": "tti",
@@ -47,13 +47,13 @@
    "id": "pms",
    "nombre": "PMS Erasmus Plus",
    "hallados": 66,
-   "guardados": 12
+   "guardados": 0
   },
   {
    "id": "ntredu",
    "nombre": "New Teaching Resources (NTR)",
    "hallados": 31,
-   "guardados": 2
+   "guardados": 0
   },
   {
    "id": "etimalta",
@@ -65,7 +65,7 @@
    "id": "englishmatters",
    "nombre": "English Matters",
    "hallados": 75,
-   "guardados": 31
+   "guardados": 0
   },
   {
    "id": "itc",
@@ -89,25 +89,25 @@
    "id": "teachersrise",
    "nombre": "Teachersrise",
    "hallados": 95,
-   "guardados": 9
+   "guardados": 0
   },
   {
    "id": "futurelearning",
    "nombre": "Future Learning",
    "hallados": 124,
-   "guardados": 50
+   "guardados": 0
   },
   {
    "id": "azureducation",
    "nombre": "Azur Education",
    "hallados": 85,
-   "guardados": 4
+   "guardados": 0
   },
   {
    "id": "frenchnormandy",
    "nombre": "French in Normandy · IH",
-   "hallados": 279,
-   "guardados": 25
+   "hallados": 280,
+   "guardados": 0
   },
   {
    "id": "clic",
@@ -116,5 +116,7 @@
    "guardados": 0
   }
  ],
- "total": 328
+ "total": 0,
+ "hallados": 1287,
+ "catalogo": 328
 }

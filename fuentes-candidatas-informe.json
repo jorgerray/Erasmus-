@@ -1,76 +1,326 @@
 {
- "fecha": "2026-12-16",
- "entidades": 128,
- "revisadas": 8,
- "paginas": 26,
+ "fecha": "2026-12-17",
+ "entidades": 129,
+ "revisadas": 40,
+ "paginas": 123,
  "nuevas": 0,
- "pendientes": 2,
- "siguiente": 8,
+ "pendientes": 3,
+ "siguiente": 48,
  "detalle": [
   {
-   "entidad": "Twin English Centre Dublin (Twin Group)",
-   "url": "https://www.twinenglishcentres.com/courses/teacher-development",
+   "entidad": "Dublin City University · School of Mechanical & Manufacturing Engineering",
+   "url": "https://www.dcu.ie/engineeringandcomputing",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "University of Galway · School of Engineering",
+   "url": "https://www.universityofgalway.ie/engineering/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Work Experience Agency Ltd",
+   "url": "https://www.workexperienceagency.com/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 1,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Edu Stay Navigator Ireland Ltd",
+   "url": "https://edustaynavigator.ie/",
    "estado": "ok",
    "paginas": 4,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "MCAST · Institute of Engineering and Transport",
-   "url": "https://www.mcast.edu.mt/",
+   "entidad": "Vivirse",
+   "url": "https://vivirse.com/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Proyecto Ibérico",
+   "url": "https://proyectoiberico.pl/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Tempo Libero",
+   "url": "https://www.cooptempolibero.it/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Quamasy",
+   "url": "https://quamasy.com/",
+   "estado": "ok",
+   "paginas": 1,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "IDEC Training Centre",
+   "url": "https://www.idec.gr/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 1,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Erasmus Nostrum",
+   "url": "https://www.erasmusnostrum.com/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Vitalis GmbH · Gut Wehlitz",
+   "url": "https://www.gut-wehlitz.de/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Mundus Group",
+   "url": "https://mundusgroup.com/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Emporio Idiomas",
+   "url": "https://www.emporio-idiomas.com/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Mobility Friends",
+   "url": "https://mobilityfriends.org/job-shadowing/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Promimpresa Società Benefit",
+   "url": "https://www.promimpresa.eu/job-shadowing-erasmus-mobility/",
    "estado": "ok",
    "paginas": 4,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Limerick and Clare ETB · College of FET",
-   "url": "https://www.lcetb.ie/",
+   "entidad": "Infol Education S.r.l.s.",
+   "url": "https://infoleducation.com/erasmus-job-shadowing/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Smallcodes",
+   "url": "https://smallcodes.com/index.php/en/job-shadowing-florence/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Lexema Ltd",
+   "url": "https://www.lexema.net/job-shadowing",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "EDU Project Ltd",
+   "url": "https://www.projectedu.eu/our-courses/job-shadowing-in-malta",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "ShipCon Limassol Ltd",
+   "url": "https://shipcon.eu.com/erasmus-job-shadowing/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "AKMI Mobilities (AKMI International)",
+   "url": "https://mobilities.akmi-international.com/staff/job-shadowing/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Jantar · International House Split",
+   "url": "https://www.erasmus-croatia.com/job-shadowing",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "The Student Mobility S.L. (Piktalent)",
+   "url": "https://piktalent.com/countries/spain/job-shadowing-internships",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Dublin College of Advanced Studies (DCAS)",
+   "url": "https://www.dcas.ie/erasmus",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Learning Together",
+   "url": "https://www.learning-together.eu/job-shadowing/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Summa College · Summa Techniek",
+   "url": "https://summa-onderwijs.nl/en/international-collaboration/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "ITS Tullio Buzzi",
+   "url": "https://sites.google.com/tulliobuzzi.edu.it/erasmusplus-itsbuzzi/news",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Šolski center Kranj",
+   "url": "https://www.sckr.si/mic/projekti/41-erasmus-plus/345-incoming-mobility-at-school-centre-kranj-erasmus-vet",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "EPATV · Escola Profissional Amar Terra Verde",
+   "url": "https://epatv.pt/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Omnia · Joint Authority of Education in Espoo Region",
+   "url": "https://www.omnia.fi/en/about-omnia/development-and-cooperation/internationality-at-omnia/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Emil-Possehl-Schule Lübeck",
+   "url": "https://www.epshl.de/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "IIS Vergani-Navarra",
+   "url": "https://www.verganinavarra.edu.it/pagine/en-erasmus",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "CENFIM · Centro de Formação Profissional da Indústria Metalúrgica e Metalomecânica",
+   "url": "https://cenfim.pt/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "DCTerra (Drenthe College)",
+   "url": "https://www.dcterra.nl/",
    "estado": "ok",
    "paginas": 2,
    "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "TU Dublin · School of Mechanical Engineering",
-   "url": "https://www.tudublin.ie/",
+   "entidad": "Cork College of FET · Tramore Road Campus",
+   "url": "https://tramoreroadcampus.ie/erasmus-at-tramore-road-campus/",
    "estado": "ok",
    "paginas": 4,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Cork ETB · Cork College of FET",
-   "url": "https://www.corketb.ie/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "City of Dublin ETB · Ballyfermot y Finglas",
-   "url": "https://www.cdetb.ie/",
+   "entidad": "MONAD Institute · Education, Research & Culture Institute",
+   "url": "https://www.monadinstitute.com.tr/courses/apply-ai-robotics-automation-for-trainers/",
    "estado": "error",
    "codigo": 0,
    "enlaces": 0
   },
   {
-   "entidad": "University of Limerick · Faculty of Science and Engineering",
-   "url": "https://www.ul.ie/scieng",
+   "entidad": "Miguel Altuna Lanbide Heziketa",
+   "url": "https://maltuna.eus/en/toward-the-learning-factory-eqf5-eqf6-course-based-on-lcamp-project-cove-in-advanced-manufacturing/",
    "estado": "ok",
-   "paginas": 3,
+   "paginas": 4,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "University College Cork · Mechanical Engineering",
-   "url": "https://www.ucc.ie/en/mechanical/",
+   "entidad": "West London College",
+   "url": "https://www.westlondoncollege.ac.uk/",
+   "estado": "ok",
+   "paginas": 1,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "City of Glasgow College",
+   "url": "https://www.cityofglasgowcollege.ac.uk/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Edinburgh College",
+   "url": "https://www.edinburghcollege.ac.uk/",
    "estado": "ok",
    "paginas": 4,
    "sitemap": 2,
    "enlaces": 0
   }
  ],
- "sitemap": 12,
- "brutos": []
+ "sitemap": 40,
+ "brutos": [],
+ "dudosas": 24
 }

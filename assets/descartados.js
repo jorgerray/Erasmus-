@@ -1,1 +1,1 @@
-window.DESCARTADOS = { lista: [] };
+window.DESCARTADOS = {"lista":[]};

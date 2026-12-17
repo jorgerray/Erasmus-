@@ -1,4 +1,197 @@
 {
- "generado": "2026-12-16",
- "lista": []
+ "generado": "2026-12-17",
+ "lista": [
+  {
+   "dominio": "esep-support.eu",
+   "host": "esep-support.eu",
+   "url": "https://www.esep-support.eu/en/kb/articles/why-have-courses-by-external-providers-been-removed-from-the-course-catalogue",
+   "texto": "Why courses by external providers were removed from the ESEP catalogue",
+   "evidencia": "enlace desde https://www.erasmus-croatia.com/erasmus-funding",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "academia.si",
+   "host": "academia.si",
+   "url": "https://www.academia.si/",
+   "texto": "",
+   "evidencia": "enlace desde https://piktalent.com/about-us",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "romebusinessschool.com",
+   "host": "romebusinessschool.com",
+   "url": "https://romebusinessschool.com/",
+   "texto": "",
+   "evidencia": "enlace desde https://piktalent.com/about-us",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "ind.nl",
+   "host": "ind.nl",
+   "url": "https://ind.nl/en/study/Pages/Attend-secondary-or-vocational-education.aspx",
+   "texto": "Ministry of Justice and Security website",
+   "evidencia": "enlace desde https://summa-onderwijs.nl/en/vocational-courses-training-for-eu-learners-netherlands/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "duo.nl",
+   "host": "duo.nl",
+   "url": "https://duo.nl/particulier/studying-in-the-netherlands/evaluation-of-your-non-dutch-diploma.jsp",
+   "texto": "Ministry of Education, Culture and Science website",
+   "evidencia": "enlace desde https://summa-onderwijs.nl/en/vocational-courses-training-for-eu-learners-netherlands/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "erasmusplus.nl",
+   "host": "erasmusplus.nl",
+   "url": "https://www.erasmusplus.nl/english",
+   "texto": "Erasmus+ scholarship",
+   "evidencia": "enlace desde https://summa-onderwijs.nl/en/vocational-courses-training-for-eu-learners-netherlands/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "notiziediprato.it",
+   "host": "notiziediprato.it",
+   "url": "http://www.notiziediprato.it/news/il-buzzi-primo-nella-classifica-dell-erasmus-plus-con-progetti-dedicati-all-inclusione",
+   "texto": "qui",
+   "evidencia": "enlace desde https://sites.google.com/tulliobuzzi.edu.it/erasmusplus-itsbuzzi/news",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "europeanculturalacademy.com",
+   "host": "europeanculturalacademy.com",
+   "url": "https://europeanculturalacademy.com/",
+   "texto": "European Cultural Academy",
+   "evidencia": "enlace desde https://epatv.pt/erasmus-2/candidaturas-erasmus/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "inschool.fi",
+   "host": "omnia.inschool.fi",
+   "url": "https://omnia.inschool.fi/?langid=3",
+   "texto": "Omnia Wilma",
+   "evidencia": "enlace desde https://www.omnia.fi/en/about-omnia/development-and-cooperation/internationality-at-omnia/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "oep.fi",
+   "host": "oep.fi",
+   "url": "https://www.oep.fi/",
+   "texto": "Omnia Education Partnerships Oy (oep.fi)",
+   "evidencia": "enlace desde https://www.omnia.fi/en/about-omnia/development-and-cooperation/internationality-at-omnia/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "unesco.org",
+   "host": "unevoc.unesco.org",
+   "url": "https://unevoc.unesco.org/bilt/Bridging+Asia-Pacific+and+Europe+April+2021",
+   "texto": "BILT Bridging Innovation in Learning and Teaching (unevoc.unesco.org)",
+   "evidencia": "enlace desde https://www.omnia.fi/en/about-omnia/development-and-cooperation/internationality-at-omnia/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "efvet.org",
+   "host": "efvet.org",
+   "url": "https://efvet.org/",
+   "texto": "EfVET – the European Forum of Technical and Vocational Education (efvet.org)",
+   "evidencia": "enlace desde https://www.omnia.fi/en/about-omnia/development-and-cooperation/internationality-at-omnia/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "ilmonet.fi",
+   "host": "ilmonet.fi",
+   "url": "https://ilmonet.fi/search?cgt=116&amp;com=5&amp;status=-10000&amp;course_type=22&amp;page=1&amp;limits=16&amp;list_type=30&amp;sort=2500",
+   "texto": "Espoo Adult Education Centre (Espoon työväenopisto) (ilmonet.fi)",
+   "evidencia": "enlace desde https://www.omnia.fi/en/students-and-guardians/personalisation-in-vocational-education-and-training/complete-the-working-in-an-international-work-environment-unit/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "telestense.it",
+   "host": "telestense.it",
+   "url": "https://www.telestense.it/vergani-navarra-il-consorzio-erasmus-new-generation-emilia-romagna-20230210.html",
+   "texto": "Telestense - “Vergani Navarra”, il Consorzio Erasmus new generation – Emilia Romagna",
+   "evidencia": "enlace desde https://www.verganinavarra.edu.it/pagine/erasmus-",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "imaltuna.com",
+   "host": "ikastaroak.imaltuna.com",
+   "url": "https://ikastaroak.imaltuna.com/",
+   "texto": "DISCOVER THE TRAINING AND SIGN UP",
+   "evidencia": "enlace desde https://maltuna.eus/en/training-for-employment/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "wlc.ac.uk",
+   "host": "wlc.ac.uk",
+   "url": "https://www.wlc.ac.uk/your-college/enrolment/",
+   "texto": "ENROL NOW",
+   "evidencia": "enlace desde https://www.wlc.ac.uk/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "internships-italy.com",
+   "host": "internships-italy.com",
+   "url": "https://internships-italy.com/",
+   "texto": "Job Shadowing in Italy — Erasmus+ Teacher & Staff ...",
+   "evidencia": "búsqueda web «Erasmus+ teacher training courses \"job shadowing\" Italy»",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "avicenna.hu",
+   "host": "avicenna.hu",
+   "url": "https://avicenna.hu/",
+   "texto": "7 Inspiring Lessons from an Erasmus+ Job Shadowing in ...",
+   "evidencia": "búsqueda web «Erasmus+ teacher training courses \"job shadowing\" Italy»",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "europeforall.org",
+   "host": "europeforall.org",
+   "url": "https://europeforall.org/",
+   "texto": "Organisation job shadowing for teachers and staff",
+   "evidencia": "búsqueda web «Erasmus+ teacher training courses \"job shadowing\" Italy»",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "ghorizons.co.uk",
+   "host": "ghorizons.co.uk",
+   "url": "https://ghorizons.co.uk/",
+   "texto": "Erasmus+ courses or job shadowing? Teacher training 2027",
+   "evidencia": "búsqueda web «Erasmus+ teacher training courses \"job shadowing\" Italy»",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "europuente.com",
+   "host": "europuente.com",
+   "url": "https://europuente.com/",
+   "texto": "Erasmus+ Programmes for Teachers in Spain",
+   "evidencia": "búsqueda web «Erasmus+ teacher training courses Spain \"job shadowing\"»",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "europex-change.com",
+   "host": "europex-change.com",
+   "url": "https://europex-change.com/",
+   "texto": "Erasmus+ Job Shadowing in Spain, Schools in Málaga",
+   "evidencia": "búsqueda web «Erasmus+ teacher training courses Spain \"job shadowing\"»",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "dorea.org",
+   "host": "dorea.org",
+   "url": "https://dorea.org/",
+   "texto": "Erasmus+ training courses by Dorea Educational Institute",
+   "evidencia": "búsqueda web «\"Erasmus+\" \"staff mobility\" courses teachers training provider»",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "hesl.eu",
+   "host": "hesl.eu",
+   "url": "https://hesl.eu/",
+   "texto": "What Is an Erasmus+ Training Course? A Guide ...",
+   "evidencia": "búsqueda web «\"Erasmus+\" \"staff mobility\" courses teachers training provider»",
+   "detectado": "2026-12-17"
+  }
+ ]
 }

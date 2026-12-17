@@ -1,8 +1,8 @@
 {
- "fecha": "2026-12-16",
+ "fecha": "2026-12-17",
  "modelo": "gemini-3.5-flash-lite",
- "revisadas": 2,
- "promovidas": 2,
+ "revisadas": 8,
+ "promovidas": 4,
  "vistas": {
   "visitedufinn.com": {
    "fecha": "2026-12-16",
@@ -19,6 +19,70 @@
    "pais": "España",
    "confianza": "alta",
    "motivo": "Empresa intermediaria que gestiona movilidades Erasmus+ y prácticas."
+  },
+  "dcuedtrust.ie": {
+   "fecha": "2026-12-17",
+   "util": false,
+   "tipo": "no",
+   "pais": "Irlanda",
+   "confianza": "alta",
+   "motivo": "Fundación universitaria centrada en recaudación de fondos y donaciones."
+  },
+  "ictskillnet.ie": {
+   "fecha": "2026-12-17",
+   "util": true,
+   "tipo": "organizadora",
+   "pais": "Irlanda",
+   "confianza": "media",
+   "motivo": "Ofrece cursos tecnológicos que podrían interesar para formación continua."
+  },
+  "nuigalway.ie": {
+   "fecha": "2026-12-17",
+   "util": true,
+   "tipo": "universidad",
+   "pais": "Irlanda",
+   "confianza": "alta",
+   "motivo": "Universidad que ofrece cursos y puede acoger movilidad Erasmus+."
+  },
+  "heyzine.com": {
+   "fecha": "2026-12-17",
+   "util": false,
+   "tipo": "no",
+   "pais": "",
+   "confianza": "alta",
+   "motivo": "Es una plataforma genérica de creación de flipbooks en PDF."
+  },
+  "org.pl": {
+   "fecha": "2026-12-17",
+   "util": false,
+   "tipo": "no",
+   "pais": "PL",
+   "confianza": "alta",
+   "motivo": "Es la Agencia Nacional del programa Erasmus+, no ofrece cursos directos."
+  },
+  "trainingcentre.gr": {
+   "fecha": "2026-12-17",
+   "util": true,
+   "tipo": "organizadora",
+   "pais": "GR",
+   "confianza": "alta",
+   "motivo": "Ofrece cursos de formación y movilidades VET financiadas por Erasmus+."
+  },
+  "asociacionmundus.com": {
+   "fecha": "2026-12-17",
+   "util": true,
+   "tipo": "intermediaria",
+   "pais": "ES",
+   "confianza": "alta",
+   "motivo": "Empresa especializada en gestión de movilidades y formación para profesorado."
+  },
+  "greenstandardschools.org": {
+   "fecha": "2026-12-17",
+   "util": false,
+   "tipo": "no",
+   "pais": "",
+   "confianza": "alta",
+   "motivo": "Es una asociación de acreditación ambiental para escuelas de idiomas."
   }
  }
 }

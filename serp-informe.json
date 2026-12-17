@@ -1,12 +1,14 @@
 {
- "fecha": "2026-12-16",
+ "fecha": "2026-12-17",
  "consultas": [
-  "\"Erasmus+\" \"job shadowing\" vocational teachers host organisation",
-  "\"job shadowing\" Erasmus+ VET college courses"
+  "Erasmus+ teacher training courses \"job shadowing\" Italy",
+  "Erasmus+ teacher training courses Spain \"job shadowing\"",
+  "\"Erasmus+\" \"staff mobility\" courses teachers training provider",
+  "\"cursos Erasmus+\" \"job shadowing\" profesores formación profesional"
  ],
- "siguiente": 2,
- "total_consultas": 2,
- "dominios": 4,
- "nuevos": 1,
- "pendientes": 2
+ "siguiente": 6,
+ "total_consultas": 6,
+ "dominios": 18,
+ "nuevos": 2,
+ "pendientes": 5
 }
