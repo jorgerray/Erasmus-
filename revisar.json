@@ -1159,6 +1159,16 @@
    "detectado": "2026-12-15",
    "estado": "pendiente",
    "motivo": "Detectado por la API de WordPress de Learning Together"
+  },
+  {
+   "titulo": "Erasmus+ courses for teachers: practical KA1 guide 2026-2027",
+   "url": "https://pmserasmusplus.com/erasmus-plus-guide-for-teachers/",
+   "fuente": "PMS Erasmus Plus",
+   "idFuente": "pms",
+   "pais": "Islandia",
+   "detectado": "2026-12-17",
+   "estado": "pendiente",
+   "motivo": "Detectado por la API de WordPress de PMS Erasmus Plus"
   }
  ],
  "aprobados": [],

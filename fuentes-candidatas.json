@@ -173,6 +173,64 @@
    "confianza": "alta",
    "detectado": "2026-12-17",
    "origen": "llm"
+  },
+  {
+   "dominio": "academia.si",
+   "base": "https://academia.si/",
+   "web": "https://academia.si/",
+   "nombre": "Academia",
+   "pais": "Eslovenia",
+   "tipo": "instituto",
+   "api": false,
+   "eps": [],
+   "html": "https://academia.si/?s=",
+   "estado_http": 200,
+   "title": "Academia – višja strokovna šola, študij ob delu",
+   "evidencia": "filtro IA (Gemini): Centro de educación superior profesional que puede acoger movilidades. · «Academia – višja strokovna šola, študij ob delu»",
+   "confianza": "alta",
+   "detectado": "2026-12-17",
+   "origen": "llm"
+  },
+  {
+   "dominio": "romebusinessschool.com",
+   "base": "https://romebusinessschool.com/",
+   "web": "https://romebusinessschool.com/",
+   "nombre": "Rome Business School",
+   "pais": "Italia",
+   "tipo": "organizadora",
+   "api": true,
+   "eps": [
+    "posts",
+    "pages",
+    "packinfo",
+    "ponentes",
+    "professor",
+    "program"
+   ],
+   "html": "",
+   "estado_http": 200,
+   "title": "Rome Business School: Business School in Italy",
+   "evidencia": "filtro IA (Gemini): Escuela de negocios que ofrece másteres y formación ejecutiva. · «Rome Business School: Business School in Italy»",
+   "confianza": "alta",
+   "detectado": "2026-12-17",
+   "origen": "llm"
+  },
+  {
+   "dominio": "europeanculturalacademy.com",
+   "base": "https://europeanculturalacademy.com/",
+   "web": "https://europeanculturalacademy.com/",
+   "nombre": "European Cultural Academy",
+   "pais": "Países Bajos",
+   "tipo": "organizadora",
+   "api": false,
+   "eps": [],
+   "html": "https://europeanculturalacademy.com/?s=",
+   "estado_http": 200,
+   "title": "Home page | ECA",
+   "evidencia": "filtro IA (Gemini): Ofrece cursos de formación artística orientados a educadores con sección Erasmus+. · «Home page | ECA»",
+   "confianza": "alta",
+   "detectado": "2026-12-17",
+   "origen": "llm"
   }
  ]
 }

@@ -35,7 +35,7 @@
    "id": "pms",
    "estado": "ok",
    "vistos": 3,
-   "nuevos": 0
+   "nuevos": 1
   },
   {
    "id": "ntredu",
@@ -104,6 +104,6 @@
    "nuevos": 0
   }
  ],
- "nuevos": 0,
+ "nuevos": 1,
  "yaConocidos": 0
 }

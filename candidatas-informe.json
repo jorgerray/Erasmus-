@@ -2,7 +2,7 @@
  "fecha": "2026-12-17",
  "cursos": 36,
  "socios": 8,
- "nuevas": 3,
+ "nuevas": 0,
  "fuentes": [
   {
    "url": "https://www.twinenglishcentres.com/courses/teacher-development",
@@ -121,7 +121,7 @@
    "tipo": "curso",
    "estado": "ok",
    "codigo": 200,
-   "halladas": 1
+   "halladas": 0
   },
   {
    "url": "https://www.studytravel.es/cursos-de-frances-en-vichy",
@@ -231,8 +231,8 @@
   {
    "url": "https://www.monadinstitute.com.tr/courses/apply-ai-robotics-automation-for-trainers/",
    "tipo": "semilla",
-   "estado": "error",
-   "codigo": 0,
+   "estado": "ok",
+   "codigo": 200,
    "halladas": 0
   },
   {
@@ -310,7 +310,7 @@
    "tipo": "socios",
    "estado": "ok",
    "codigo": 200,
-   "halladas": 2
+   "halladas": 0
   }
  ]
 }

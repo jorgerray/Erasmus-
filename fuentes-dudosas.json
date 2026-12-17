@@ -2,70 +2,6 @@
  "generado": "2026-12-17",
  "lista": [
   {
-   "dominio": "esep-support.eu",
-   "host": "esep-support.eu",
-   "url": "https://www.esep-support.eu/en/kb/articles/why-have-courses-by-external-providers-been-removed-from-the-course-catalogue",
-   "texto": "Why courses by external providers were removed from the ESEP catalogue",
-   "evidencia": "enlace desde https://www.erasmus-croatia.com/erasmus-funding",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "academia.si",
-   "host": "academia.si",
-   "url": "https://www.academia.si/",
-   "texto": "",
-   "evidencia": "enlace desde https://piktalent.com/about-us",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "romebusinessschool.com",
-   "host": "romebusinessschool.com",
-   "url": "https://romebusinessschool.com/",
-   "texto": "",
-   "evidencia": "enlace desde https://piktalent.com/about-us",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "ind.nl",
-   "host": "ind.nl",
-   "url": "https://ind.nl/en/study/Pages/Attend-secondary-or-vocational-education.aspx",
-   "texto": "Ministry of Justice and Security website",
-   "evidencia": "enlace desde https://summa-onderwijs.nl/en/vocational-courses-training-for-eu-learners-netherlands/",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "duo.nl",
-   "host": "duo.nl",
-   "url": "https://duo.nl/particulier/studying-in-the-netherlands/evaluation-of-your-non-dutch-diploma.jsp",
-   "texto": "Ministry of Education, Culture and Science website",
-   "evidencia": "enlace desde https://summa-onderwijs.nl/en/vocational-courses-training-for-eu-learners-netherlands/",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "erasmusplus.nl",
-   "host": "erasmusplus.nl",
-   "url": "https://www.erasmusplus.nl/english",
-   "texto": "Erasmus+ scholarship",
-   "evidencia": "enlace desde https://summa-onderwijs.nl/en/vocational-courses-training-for-eu-learners-netherlands/",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "notiziediprato.it",
-   "host": "notiziediprato.it",
-   "url": "http://www.notiziediprato.it/news/il-buzzi-primo-nella-classifica-dell-erasmus-plus-con-progetti-dedicati-all-inclusione",
-   "texto": "qui",
-   "evidencia": "enlace desde https://sites.google.com/tulliobuzzi.edu.it/erasmusplus-itsbuzzi/news",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "europeanculturalacademy.com",
-   "host": "europeanculturalacademy.com",
-   "url": "https://europeanculturalacademy.com/",
-   "texto": "European Cultural Academy",
-   "evidencia": "enlace desde https://epatv.pt/erasmus-2/candidaturas-erasmus/",
-   "detectado": "2026-12-17"
-  },
-  {
    "dominio": "inschool.fi",
    "host": "omnia.inschool.fi",
    "url": "https://omnia.inschool.fi/?langid=3",
@@ -191,6 +127,182 @@
    "url": "https://hesl.eu/",
    "texto": "What Is an Erasmus+ Training Course? A Guide ...",
    "evidencia": "búsqueda web «\"Erasmus+\" \"staff mobility\" courses teachers training provider»",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "accessable.co.uk",
+   "host": "accessable.co.uk",
+   "url": "https://www.accessable.co.uk/belfast-metropolitan-college",
+   "texto": "",
+   "evidencia": "enlace desde https://www.belfastmet.ac.uk/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "britishcouncil.org",
+   "host": "englishonline.britishcouncil.org",
+   "url": "https://englishonline.britishcouncil.org/ielts-coach/?country=ti&amp;_gl=1*12xl41j*_gcl_au*MTA0MTM2NjQ0MS4xNzE4MTgwMzE0*_ga*NTAzMjE1NDYzLjE3MTgxODAzMTQ.*_ga_X5M3D7HLQQ*MTcyNDA1NjEyNC44LjEuMTcyNDA1NjE0Ni4zOC4wLjA.*_ga_B26B1ZHS11*MTcyNDA1NjEyNS4zLjEuMTcyNDA1NjE0Ni4zOS4wLjA.&amp;_ijcid=1724056147587|3.1418786809.1718703012284.422026f3",
+   "texto": "IELTS Practice course",
+   "evidencia": "enlace desde https://leicestercollege.ac.uk/professional-training/ielts",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "ons.gov.uk",
+   "host": "ons.gov.uk",
+   "url": "https://www.ons.gov.uk/surveys/informationforbusinesses/businesssurveys/annualsurveyofhoursandearningsashe",
+   "texto": "Annual Survey of Hours and Earnings (ASHE)",
+   "evidencia": "enlace desde https://www.nottinghamcollege.ac.uk/course-areas/teacher-training",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "lightcastcc.com",
+   "host": "nottinghamcollege.lightcastcc.com",
+   "url": "https://nottinghamcollege.lightcastcc.com/",
+   "texto": "Career Coach app",
+   "evidencia": "enlace desde https://www.nottinghamcollege.ac.uk/course-areas/teacher-training",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "educationpartnershipne.ac.uk",
+   "host": "jobs.educationpartnershipne.ac.uk",
+   "url": "https://jobs.educationpartnershipne.ac.uk/",
+   "texto": "Careers",
+   "evidencia": "enlace desde https://sunderlandcollege.ac.uk/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "tte.co.uk",
+   "host": "tte.co.uk",
+   "url": "https://www.tte.co.uk/technical-professional-training/commercial-training-course-calendar/",
+   "texto": "TTE Commercial Training Course Calendar",
+   "evidencia": "enlace desde https://www.mbro.ac.uk/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "goo.gl",
+   "host": "maps.app.goo.gl",
+   "url": "https://maps.app.goo.gl/AJbuxvu4LPPdMj5WA",
+   "texto": "Middlesbrough College,",
+   "evidencia": "enlace desde https://www.mbro.ac.uk/about-us/corporate-information/contact-us/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "smaritime.co.uk",
+   "host": "smaritime.co.uk",
+   "url": "https://www.smaritime.co.uk/",
+   "texto": "Scottish Maritime Academy",
+   "evidencia": "enlace desde https://nescol.ac.uk/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "flippingbook.com",
+   "host": "online.flippingbook.com",
+   "url": "https://online.flippingbook.com/view/953612148/",
+   "texto": "College Handbook",
+   "evidencia": "enlace desde https://www.weston.ac.uk/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "ucw.ac.uk",
+   "host": "ucw.ac.uk",
+   "url": "https://www.ucw.ac.uk/courses-by-subject/performance-and-production-arts-and-music/",
+   "texto": "Performance and Production",
+   "evidencia": "enlace desde https://www.weston.ac.uk/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "independenttrainingservices.co.uk",
+   "host": "independenttrainingservices.co.uk",
+   "url": "https://www.independenttrainingservices.co.uk/",
+   "texto": "",
+   "evidencia": "enlace desde https://www.barnsley.ac.uk/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "barnsleysixthformcollege.co.uk",
+   "host": "barnsleysixthformcollege.co.uk",
+   "url": "https://www.barnsleysixthformcollege.co.uk/",
+   "texto": "",
+   "evidencia": "enlace desde https://www.barnsley.ac.uk/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "junipereducation.org",
+   "host": "websites.junipereducation.org",
+   "url": "https://websites.junipereducation.org/",
+   "texto": "e4education",
+   "evidencia": "enlace desde https://www.pilgrims.co.uk/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "hilderstonecollege.com",
+   "host": "hilderstonecollege.com",
+   "url": "https://www.hilderstonecollege.com/?acuk-Root",
+   "texto": "https://www.hilderstonecollege.com",
+   "evidencia": "enlace desde https://www.hilderstone.ac.uk/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "hefp.swiss",
+   "host": "hefp.swiss",
+   "url": "https://www.hefp.swiss/international/international-courses/skills-switzerland-exploring-apprenticeship-excellence",
+   "texto": "FR",
+   "evidencia": "enlace desde https://www.ehb.swiss/international/international-courses/skills-switzerland-exploring-apprenticeship-excellence",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "suffp.swiss",
+   "host": "suffp.swiss",
+   "url": "https://www.suffp.swiss/internazionale/international-courses/skills-switzerland-exploring-apprenticeship-excellence",
+   "texto": "IT",
+   "evidencia": "enlace desde https://www.ehb.swiss/international/international-courses/skills-switzerland-exploring-apprenticeship-excellence",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "sfuvet.swiss",
+   "host": "sfuvet.swiss",
+   "url": "https://www.sfuvet.swiss/international/international-courses/skills-switzerland-exploring-apprenticeship-excellence",
+   "texto": "EN",
+   "evidencia": "enlace desde https://www.ehb.swiss/international/international-courses/skills-switzerland-exploring-apprenticeship-excellence",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "dalcroze.ch",
+   "host": "dalcroze.ch",
+   "url": "https://www.dalcroze.ch/informations-pratiques/centre-documentation/bibliotheque/",
+   "texto": "Site internet",
+   "evidencia": "enlace desde https://www.hes-so.ch/recherche-innovation/information-scientifique-et-bibliotheques/bibliotheques",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "movetia.ch",
+   "host": "movetia.ch",
+   "url": "https://movetia.ch/fr/conseil/erasmus?utm_source=sfmc&amp;utm_medium=email&amp;utm_campaign=2503_FR+Movetia+NL&amp;utm_term=nouveau+site+web+Erasmus%2b&amp;utm_id=155244&amp;sfmc_id=19912920",
+   "texto": "page dédiée à Erasmus+",
+   "evidencia": "enlace desde https://www.hes-so.ch/la-hes-so/etudier-a-la-hes-so/mobilite-et-internationalisation-des-etudes/programmes-de-mobilite-et-dinternationalisation/erasmus",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "akkreditierungsrat.ch",
+   "host": "akkreditierungsrat.ch",
+   "url": "https://akkreditierungsrat.ch/",
+   "texto": "Institutionell akkreditiert nach HFKG 2026–2034",
+   "evidencia": "enlace desde https://www.hslu.ch/de-ch/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "pcgacademia.pl",
+   "host": "pcgacademia.pl",
+   "url": "https://pcgacademia.pl/en/homepage/",
+   "texto": "PCG Academia",
+   "evidencia": "enlace desde https://www.ost.ch/de/die-ost/services/bibliothek/orix-ost-research-information-exchange",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "coursera.org",
+   "host": "coursera.org",
+   "url": "https://www.coursera.org/partners/unil",
+   "texto": "",
+   "evidencia": "enlace desde https://www.unil.ch/unil/fr/home.html",
    "detectado": "2026-12-17"
   }
  ]

@@ -2,7 +2,7 @@
  "fecha": "2026-12-17",
  "modelo": "gemini-3.5-flash-lite",
  "revisadas": 8,
- "promovidas": 4,
+ "promovidas": 3,
  "vistas": {
   "visitedufinn.com": {
    "fecha": "2026-12-16",
@@ -83,6 +83,68 @@
    "pais": "",
    "confianza": "alta",
    "motivo": "Es una asociación de acreditación ambiental para escuelas de idiomas."
+  },
+  "notiziediprato.it": {
+   "fecha": "2026-12-17",
+   "util": false,
+   "motivo": "no responde (http)",
+   "intentos": 1
+  },
+  "esep-support.eu": {
+   "fecha": "2026-12-17",
+   "util": false,
+   "tipo": "no",
+   "pais": "",
+   "confianza": "alta",
+   "motivo": "Es la plataforma de soporte oficial europea, no un proveedor."
+  },
+  "academia.si": {
+   "fecha": "2026-12-17",
+   "util": true,
+   "tipo": "instituto",
+   "pais": "Eslovenia",
+   "confianza": "alta",
+   "motivo": "Centro de educación superior profesional que puede acoger movilidades."
+  },
+  "romebusinessschool.com": {
+   "fecha": "2026-12-17",
+   "util": true,
+   "tipo": "organizadora",
+   "pais": "Italia",
+   "confianza": "alta",
+   "motivo": "Escuela de negocios que ofrece másteres y formación ejecutiva."
+  },
+  "ind.nl": {
+   "fecha": "2026-12-17",
+   "util": false,
+   "tipo": "no",
+   "pais": "Países Bajos",
+   "confianza": "alta",
+   "motivo": "Portal gubernamental de inmigración y visados de estudiantes."
+  },
+  "duo.nl": {
+   "fecha": "2026-12-17",
+   "util": false,
+   "tipo": "no",
+   "pais": "Países Bajos",
+   "confianza": "alta",
+   "motivo": "Página de error 400 de una institución pública neerlandesa."
+  },
+  "erasmusplus.nl": {
+   "fecha": "2026-12-17",
+   "util": false,
+   "tipo": "no",
+   "pais": "Países Bajos",
+   "confianza": "alta",
+   "motivo": "Es la Agencia Nacional Erasmus+ de Países Bajos."
+  },
+  "europeanculturalacademy.com": {
+   "fecha": "2026-12-17",
+   "util": true,
+   "tipo": "organizadora",
+   "pais": "Países Bajos",
+   "confianza": "alta",
+   "motivo": "Ofrece cursos de formación artística orientados a educadores con sección Erasmus+."
   }
  }
 }
