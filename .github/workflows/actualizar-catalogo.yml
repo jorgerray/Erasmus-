@@ -142,7 +142,18 @@ jobs:
               echo "Sin cambios que confirmar"
             else
               git commit -m "Catálogo y enlaces actualizados ($(date -u +%F))"
-              git push
+              # Si alguien sube archivos mientras corre la Action, el push directo
+              # se rechaza (non-fast-forward). Se integra lo remoto --en conflicto
+              # gana lo de esta ejecución-- y se empuja; hasta 3 intentos.
+              intentos=0
+              until git push; do
+                intentos=$((intentos+1))
+                if [ "$intentos" -ge 3 ]; then
+                  echo "No se pudo empujar tras 3 intentos."
+                  exit 1
+                fi
+                git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME:-main}" || true
+              done
             fi
           else
             echo "Sin cambios"
