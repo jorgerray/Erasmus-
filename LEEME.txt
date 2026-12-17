@@ -1,0 +1,215 @@
+BUSCADOR ERASMUS+ FP · paquete completo · 16 de diciembre de 2026
+
+CAMBIOS DE ÚLTIMA HORA (16-12-2026 · filtro IA Gemini)
+-----------------------------------------------------
+1. Filtro de IA (nuevo scripts/llm-fuentes.mjs): los rastreadores guardan
+   en fuentes-dudosas.json los dominios con señal débil que el patrón
+   descarta; el script lee su portada (título + 900 caracteres de texto) y
+   pregunta a Gemini (nivel gratuito) si es proveedor de formación para
+   profesorado, anfitrión de job shadowing o intermediaria. Solo promueve
+   lo que confirma (evidencia "filtro IA (Gemini): ...", origen llm).
+   Cada dominio se pregunta una vez (llm-informe.json). Tope GEMINI_MAX=8
+   por día. El modelo se elige solo (Flash / Flash-Lite); GEMINI_MODEL lo
+   fuerza. Sin GEMINI_API_KEY el paso se salta.
+   Probado con Gemini simulado: 4 portadas -> 2 promovidas, 2 rechazadas.
+   Prueba real (clave gratuita): modelo gemini-3.5-flash-lite; 2 dominios
+   descartados por el patrón (visitedufinn.com, spain-internship.com)
+   promovidos a candidatas con tipo y país.
+2. Workflow: secreto GEMINI_API_KEY (opcional), paso «Revisar con IA
+   (Gemini) los dominios dudosos» y guarda fuentes-dudosas.json y
+   llm-informe.json.
+3. Otras claves API (veredicto): OpenAI/ChatGPT API no tiene nivel gratuito
+   (solo suscriptores Pro/Business reciben créditos). SearchApi.io da 100
+   búsquedas una sola vez (luego 40 $/mes) y SerpApi ya cubre: no prioritario.
+
+CAMBIOS DE ÚLTIMA HORA (16-12-2026 · sitemaps y SerpApi)
+--------------------------------------------------------
+1. SITEMAPS: fuentes-candidatas.mjs lee robots.txt y los sitemaps
+   (sitemap.xml, sitemap_index.xml, wp-sitemap.xml) de cada web conocida y
+   añade hasta 2 páginas de cursos/movilidad/socios que la portada no
+   enlaza (MAX_SITEMAP). Prueba: 12 páginas extra en 8 webs.
+2. SERPAPI: nuevo scripts/serp-fuentes.mjs. Busca en Google (SerpApi) con
+   12 consultas en inglés que rotan por turnos (SERP_MAX=4 por ejecución),
+   verifica cada dominio igual que el rastreador y lo añade a la misma cola
+   fuentes-candidatas.json. Solo corre los lunes y si existe el secreto
+   SERPAPI_KEY en Settings -> Secrets and variables -> Actions; a mano
+   (Run workflow) corre cualquier día. Nunca publica nada.
+   Prueba real: 2 consultas -> 8 resultados -> 4 dominios -> 1 candidata
+   (The IBD Partnership Group, ibdpartnership.co.uk, API posts+pages).
+3. Detector de API corregido: usa el rest_base del tipo (post->posts) y
+   descarta tipos de plugins y temas (cookies rcb-*, avada_*, elementor,
+   faq...). Antes proponía 'rcb-cookie' o 'avada_faq'.
+4. Correo semanal: si hubo búsqueda web, añade una línea «Búsqueda web esta
+   semana: N consultas · M dominios nuevos · K fuentes candidatas».
+5. Nuevos scripts/fuentes-lib.mjs (común) y serp-informe.json. El workflow
+   tiene un paso más (Buscar fuentes candidatas en la web) y guarda
+   serp-informe.json.
+
+CAMBIOS DE ESTA ÚLTIMA TANDA (16-12-2026 · fuentes candidatas)
+--------------------------------------------------------------
+1. Nueva sección «Fuentes candidatas» en «Revisión y aprobados» (posición 2:
+   1 Entidades candidatas · 2 Fuentes candidatas · 3 Cursos detectados ·
+   4 Cursos detectados y aprobados).
+2. scripts/fuentes-candidatas.mjs: recorre las webs de las entidades del
+   directorio y de las fuentes aprobadas, sigue los enlaces de cursos,
+   socios y Erasmus+, verifica cada dominio nuevo y lo propone con nombre,
+   web, estado HTTP, tipo sugerido, evidencia y si su web tiene API de
+   WordPress (eps). Filtro estricto: oferta + docencia/erasmus o job
+   shadowing. Primer barrido: 128 webs, 317 páginas, 1 candidata
+   (Teachers’ Room, teachersroom.eu).
+3. Aprobar, descartar y recuperar en la web; publicar con el token ya
+   guardado: fuentes-candidatas-aprobadas.json y -descartadas.json.
+   La cola conserva las candidatas sin decidir entre ejecuciones.
+4. scripts/incorporar-aprobadas.mjs: la Action mete en assets/datos.js las
+   entidades y las fuentes aprobadas (id fc-…); es idempotente.
+   scripts/publicar-js.mjs: pasa los JSON a assets/*.js en la Action
+   (revisar.js, candidatas.js, fuentescand.js, descartados.js), porque la
+   Action no corre build.mjs.
+5. Workflow: pasos nuevos «Incorporar entidades y fuentes aprobadas»,
+   «Rastrear fuentes candidatas» y «Publicar los JSON como JS»; publicar
+   candidatas-*.json o fuentes-candidatas-*.json dispara la Action.
+6. Correo semanal: añade «Fuentes candidatas por revisar».
+7. Arreglos del rastreador de fuentes: nombre del sitio por og:site_name
+   (si no, el segmento corto del título) y eps con rest_base (posts, pages)
+   y sin tipos basura (cookies rcb-*).
+
+CAMBIOS DE ESTA TANDA (16-12-2026, noche)
+-------------------------------------
+1. En la pestaña «Revisión y aprobados» el orden pasa a ser:
+   1 · Entidades candidatas, 2 · Cursos detectados (antes «Revisión de lo
+   detectado») y 3 · Cursos detectados y aprobados. La numeración es
+   automática según el orden de las secciones.
+2. Textos acortados en la portada (descripción de las tres tarjetas),
+   en la guía de Organizadoras, en el listado de cursos, en el directorio
+   y en Buscar socios; y entradillas y ayudas más cortas en las dos
+   secciones de revisión.
+
+CAMBIOS DE LA TANDA ANTERIOR (16-12-2026, tarde)
+------------------------------------------------
+1. Nueva pestaña «Revisión y aprobados» (hash #/revision, botón en la
+   portada). Junta en un orden: 1) Revisión de lo detectado, 2) Cursos
+   detectados y aprobados y 3) Entidades candidatas.
+2. Esos tres bloques se quitan de Cursos y de Job shadowing: Cursos queda
+   con 1 Buscar, 2 Seleccionados, 3 Mapa, 4 Organizadoras, 5 Catálogo,
+   6 Portales; Job shadowing con 1 Buscar, 2 Seleccionados, 3 Directorio,
+   4 Mapa, 5 Socios, 6 Portales.
+3. El enlace del correo semanal pasa a #/revision.
+4. Iconos: el <head> usa los de la raíz con ?v=20261216 (fuerza a Safari
+   a no reutilizar el icono viejo en favoritos).
+
+CAMBIOS DE LA ENTREGA ANTERIOR (16-12-2026)
+-------------------------------------------
+1. Reino Unido y Suiza en todos los filtros y desplegables de país
+   (buscador, fichas, directorio, fuentes, listado de cursos, candidatas,
+   wizard y socios), y en las coordenadas del mapa.
+2. Nuevas entidades verificadas: 43 (21 de Reino Unido y 22 de Suiza):
+   colleges de FP, escuelas profesionales y universidades. El directorio
+   pasa de 45 a 88 entidades; las fuentes de 57 a 60.
+3. Nuevos portales: agencia nacional británica (erasmusplus.org.uk),
+   Movetia (Suiza), Association of Colleges, convocatoria 2027 (EUR-Lex)
+   y nota del SEPIE sobre Suiza y Reino Unido. Total: 30 portales.
+4. Aviso del tablón en la cabecera (visible en Cursos y Job shadowing):
+   «Reino Unido y Suiza se asocian a Erasmus+ desde el 1 de enero de 2027»
+   con los plazos de la convocatoria 2027.
+5. En «Cursos detectados y aprobados» se quitan el contador de aprobados,
+   los cuatro pasos de publicación y el botón «Descargar aprobados».
+   Se queda el bloque «Publicar directamente en GitHub» con token.
+6. Job shadowing tiene el mismo bloque completo «Publicar directamente en
+   GitHub»: repositorio, token, Publicar aprobados, Guardar token y
+   Borrar token. Es el mismo token y repositorio que en Cursos.
+7. El aviso de países usa los filtros ya existentes: al elegir Reino Unido
+   o Suiza salen las entidades o cursos que los tengan.
+
+QUÉ HAY DE NUEVO EN ESTA ENTREGA
+--------------------------------
+1. El rastreador ahora busca también entidades de acogida (institutos,
+   universidades, organizadoras e intermediarias), no solo cursos.
+   Van a *Job shadowing -> Entidades candidatas*.
+2. Cada candidata llega con nombre, web, estado HTTP, título real de su web,
+   de dónde salió (evidencia) y un tipo sugerido que puedes cambiar.
+   OID y contacto van VACÍOS a propósito: los rellena una persona.
+3. Las que apruebas entran al directorio en el siguiente build, con su nota
+   de procedencia y el aviso de que faltan OID y contacto.
+4. El resumen de los lunes incluye ahora cuántas candidatas hay por revisar.
+
+CÓMO SE ACTUALIZA (10 minutos, una vez)
+---------------------------------------
+1. Descomprime este ZIP. Verás index.html, assets/, scripts/, fuente/,
+   .github/, assets/leaflet/..., README.md, LEEME.txt y los JSON de estado.
+2. En el repositorio jorgerray/Erasmus-, rama main, sustituye TODO el
+   contenido por el de este ZIP:
+   - Add file -> Upload files, arrastra el CONTENIDO de la carpeta (no la
+     carpeta), y haz commit.
+   - Comprueba después que existe .github/workflows/actualizar-catalogo.yml.
+     Si tu sistema no sube las carpetas ocultas, entra en ese archivo y
+     pega a mano el que viene en este ZIP.
+3. Settings -> Pages: Source = Deploy from a branch, Branch = main,
+   Folder = / (root). Guarda si has tenido que tocarlo.
+4. Settings -> Actions -> General: Allow all actions; en Workflow
+   permissions, Read and write. Guarda.
+5. Actions -> «Actualizar catálogo y enlaces» -> Run workflow.
+   Deben salir en verde los pasos, incluido «Rastrear entidades candidatas».
+6. Abre https://jorgerray.github.io/Erasmus-/ con Ctrl+F5.
+
+PARA EL CORREO DE LOS LUNES
+---------------------------
+Settings -> Secrets and variables -> Actions -> New repository secret:
+   MAIL_USER  tu cuenta de envío
+   MAIL_PASS  contraseña de APLICACIÓN de esa cuenta (16 caracteres)
+   MAIL_TO    destinatario (si no la pones, se envía a jrgmartn@gmail.com)
+Sin esos secretos no se envía nada y la Action no falla.
+
+PARA PUBLICAR LO QUE APRUEBES
+-----------------------------
+El token que ya guardaste en «Cursos detectados y aprobados» sirve para
+«Publicar candidatas» (sube candidatas-aprobadas.json y
+candidatas-descartadas.json). Si no lo tienes, pega uno Fine-grained con
+Contents: Read and write, del repositorio Erasmus-.
+
+ATENCIÓN A ESTO
+---------------
+- Un descarte es definitivo: el rastreador lee candidatas-descartadas.json
+  y no vuelve a proponer esa entidad.
+- El rastreador NO adivina dominios ni consulta directorios externos. Solo
+  lee páginas que ya conocemos: fichas de curso y páginas de socios.
+- Si el nombre no tiene forma institucional (College, University, Institute,
+  School, Academy, ETB, Istituto, Lycée, Foundation, GmbH, S.L...), no entra.
+- La lista puede venir vacía y es normal: significa que todas las
+  organizadoras detectadas ya están en el directorio.
+- Los JSON aprobados/descartados se sustituyen enteros cada vez que publicas.
+
+COMPROBACIÓN RÁPIDA
+-------------------
+- Portada: 21 entidades · 50 catálogos · 159 cursos · 130 fichas.
+- Job shadowing -> Entidades candidatas: 3 candidatas al día de hoy
+  (KLF Bordeaux - Newdeal Institut, Online Teacher Academy, Europass
+  Foundation) con su evidencia y su estado HTTP.
+- Si apruebas una y publicas, al minuto el directorio pasa a 22.
+
+ARCHIVOS QUE MÁS CAMBIAN
+------------------------
+  scripts/candidatas.mjs                        NUEVO
+  fuente/Index.html, fuente/AppJs.html          sección nueva
+  scripts/build.mjs                            incorpora aprobadas al directorio
+  .github/workflows/actualizar-catalogo.yml     paso nuevo
+  scripts/resumen-semanal.mjs                  cuenta candidatas
+  index.html, assets/app.js, assets/datos.js, assets/candidatas.js  generados
+
+NOVEDADES 2026-12-17
+--------------------
+- Pie con fechas: «· Buscador Erasmus+ FP · Datos del DD/MM/AAAA · enlaces
+  comprobados el DD/MM/AAAA»; ámbar si datos >7 días o enlaces >14.
+- Banner con cuenta atrás del plazo (campo "plazo" del aviso en datos-extra.json).
+- Botón «Copiar enlace de esta búsqueda» junto a Buscar: el hash lleva los
+  filtros (#/cursos?q=…&pais=…&tema=…); al abrirlo se aplican y busca.
+- Botón «Compartir mis seleccionados» (Mis seleccionados): enlace
+  #/shadowing?sel=<ids>; quien lo abre puede añadir a su lista hasta el tope (4).
+- Cuota mensual en cuota.json (SerpApi consultas, Gemini dominios); el correo
+  semanal la muestra. El correo no se repite si ya se envió esa semana
+  (FORZAR_CORREO=1 para forzarlo).
+- Workflow: pasos de recolección con continue-on-error y «Guardar cambios» con
+  if: always() (un fallo ya no deja sin guardar el día).
+- catalogo.mjs: suma lo nuevo a lo anterior y conserva el anterior si hoy ve
+  menos de la mitad de cursos que ayer.
+- actualizar.mjs: estado «dudoso» si una página 200 está vacía o no habla de la
+  entidad ni de formación.
