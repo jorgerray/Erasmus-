@@ -1,0 +1,82 @@
+{
+ "generado": "2026-12-16",
+ "candidatas": [
+  {
+   "dominio": "teachersroom.eu",
+   "base": "https://teachersroom.eu/",
+   "web": "https://teachersroom.eu/",
+   "nombre": "Teachers’ Room",
+   "pais": "",
+   "tipo": "organizadora",
+   "api": true,
+   "eps": [
+    "pages",
+    "product"
+   ],
+   "html": "",
+   "estado_http": 200,
+   "title": "Online Courses for Teachers, Free & Paid | Teachers’ Room",
+   "evidencia": "enlace desde https://www.teacheracademy.eu/ · «Online Courses for Teachers»",
+   "confianza": "media",
+   "detectado": "2026-12-16"
+  },
+  {
+   "dominio": "ibdpartnership.co.uk",
+   "base": "https://ibdpartnership.co.uk/",
+   "web": "https://ibdpartnership.co.uk/erasmus-articles/2027-guide-for-erasmus-job-shadowing-in-the-uk/",
+   "nombre": "The IBD Partnership Group",
+   "pais": "Reino Unido",
+   "tipo": "organizadora",
+   "api": true,
+   "eps": [
+    "posts",
+    "pages"
+   ],
+   "html": "",
+   "estado_http": 200,
+   "title": "Erasmus+ Mobility Projects UK & EU | The IBD Partnership Group",
+   "evidencia": "búsqueda web «\"Erasmus+\" \"job shadowing\" vocational teachers host organisation» · «2027 Guide for Erasmus+ Job Shadowing in the UK»",
+   "confianza": "media",
+   "detectado": "2026-12-16",
+   "origen": "serpapi"
+  },
+  {
+   "dominio": "visitedufinn.com",
+   "base": "https://visitedufinn.com/",
+   "web": "https://visitedufinn.com/",
+   "nombre": "VisitEDUfinn",
+   "pais": "Finlandia",
+   "tipo": "organizadora",
+   "api": true,
+   "eps": [
+    "posts",
+    "pages",
+    "product"
+   ],
+   "html": "",
+   "estado_http": 200,
+   "title": "VisitEDUfinn",
+   "evidencia": "filtro IA (Gemini): Ofrece cursos de formación y job shadowing para profesorado Erasmus+. · «VisitEDUfinn»",
+   "confianza": "alta",
+   "detectado": "2026-12-16",
+   "origen": "llm"
+  },
+  {
+   "dominio": "spain-internship.com",
+   "base": "https://spain-internship.com/",
+   "web": "https://spain-internship.com/",
+   "nombre": "Spain Internship",
+   "pais": "España",
+   "tipo": "intermediaria",
+   "api": false,
+   "eps": [],
+   "html": "https://spain-internship.com/?s=",
+   "estado_http": 200,
+   "title": "Internship in Spain — Paid Internships & Erasmus+ | Spain Internship",
+   "evidencia": "filtro IA (Gemini): Empresa intermediaria que gestiona movilidades Erasmus+ y prácticas. · «Internship in Spain — Paid Internships & Erasmus+ | Spain Internship»",
+   "confianza": "alta",
+   "detectado": "2026-12-16",
+   "origen": "llm"
+  }
+ ]
+}

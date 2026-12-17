@@ -479,6 +479,11 @@
   .revisa h3{margin:0 0 8px; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--marco)}
   .resultado .titulo a{color:inherit; text-decoration:none}
   .fila-buscar .principal{min-width:150px}
+  .botones-buscar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+  .compartida{border:1px solid var(--marco-borde); background:var(--superficie); padding:14px 16px; margin:12px 0}
+  .compartida h3{margin:0 0 6px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--marco)}
+  .compartida ul{margin:0 0 8px; padding-left:18px; font-size:14px}
+  #pieVersion.pie-aviso{color:var(--warn); font-weight:600}
   .disp{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--linea);padding:2px 7px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
   .disp-ok{color:var(--inst);border-color:currentColor}
   .disp-por{color:var(--interm);border-color:currentColor}
@@ -586,17 +591,17 @@
   <div class="portada-botones">
     <button type="button" class="btn-vista" data-ir="cursos">
       <span class="t">Cursos de formación</span>
-      <span class="d">Formación estructurada para profesorado: catálogos en vivo, cursos del listado del centro y organizadoras, con edición, coste y programa.</span>
+      <span class="d">Cursos para profesores con edición, programa y coste</span>
       <span class="n">Buscar cursos →</span>
     </button>
     <button type="button" class="btn-vista" data-ir="shadowing">
       <span class="t">Job shadowing</span>
-      <span class="d">Entidades de acogida para observar: institutos públicos de FP, universidades e intermediarias, con contacto, encaje técnico y qué falta por confirmar.</span>
+      <span class="d">Entidades de acogida e intermediarias, con contacto y encaje técnico.</span>
       <span class="n">Buscar entidades →</span>
     </button>
     <button type="button" class="btn-vista ancha" data-ir="revision">
       <span class="t">Revisión y aprobados</span>
-      <span class="d">Lo que el rastreador ha encontrado y espera tu decisión: cursos por revisar, cursos aprobados y entidades candidatas, en un solo sitio.</span>
+      <span class="d">Nuevas entidades y cursos por revisar para incorporar a la web.</span>
       <span class="n">Revisar lo detectado →</span>
     </button>
   </div>
@@ -713,11 +718,15 @@
         <a id="busquedaWeb" target="_blank" rel="noopener">Búsqueda en internet ↗</a>
         <a href="https://epale.ec.europa.eu/es/partner-search" target="_blank" rel="noopener">Buscar socios en EPALE ↗</a>
       </div>
-      <button class="principal" id="btnBuscar">Buscar</button>
+      <div class="botones-buscar">
+        <button type="button" id="btnCompartirBusqueda">Copiar enlace de esta búsqueda</button>
+        <button class="principal" id="btnBuscar">Buscar</button>
+      </div>
     </div>
     <label class="casilla"><input id="fDesconocidos" type="checkbox" checked> Incluir resultados con datos desconocidos (idioma, fechas o coste)</label>
     <p class="estado" id="notaPrecio" style="margin-top:0">El importe total solo se muestra como «conocido e incompleto».</p>
     </div>
+    <p class="estado" id="avisoCompartida" role="status" aria-live="polite" hidden></p>
     <p class="estado" id="estado" role="status" aria-live="polite">Elige un perfil de competencia o escribe un término.</p>
     <div id="resultados"></div>
   </section>
@@ -732,10 +741,12 @@
         <button type="button" id="btnExportarWord">Exportar a Word</button>
         <button type="button" id="btnBorradorAnexo">Copiar borrador de Anexo II</button>
         <button type="button" id="btnRevisar">Revisar cambios en Mis seleccionados</button>
+        <button type="button" id="btnCompartirSeleccion">Compartir mis seleccionados</button>
         <button type="button" id="btnVaciarCorta">Vaciar lista</button>
       </div>
     </div>
     <div id="avisos" style="margin-bottom:12px"></div>
+    <div id="panelCompartido" class="compartida" hidden role="region" aria-label="Selección compartida"></div>
     <div id="listaCorta"></div>
     <div id="tablaComparar" class="tabla-cmp" hidden></div>
     <div id="zonaImpresion" hidden></div>
@@ -788,7 +799,7 @@
     <button type="button" class="tab" data-tab="todas">Todas las entidades <span class="cuenta" id="nTabTodas">—</span></button>
   </div>
     <h2>3 · Directorio de entidades de acogida</h2>
-    <p class="estado" style="margin-top:0">Lista corta con contacto directo: tipo, OID, teléfono, correo y web. Para el detalle con fuente y fecha de cada dato, abre «Todas las entidades».</p>
+    <p class="estado" style="margin-top:0">Listado con contacto directo: tipo, OID, teléfono, correo y web. Más detalles en «Todas las entidades».</p>
     <div class="chips" id="filtrosEntidades">
       <span class="mono">Filtrar</span>
       <button class="chipE activo" data-tipo="todos">Todos</button>
@@ -850,7 +861,7 @@
 
 <section id="s6" data-vista="cursos">
     <h2>4 · Organizadoras e intermediarias de cursos</h2>
-    <p class="estado texto-guia" style="margin-top:0">Las <b>organizadoras</b> imparten el curso; las <b>intermediarias</b> lo gestionan y además pueden ofrecer job shadowing o alumnado. Los institutos y universidades acogen pero no venden cursos.</p>
+    <p class="estado texto-guia" style="margin-top:0">Las <b>organizadoras</b> imparten el curso; las <b>intermediarias</b> lo gestionan u ofrecen job shadowing. Los institutos y universidades acogen.</p>
     <div class="buscador" style="margin-bottom:8px">
       <input id="qFuente" type="text" autocomplete="off" placeholder="Nombre o país…">
       <select id="pFuente" aria-label="País de la organizadora"></select>
@@ -870,9 +881,121 @@
   </section>
 
   
+  <section id="s13" data-vista="revision">
+    <h2>Entidades candidatas</h2>
+    <p class="estado" style="margin-top:0">Institutos, universidades, organizadoras e intermediarias rastreadas que <b>no están en el directorio</b>.</p>
+    <p class="estado" id="candEstado" role="status" aria-live="polite"><b id="nCandidatas">0</b> candidatas · actualizado <span id="candFecha">—</span></p>
+
+    <div class="tabs" id="tabsCand">
+      <button type="button" class="tab activo" data-tabcand="pend">Por revisar <span class="cuenta" id="nTabCand">—</span></button>
+      <button type="button" class="tab" data-tabcand="desc">Descartadas <span class="cuenta" id="nTabCandDesc">—</span></button>
+    </div>
+
+    <div id="panelCand">
+      <div class="buscador" style="margin-bottom:12px">
+        <input id="qCand" type="text" autocomplete="off" placeholder="Nombre, país o web…">
+        <select id="fCandTipo" aria-label="Tipo de entidad">
+          <option value="todos">Tipo: todos</option>
+          <option value="instituto">Instituto</option>
+          <option value="universidad">Universidad</option>
+          <option value="intermediaria">Intermediaria</option>
+          <option value="organizadora">Organizadora</option>
+          <option value="">Sin clasificar</option>
+        </select>
+        <select id="fCandPais" aria-label="País"><option value="todos">País: todos</option></select>
+      </div>
+      <div class="acciones" style="margin:0 0 14px">
+        <button type="button" id="btnAprobarTodasCand">Añadir todas las que se ven</button>
+        <button type="button" class="sec" id="btnDescargarCand">Descargar candidatas aprobadas</button>
+        <span class="ayuda-json" id="candAyuda">Cada ficha lleva su tipo; cámbialo antes de añadirla si el sugerido no encaja.</span>
+      </div>
+      <div id="listaCand"></div>
+    </div>
+
+    <div id="panelCandDesc" hidden>
+      <p class="estado" style="margin-top:0">Entidades descartadas: no vuelven a proponerse aunque el rastreador las encuentre otra vez. Al recuperarlas vuelven a la cola.</p>
+      <p class="estado" id="candDescEstado" role="status" aria-live="polite"></p>
+      <div class="acciones" style="margin:0 0 14px">
+        <button type="button" id="btnRecuperarTodasCand">Recuperar todas</button>
+        <span class="ayuda-json">Devuelve a la cola todos los descartes listados.</span>
+      </div>
+      <div id="listaCandDesc"></div>
+    </div>
+
+    <details class="publica" id="panelPublicaCand">
+      <summary><b>Publicar directamente en GitHub</b> · con un token tuyo, sin descargar nada</summary>
+      <p class="aviso-comun">El token se guarda <b>solo en este navegador</b> y nunca se escribe en el código de la web. Crea un token <i>Fine-grained</i> con acceso a este repositorio y permiso <b>Contents: Read and write</b>. Si alguien usa este navegador, podría leerlo: ponle caducidad y bórralo cuando termines.</p>
+      <div class="publica-campos">
+        <label>Repositorio
+          <input id="ghRepoJ" type="text" autocomplete="off" placeholder="usuario/repositorio" value="jorgerray/Erasmus-">
+        </label>
+        <label>Token de GitHub
+          <input id="ghTokenJ" type="password" autocomplete="off" placeholder="github_pat_…">
+        </label>
+      </div>
+      <div class="acciones" style="margin:10px 0 6px">
+        <button type="button" class="principal" id="btnPublicarJ">Publicar aprobados</button>
+        <button type="button" class="sec" id="btnGuardarTokenJ">Guardar token</button>
+        <button type="button" class="sec" id="btnBorrarTokenJ">Borrar token</button>
+      </div>
+      <p class="estado" id="publicaEstadoJ" role="status" aria-live="polite" style="margin:6px 0 0"></p>
+      <p class="aviso-comun" style="margin:8px 0 0">Sube <code>candidatas-aprobadas.json</code> y <code>candidatas-descartadas.json</code>. El token y el repositorio son los mismos que en «Cursos detectados y aprobados»: si ya los guardaste allí, no hace falta volver a pegarlos.</p>
+    </details>
+  </section>
+
+  <section id="s14" data-vista="revision">
+    <h2>Fuentes candidatas</h2>
+    <p class="estado" style="margin-top:0">Organizadoras e intermediarias que el rastreador descubre en las webs de las entidades y de las fuentes aprobadas y que <b>no están en las fuentes</b>.</p>
+    <p class="estado" id="fcEstado" role="status" aria-live="polite"><b id="nFuentesCand">0</b> fuentes candidatas · actualizado <span id="fcFecha">—</span></p>
+
+    <div class="tabs" id="tabsFc">
+      <button type="button" class="tab activo" data-tabfc="pend">Por revisar <span class="cuenta" id="nTabFc">—</span></button>
+      <button type="button" class="tab" data-tabfc="desc">Descartadas <span class="cuenta" id="nTabFcDesc">—</span></button>
+    </div>
+
+    <div id="panelFc">
+      <div class="buscador" style="margin-bottom:12px">
+        <input id="qFc" type="text" autocomplete="off" placeholder="Nombre, país o web…">
+        <select id="fFcTipo" aria-label="Tipo de fuente">
+          <option value="todos">Tipo: todos</option>
+          <option value="organizadora">Organizadora</option>
+          <option value="intermediaria">Intermediaria</option>
+          <option value="">Sin clasificar</option>
+        </select>
+      </div>
+      <div class="acciones" style="margin:0 0 14px">
+        <button type="button" id="btnAprobarTodasFc">Añadir todas las que se ven</button>
+        <button type="button" class="sec" id="btnDescargarFc">Descargar fuentes aprobadas</button>
+        <span class="ayuda-json" id="fcAyuda">Cada ficha dice si su web tiene API y cuántos cursos publica. Comprueba la web antes de añadirla.</span>
+      </div>
+      <p class="estado" id="fcAviso" role="status" aria-live="polite" style="margin:0 0 8px"></p>
+      <div id="listaFc"></div>
+    </div>
+
+    <div id="panelFcDesc" hidden>
+      <p class="estado" style="margin-top:0">Fuentes descartadas: no vuelven a proponerse aunque el rastreador las encuentre otra vez. Al recuperarlas vuelven a la cola.</p>
+      <p class="estado" id="fcDescEstado" role="status" aria-live="polite"></p>
+      <div class="acciones" style="margin:0 0 14px">
+        <button type="button" id="btnRecuperarTodasFc">Recuperar todas</button>
+        <span class="ayuda-json">Devuelve a la cola todos los descartes listados.</span>
+      </div>
+      <div id="listaFcDesc"></div>
+    </div>
+
+    <details class="publica" id="panelPublicaFc">
+      <summary><b>Publicar fuentes candidatas en GitHub</b> · con el token que ya tienes guardado</summary>
+      <p class="aviso-comun">Usa el mismo token y repositorio que «Cursos detectados y aprobados». Si no lo tienes guardado, pégalo allí en «Guardar token» y vuelve.</p>
+      <div class="acciones" style="margin:10px 0 6px">
+        <button type="button" class="principal" id="btnPublicarFc">Publicar fuentes</button>
+      </div>
+      <p class="estado" id="publicaEstadoFc" role="status" aria-live="polite" style="margin:6px 0 0"></p>
+      <p class="aviso-comun" style="margin:8px 0 0">Sube <code>fuentes-candidatas-aprobadas.json</code> y <code>fuentes-candidatas-descartadas.json</code>.</p>
+    </details>
+  </section>
+
   <section id="s11" data-vista="revision">
-    <h2 id="hRevisa">Revisión de lo detectado</h2>
-    <p class="estado" style="margin-top:0">Cursos que el rastreador ha encontrado en las webs de las organizadoras y que <b>todavía no están en el catálogo</b>. Nada entra sin que lo apruebes: aprueba lo que encaje y descarta el resto.</p>
+    <h2 id="hRevisa">Cursos detectados</h2>
+    <p class="estado" style="margin-top:0">Cursos rastreados que <b>todavía no están en el catálogo</b>.</p>
     <p class="estado" id="revisaEstado" role="status" aria-live="polite"><b id="nPendientes">0</b> pendientes · actualizado <span id="revisaFecha">—</span></p>
     <div class="tabs" id="tabsRevisa">
       <button type="button" class="tab activo" data-tabrev="pend">Por revisar <span class="cuenta" id="nTabPend">—</span></button>
@@ -926,71 +1049,11 @@
     <div id="listaAprobados"></div>
   </section>
 
-  <section id="s13" data-vista="revision">
-    <h2>Entidades candidatas</h2>
-    <p class="estado" style="margin-top:0">Institutos, universidades, organizadoras e intermediarias que el rastreador encuentra en páginas que ya conocemos y que <b>no están en el directorio</b>. Llegan con lo que se puede comprobar: nombre, web, estado HTTP y de dónde salió. <b>El OID y el contacto van vacíos a propósito</b>: esos dos solo los rellena una persona que los compruebe. Nada entra sin que lo apruebes.</p>
-    <p class="estado" id="candEstado" role="status" aria-live="polite"><b id="nCandidatas">0</b> candidatas · actualizado <span id="candFecha">—</span></p>
-
-    <div class="tabs" id="tabsCand">
-      <button type="button" class="tab activo" data-tabcand="pend">Por revisar <span class="cuenta" id="nTabCand">—</span></button>
-      <button type="button" class="tab" data-tabcand="desc">Descartadas <span class="cuenta" id="nTabCandDesc">—</span></button>
-    </div>
-
-    <div id="panelCand">
-      <div class="buscador" style="margin-bottom:12px">
-        <input id="qCand" type="text" autocomplete="off" placeholder="Nombre, país o web…">
-        <select id="fCandTipo" aria-label="Tipo de entidad">
-          <option value="todos">Tipo: todos</option>
-          <option value="instituto">Instituto</option>
-          <option value="universidad">Universidad</option>
-          <option value="intermediaria">Intermediaria</option>
-          <option value="organizadora">Organizadora</option>
-          <option value="">Sin clasificar</option>
-        </select>
-        <select id="fCandPais" aria-label="País"><option value="todos">País: todos</option></select>
-      </div>
-      <div class="acciones" style="margin:0 0 14px">
-        <button type="button" id="btnAprobarTodasCand">Añadir todas las que se ven</button>
-        <button type="button" class="sec" id="btnDescargarCand">Descargar candidatas aprobadas</button>
-        <span class="ayuda-json" id="candAyuda">Cada ficha lleva su tipo; cámbialo antes de añadirla si el sugerido no encaja. Revisa el nombre y la web: la evidencia dice de dónde salió.</span>
-      </div>
-      <div id="listaCand"></div>
-    </div>
-
-    <div id="panelCandDesc" hidden>
-      <p class="estado" style="margin-top:0">Entidades descartadas: no vuelven a proponerse aunque el rastreador las encuentre otra vez. Al recuperarlas vuelven a la cola.</p>
-      <p class="estado" id="candDescEstado" role="status" aria-live="polite"></p>
-      <div class="acciones" style="margin:0 0 14px">
-        <button type="button" id="btnRecuperarTodasCand">Recuperar todas</button>
-        <span class="ayuda-json">Devuelve a la cola todos los descartes listados.</span>
-      </div>
-      <div id="listaCandDesc"></div>
-    </div>
-
-    <details class="publica" id="panelPublicaCand">
-      <summary><b>Publicar directamente en GitHub</b> · con un token tuyo, sin descargar nada</summary>
-      <p class="aviso-comun">El token se guarda <b>solo en este navegador</b> y nunca se escribe en el código de la web. Crea un token <i>Fine-grained</i> con acceso a este repositorio y permiso <b>Contents: Read and write</b>. Si alguien usa este navegador, podría leerlo: ponle caducidad y bórralo cuando termines.</p>
-      <div class="publica-campos">
-        <label>Repositorio
-          <input id="ghRepoJ" type="text" autocomplete="off" placeholder="usuario/repositorio" value="jorgerray/Erasmus-">
-        </label>
-        <label>Token de GitHub
-          <input id="ghTokenJ" type="password" autocomplete="off" placeholder="github_pat_…">
-        </label>
-      </div>
-      <div class="acciones" style="margin:10px 0 6px">
-        <button type="button" class="principal" id="btnPublicarJ">Publicar aprobados</button>
-        <button type="button" class="sec" id="btnGuardarTokenJ">Guardar token</button>
-        <button type="button" class="sec" id="btnBorrarTokenJ">Borrar token</button>
-      </div>
-      <p class="estado" id="publicaEstadoJ" role="status" aria-live="polite" style="margin:6px 0 0"></p>
-      <p class="aviso-comun" style="margin:8px 0 0">Sube <code>candidatas-aprobadas.json</code> y <code>candidatas-descartadas.json</code>. El token y el repositorio son los mismos que en «Cursos detectados y aprobados»: si ya los guardaste allí, no hace falta volver a pegarlos.</p>
-    </details>
-  </section>
+  
 
   <section id="s7" data-vista="cursos">
     <h2>5 · Cursos: listado del IES VP y catálogo consolidado</h2>
-    <p class="estado" style="margin-top:0">Los cursos de tu hoja más los del <b>catálogo consolidado</b> que descarga cada día la Action de las webs de las organizadoras. La nota de cada uno dice cuál es cuál. Organizadora, país, duración y precio cuando está publicado.</p>
+    <p class="estado" style="margin-top:0">Cursos del <b>catálogo consolidado</b>.</p>
     <div class="buscador" style="margin-bottom:10px">
       <input id="qHoja" type="text" autocomplete="off" placeholder="Curso u organizadora…">
       <select id="pHoja" aria-label="País"></select>
@@ -1001,7 +1064,7 @@
 
   <section id="s9" data-vista="shadowing">
     <h2>5 · Buscar socios en la plataforma europea</h2>
-    <p class="estado" style="margin-top:0">Genera la búsqueda con tus criterios y la abre en la plataforma oficial. Desde aquí no se pueden leer los resultados: ESEP responde 403 a las consultas automáticas, así que el anuncio se revisa allí.</p>
+    <p class="estado" style="margin-top:0">Búsqueda con tus criterios en la plataforma oficial ESEP.</p>
     <div class="buscador" style="margin-bottom:10px">
       <input id="socTema" type="text" autocomplete="off" maxlength="80" placeholder="Tema: mecanizado, soldadura, CNC…">
       <select id="socPais" aria-label="País"></select>

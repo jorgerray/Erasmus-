@@ -16,6 +16,12 @@ scripts/build.mjs              regenera assets/ e index.html desde fuente/
 scripts/actualizar.mjs         comprueba enlaces y detecta cursos nuevos
 scripts/rastreador.mjs         cola de revisión de cursos nuevos
 scripts/candidatas.mjs         entidades candidatas (institutos, universidades…)
+scripts/fuentes-candidatas.mjs  fuentes candidatas (dominios nuevos con oferta)
+scripts/fuentes-lib.mjs        utilidades comunes (red, títulos, API, sitemaps)
+scripts/serp-fuentes.mjs       búsqueda web de fuentes (SerpApi, lunes)
+scripts/llm-fuentes.mjs        filtro de IA (Gemini) de dominios dudosos
+scripts/incorporar-aprobadas.mjs  mete en datos.js lo aprobado desde la web
+scripts/publicar-js.mjs        pasa los JSON de los rastreadores a assets/*.js
 scripts/resumen-semanal.mjs    resumen de los lunes por correo
 scripts/smtp.mjs               envío SMTP sin dependencias
 .github/workflows/             ejecución diaria de la actualización
@@ -33,7 +39,7 @@ candidatas.json                entidades candidatas detectadas (sin aprobar)
 
 No hace falta ningún servidor, ni claves, ni cuenta de Google.
 
-Para recibir el resumen semanal por correo hay que crear tres secretos (ver más abajo).
+Para recibir el resumen semanal por correo hay que crear tres secretos (ver más abajo). Para la búsqueda web (SerpApi) hace falta un cuarto: `SERPAPI_KEY`.
 Sin ellos, la web funciona igual y el correo simplemente no se envía.
 
 ## Qué funciona y qué no
@@ -195,6 +201,88 @@ campo vacío. Esos dos los rellena una persona con la web de la entidad delante.
 Un descarte es definitivo también para las ejecuciones siguientes: el rastreador
 lee `candidatas-descartadas.json` y no vuelve a proponer lo que ya descartaste.
 
+## Fuentes candidatas (desde 2026-12-16)
+
+`scripts/fuentes-candidatas.mjs` recorre las webs de las entidades del
+directorio y las de las fuentes aprobadas, sigue los enlaces de cursos, socios
+y Erasmus+ y propone como **fuente candidata** todo dominio externo que parezca
+un proveedor de formación para docentes y no esté ya en FUENTES. Aparecen en
+*Revisión y aprobados → Fuentes candidatas*.
+
+Cada candidata trae nombre, base, web, dominio, país (solo si lo dice el
+dominio), tipo sugerido (organizadora o intermediaria), estado HTTP, título
+real, de qué página salió (evidencia) y si su web tiene **API de WordPress**
+(`eps`, p. ej. `pages` o `posts`), que es lo que permite al catálogo diario
+descargar sus cursos.
+
+Al añadirla y publicar (`fuentes-candidatas-aprobadas.json`), la Action la
+mete en `FUENTES` con id `fc-…` y el catálogo empieza a recorrerla. Los
+descartes van a `fuentes-candidatas-descartadas.json` y no se vuelven a
+proponer; la cola conserva entre ejecuciones lo que aún no has decidido.
+
+### Tres vías para llegar a dominios nuevos (2026-12-16)
+
+| Vía | Script | Qué hace |
+|---|---|---|
+| Enlaces de las webs conocidas | `fuentes-candidatas.mjs` | Portada + 2 páginas internas de cada entidad/fuente |
+| **Sitemaps** | `fuentes-candidatas.mjs` | Lee `robots.txt`, `sitemap.xml`, `sitemap_index.xml` y `wp-sitemap.xml` de cada web y añade hasta 2 páginas de cursos, movilidad o socios que la portada no enlaza (`MAX_SITEMAP`, 2 por defecto). En el primer lote: 12 páginas extra de 8 webs |
+| **Búsqueda web (SerpApi)** | `serp-fuentes.mjs` | Pregunta a Google (vía SerpApi) por proveedores de formación y anfitriones de job shadowing. Rota 12 consultas en inglés por turnos (`SERP_MAX`, 4 por ejecución) y pasa la misma verificación que el rastreador. Solo corre los lunes y con `SERPAPI_KEY`; sin la clave se salta |
+
+La búsqueda web **nunca publica**: deja lo que encuentra en la misma cola
+`fuentes-candidatas.json` (evidencia: `búsqueda web «consulta» · «título»`).
+Cuida la cuota: 4 consultas los lunes ≈ 17 al mes. Con `workflow_dispatch`
+se puede lanzar a mano cualquier día (`SERPAPI_KEY` como secreto del repositorio).
+
+El detector de API de WordPress ahora usa el `rest_base` del tipo (post → posts,
+page → pages) y descarta tipos de plugins y temas (cookies `rcb-*`, `avada_*`,
+`elementor`, `faq`…). Primera pasada de SerpApi: 2 consultas → 8 resultados →
+4 dominios → 1 candidata (The IBD Partnership Group, api posts+pages).
+
+### Filtro de IA (Gemini): los dominios que el patrón no reconoce (2026-12-16)
+
+El filtro por palabras clave descarta webs válidas cuyo título no dice
+«courses», «training» ni «erasmus» (p. ej. VisitEDUfinn). Los dos rastreadores
+guardan ahora esos dominios con señal débil en `fuentes-dudosas.json`.
+
+`scripts/llm-fuentes.mjs` lee la portada de cada dudoso (título + 900 caracteres
+de texto visible), pregunta a **Gemini** (nivel gratuito, sin tarjeta; secreto
+`GEMINI_API_KEY`) si es un proveedor de formación para profesorado, un anfitrión
+de job shadowing o una intermediaria, y **solo promueve** lo que confirma como
+útil (`evidencia: filtro IA (Gemini): …`, `origen: llm`). Cada dominio se
+pregunta una vez (historial en `llm-informe.json`, acotado a 3 000). Tope diario
+`GEMINI_MAX` (8 dominios = 2 peticiones). El modelo se elige solo de la lista
+de la clave, ordenados por versión (probado: `gemini-3.5-flash-lite`) y con
+respaldo si uno falla o está retirado (`GEMINI_MODEL` lo fuerza); sin clave,
+el paso se salta. Prueba real (16-12-2026): `visitedufinn.com` y
+`spain-internship.com`, descartados por el patrón, → 2 candidatas promovidas
+con tipo y país; en el simulador: 4 → 2 promovidas, 2 rechazadas.
+En el nivel gratuito Google puede usar el texto enviado para mejorar sus
+productos: solo se envían páginas públicas.
+
+### Otras claves API: veredicto (16-12-2026)
+
+- **Gemini (Google AI Studio)**: sí. Nivel gratuito permanente (modelos Flash /
+  Flash-Lite), sin tarjeta; límites por proyecto (ver panel de AI Studio).
+- **OpenAI / ChatGPT API**: no hay nivel gratuito; prepago desde ~5 $ y solo
+  suscriptores Pro/Business reciben créditos API. No compensa para esto.
+- **SearchApi.io (`SEARCHAPI_KEY`)**: 100 búsquedas gratis **una sola vez**
+  (luego desde 40 $/mes). SerpApi ya cubre con tus cuentas: no es prioritario.
+
+### Qué escribe la Action además
+
+La Action no corre `build.mjs` (necesita Python y `fuente/`), así que dos
+scripts nuevos cierran el circuito:
+
+- `scripts/incorporar-aprobadas.mjs`: pasa a `assets/datos.js` las entidades y
+  fuentes aprobadas. Es idempotente.
+- `scripts/publicar-js.mjs`: pasa los JSON (`revisar.json`, `candidatas.json`,
+  `fuentes-candidatas.json`, `descartados.json`…) a los `assets/*.js` que lee
+  la web. Antes de esto, los JSON se actualizaban pero la web seguía leyendo
+  los JS antiguos hasta un build local.
+
+Publicar desde la web (`aprobados.json`, `candidatas-*.json`,
+`fuentes-candidatas-*.json`) dispara la Action por `push`.
+
 ## Países del programa: Reino Unido y Suiza desde 2027
 
 Comprobado el 2026-12-15 en la página de la Comisión sobre la ampliación de
@@ -288,3 +376,44 @@ El bloque «Publicar directamente en GitHub» existe ahora en dos sitios:
 `J`: `ghTokenJ`, `ghRepoJ`, `btnPublicarJ`, `publicaEstadoJ`). Comparten
 el mismo token (`erasmus-gh-token`) y repositorio. En Cursos se quitó el
 bloque antiguo de descarga de `aprobados.json` y los cuatro pasos.
+
+## Frescura, enlaces compartidos y cuota (17-12-2026)
+
+- **Pie con fechas:** `#pieVersion` muestra «· Buscador Erasmus+ FP · Datos del
+  DD/MM/AAAA · enlaces comprobados el DD/MM/AAAA». Si los datos tienen más de 7
+  días o los enlaces más de 14, añade «aviso: datos de hace N días» en ámbar
+  (`#pieVersion.pie-aviso`) para que se note que la Action se ha parado
+  (`pintarFrescura()` en AppJs).
+- **Cuenta atrás del plazo:** un aviso de `datos-extra.json` puede llevar
+  `"plazo": "2027-02-18"`; el banner añade «Quedan 64 días para el plazo
+  (18/02/2027).» (`textoPlazo`).
+- **Copiar enlace de esta búsqueda:** botón junto a Buscar
+  (`#btnCompartirBusqueda` → `enlaceBusqueda()`). El enlace lleva los filtros en
+  el hash: `#/cursos?q=CLIL&pais=Irlanda&tema=ia,clil&comp=…&idioma=…&fechas=…&
+  temporada=…&presup=…&encaje=…&orden=…&duracion=…&tope=…&desconocidos=0`. Al
+  abrirlo, `aplicarEnlaceCompartido()` pone los filtros y lanza `buscar()`.
+- **Compartir mis seleccionados:** botón en «2 · Mis seleccionados»
+  (`#btnCompartirSeleccion`); enlace `#/shadowing?sel=<base64url(ids)>`. Quien
+  lo abre ve `#panelCompartido` («Selección compartida · N fichas») y «Añadir a
+  mis seleccionados» suma las que quepan (máximo 4) a `erasmus-corta-v3`.
+  `getFichasPorIds` lee las fichas del catálogo (ids filtrados por expresión).
+- **Cuota mensual:** `scripts/serp-fuentes.mjs` suma sus consultas a
+  `cuota.json` (`serpapi`) y `scripts/llm-fuentes.mjs` los dominios enviados a
+  Gemini (`gemini`), con `mes: 'YYYY-MM'` (se reinicia al cambiar de mes). El
+  correo semanal muestra «Cuota del mes: SerpApi N consultas · Gemini M
+  dominios revisados». La Action lo guarda en el repo.
+- **Correo no repetido:** `resumen-semanal.mjs` guarda `ultimoEnviado` en
+  `estado-correo.json`; si el último envío cae en la misma semana (lunes-domingo),
+  no se repite. Para forzar: `FORZAR_CORREO=1`.
+- **Workflow a prueba de fallos:** los pasos de recolección llevan
+  `continue-on-error: true` y «Guardar cambios» lleva `if: always()`: si falla
+  una fuente, un paso o el correo, la Action sigue y guarda lo que haya.
+- **Guardián del catálogo:** `catalogo.mjs` suma lo nuevo a lo anterior (ya no
+  se vacía cuando todo está en la hoja) y, si hoy ve menos de la mitad de
+  cursos que ayer (hallados), conserva el catálogo anterior y lo anota en
+  `catalogo-informe.json` (`conservado`).
+- **Un 200 no basta:** `actualizar.mjs` mira el contenido del enlace; si la
+  página está vacía, aparcada o es un soft-404, o no menciona a la entidad ni a
+  formación/ Erasmus (términos en varios idiomas), el estado pasa a `dudoso`
+  («responde sin señal»), nunca a `ok` ni a roto. Un 403/429 sigue siendo
+  `blocked`.

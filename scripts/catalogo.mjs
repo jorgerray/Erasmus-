@@ -124,9 +124,34 @@ async function principal() {
   }
 
   informe.total = cursos.length;
-  fs.writeFileSync(SALIDA, JSON.stringify({ generado: informe.fecha, cursos }, null, 1));
+  const halladosHoy = informe.fuentes.reduce((a, f) => a + f.hallados, 0);
+  informe.hallados = halladosHoy;
+
+  // Lo que trae hoy se suma a lo que ya había en catalogo.json: tras un build
+  // casi todo está ya en la hoja y antes se escribía una lista vacía (y el
+  // siguiente build se quedaba sin catálogo).
+  const previo = (() => { try { return JSON.parse(fs.readFileSync(SALIDA, 'utf8')); } catch { return null; } })();
+  const cursosPrevios = previo && Array.isArray(previo.cursos) ? previo.cursos : [];
+  const informePrevio = (() => { try { return JSON.parse(fs.readFileSync(INFORME, 'utf8')); } catch { return null; } })();
+  const halladosAntes = ((informePrevio && informePrevio.fuentes) || []).reduce((a, f) => a + (f.hallados || 0), 0);
+
+  // Guardián: si hoy se ven menos de la mitad de cursos que ayer (una web caída,
+  // un cambio de API), no se pisa el catálogo bueno: se conserva el anterior.
+  if (halladosAntes >= 50 && halladosHoy < halladosAntes * 0.5) {
+    informe.conservado = { hallados_ayer: halladosAntes, hallados_hoy: halladosHoy, cursos: cursosPrevios.length };
+    console.log(`\nAviso: hoy se han visto ${halladosHoy} cursos frente a ${halladosAntes} ayer (menos de la mitad). Se conserva el catálogo anterior (${cursosPrevios.length} cursos).`);
+  } else {
+    const union = cursosPrevios.slice();
+    const ya = new Set(union.map(c => norm(c.t) + '|' + norm(c.o)));
+    for (const c of cursos) {
+      const k = norm(c.t) + '|' + norm(c.o);
+      if (!ya.has(k)) { ya.add(k); union.push(c); }
+    }
+    informe.catalogo = union.length;
+    fs.writeFileSync(SALIDA, JSON.stringify({ generado: informe.fecha, cursos: union }, null, 1));
+  }
   fs.writeFileSync(INFORME, JSON.stringify(informe, null, 1));
-  console.log(`\nCatálogo en vivo: ${cursos.length} cursos de ${fuentes.length} fuentes`);
+  console.log(`\nCatálogo en vivo: ${cursos.length} nuevos hoy · ${informe.catalogo != null ? informe.catalogo : cursosPrevios.length} en catalogo.json · ${fuentes.length} fuentes`);
 
   // Medición de temas del interés del centro, para dejar constancia.
   const temas = ['CNC', 'soldadura', 'mecanizado', 'metrología', 'mantenimiento', 'energía',

@@ -1,0 +1,24 @@
+{
+ "fecha": "2026-12-16",
+ "modelo": "gemini-3.5-flash-lite",
+ "revisadas": 2,
+ "promovidas": 2,
+ "vistas": {
+  "visitedufinn.com": {
+   "fecha": "2026-12-16",
+   "util": true,
+   "tipo": "organizadora",
+   "pais": "Finlandia",
+   "confianza": "alta",
+   "motivo": "Ofrece cursos de formación y job shadowing para profesorado Erasmus+."
+  },
+  "spain-internship.com": {
+   "fecha": "2026-12-16",
+   "util": true,
+   "tipo": "intermediaria",
+   "pais": "España",
+   "confianza": "alta",
+   "motivo": "Empresa intermediaria que gestiona movilidades Erasmus+ y prácticas."
+  }
+ }
+}

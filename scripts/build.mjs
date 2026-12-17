@@ -112,6 +112,32 @@ for (const c of candAprobadas) {
 }
 if (incorporadas) console.log('· candidatas incorporadas al directorio:', incorporadas);
 
+// Fuentes candidatas: las aprobadas desde la web se incorporan a FUENTES.
+const fcDetectadas = (leerJSON('fuentes-candidatas.json') || {}).candidatas || [];
+const fcAprobadas = (leerJSON('fuentes-candidatas-aprobadas.json') || {}).lista || [];
+const fcDescartadas = (leerJSON('fuentes-candidatas-descartadas.json') || {}).lista || [];
+const hostDeUrl = (u) => { try { return new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
+let fcIncorporadas = 0;
+for (const f of fcAprobadas) {
+  if (!f || !f.nombre) continue;
+  const dom = (f.dominio || hostDeUrl(f.base) || '').toLowerCase();
+  const id = 'fc-' + slug(f.nombre || dom);
+  datosObj.FUENTES = datosObj.FUENTES || [];
+  if (datosObj.FUENTES.some(x => x.id === id || (dom && hostDeUrl(x.base || x.web) === dom))) continue;
+  datosObj.FUENTES.push({
+    id,
+    nombre: f.nombre,
+    pais: f.pais || '',
+    tipo: f.tipo || 'organizadora',
+    base: f.base || ('https://' + dom + '/'),
+    eps: Array.isArray(f.eps) ? f.eps : [],
+    web: f.web || f.base || ('https://' + dom + '/'),
+    html: f.html || '',
+  });
+  fcIncorporadas++;
+}
+if (fcIncorporadas) console.log('· fuentes candidatas incorporadas:', fcIncorporadas);
+
 fs.mkdirSync('assets', { recursive: true });
 
 console.log('3/4 · escribiendo assets');
@@ -120,6 +146,11 @@ fs.writeFileSync('assets/candidatas.js', 'window.CANDIDATAS = ' + JSON.stringify
   candidatas: candDetectadas, aprobadas: candAprobadas, descartadas: candDescartadas,
 }) + ';\n');
 console.log('assets/candidatas.js:', candDetectadas.length, 'detectadas ·', candAprobadas.length, 'aprobadas ·', candDescartadas.length, 'descartadas');
+fs.writeFileSync('assets/fuentescand.js', 'window.FUENTES_CAND = ' + JSON.stringify({
+  generado: (leerJSON('fuentes-candidatas.json') || {}).generado || '',
+  candidatas: fcDetectadas, aprobadas: fcAprobadas, descartadas: fcDescartadas,
+}) + ';\n');
+console.log('assets/fuentescand.js:', fcDetectadas.length, 'detectadas ·', fcAprobadas.length, 'aprobadas ·', fcDescartadas.length, 'descartadas');
 fs.writeFileSync('assets/datos.js', 'window.DATA = ' + JSON.stringify(datosObj) + ';\n');
 
 // Cursos detectados y aprobados (si existen)
@@ -208,6 +239,7 @@ idx = idx.replace("<?!= include('AppJs'); ?>", `<script src="assets/datos.js"></
 <script src="assets/aprobados.js"></script>
 <script src="assets/descartados.js"></script>
 <script src="assets/candidatas.js"></script>
+<script src="assets/fuentescand.js"></script>
 <script src="assets/app.js"></script>`);
 fs.writeFileSync('index.html', idx);
 

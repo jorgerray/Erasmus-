@@ -1,0 +1,76 @@
+{
+ "fecha": "2026-12-16",
+ "entidades": 128,
+ "revisadas": 8,
+ "paginas": 26,
+ "nuevas": 0,
+ "pendientes": 2,
+ "siguiente": 8,
+ "detalle": [
+  {
+   "entidad": "Twin English Centre Dublin (Twin Group)",
+   "url": "https://www.twinenglishcentres.com/courses/teacher-development",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "MCAST · Institute of Engineering and Transport",
+   "url": "https://www.mcast.edu.mt/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Limerick and Clare ETB · College of FET",
+   "url": "https://www.lcetb.ie/",
+   "estado": "ok",
+   "paginas": 2,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "TU Dublin · School of Mechanical Engineering",
+   "url": "https://www.tudublin.ie/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Cork ETB · Cork College of FET",
+   "url": "https://www.corketb.ie/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "City of Dublin ETB · Ballyfermot y Finglas",
+   "url": "https://www.cdetb.ie/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "University of Limerick · Faculty of Science and Engineering",
+   "url": "https://www.ul.ie/scieng",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "University College Cork · Mechanical Engineering",
+   "url": "https://www.ucc.ie/en/mechanical/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  }
+ ],
+ "sitemap": 12,
+ "brutos": []
+}

@@ -935,8 +935,8 @@
   function enlacesFicha(f) {
     var l = (f.enlaces || []).map(function (e) {
       var est = e.estado || 'sin_comprobar';
-      var txt = { ok: 'enlace vivo', blocked: 'bloquea bots', broken: 'enlace roto', sin_comprobar: 'sin comprobar' }[est] || est;
-      var cl = { ok: 'disp-ok', blocked: 'disp-por', broken: 'disp-sin', sin_comprobar: 'disp-sin' }[est] || 'disp-sin';
+      var txt = { ok: 'enlace vivo', blocked: 'bloquea bots', broken: 'enlace roto', dudoso: 'responde sin señal', sin_comprobar: 'sin comprobar' }[est] || est;
+      var cl = { ok: 'disp-ok', blocked: 'disp-por', broken: 'disp-sin', dudoso: 'disp-por', sin_comprobar: 'disp-sin' }[est] || 'disp-sin';
       var fecha = e.fecha ? ' · ' + String(e.fecha).slice(0, 10) : '';
       return enlace(e.url, e.etiqueta) + ' <span class="disp ' + cl + '">' + esc(txt) + esc(fecha) + '</span>';
     });
@@ -1670,7 +1670,7 @@
     });
     if ($('nAprobados')) $('nAprobados').textContent = todos.length;
     if (!todos.length) {
-      caja.innerHTML = '<div class="vacio">Todavía no has aprobado ningún curso. Los que apruebes en «Revisión de lo detectado» aparecerán aquí.</div>';
+      caja.innerHTML = '<div class="vacio">Todavía no has aprobado ningún curso. Los que apruebes en «Cursos detectados» aparecerán aquí.</div>';
       return;
     }
     caja.innerHTML = todos.map(function (c) {
@@ -1769,7 +1769,7 @@
     if (!lista.length) {
       caja.innerHTML = '<div class="vacio">' + (cola.length
         ? 'Ninguna candidata con ese filtro.'
-        : 'No hay entidades candidatas pendientes. El rastreador solo propone entidades que aparecen en páginas de cursos o de socios que ya conocemos, y añade las nuevas cuando las encuentra.') + '</div>';
+        : 'No hay entidades candidatas pendientes. El rastreador propone entidades de cursos o de socios que ya conocemos.') + '</div>';
       return;
     }
     caja.innerHTML = lista.map(function (c) {
@@ -1937,6 +1937,225 @@
         else candEstado('No se pudo publicar (HTTP ' + cs[0] + ').', 'mal');
       })
       .then(function () { if ($('btnPublicarJ')) $('btnPublicarJ').disabled = false; });
+  }
+
+
+  // ------------------------------------------------ Fuentes candidatas
+  // Dominios nuevos que el rastreador descubre en las webs de las entidades y
+  // de las fuentes aprobadas. Entran en FUENTES solo si se aprueban aquí.
+  var CLAVE_FC = 'erasmus-fc-aprobadas';
+  var CLAVE_FC_DESC = 'erasmus-fc-descartadas';
+  var CLAVE_FC_TIPOS = 'erasmus-fc-tipos';
+  var CLAVE_FC_REC = 'erasmus-fc-recuperadas';
+
+  function fcDetectadas() { return (window.FUENTES_CAND && window.FUENTES_CAND.candidatas) || []; }
+  function fcAprobadas() {
+    return ((window.FUENTES_CAND && window.FUENTES_CAND.aprobadas) || []).concat(leer(CLAVE_FC, []) || []);
+  }
+  function claveFc(c) { return (c.dominio || '') + '|' + normaliza(c.nombre || ''); }
+  function fcDescartadas() {
+    var rec = leer(CLAVE_FC_REC, []) || [];
+    var todas = ((window.FUENTES_CAND && window.FUENTES_CAND.descartadas) || []).concat(leer(CLAVE_FC_DESC, []) || []);
+    return todas.filter(function (c) {
+      var k = claveFc(c);
+      return rec.indexOf(k) === -1 && rec.indexOf(normaliza(c.nombre || '')) === -1;
+    });
+  }
+  function fcPendientes() {
+    var ap = {}, de = {};
+    fcAprobadas().forEach(function (c) { ap[claveFc(c)] = true; });
+    fcDescartadas().forEach(function (c) { de[claveFc(c)] = true; });
+    return fcDetectadas().filter(function (c) { return !ap[claveFc(c)] && !de[claveFc(c)]; });
+  }
+  function tiposFc() { return leer(CLAVE_FC_TIPOS, {}) || {}; }
+  function tipoDeFc(c) {
+    var g = tiposFc()[normaliza(c.nombre || '')];
+    return g !== undefined ? g : (c.tipo || '');
+  }
+  var ETIQUETA_TIPO_FC = { organizadora: 'Organizadora', intermediaria: 'Intermediaria', '': 'Sin clasificar' };
+
+  function fcFiltradas() {
+    var q = normaliza(($('qFc') && $('qFc').value) || '');
+    var t = ($('fFcTipo') && $('fFcTipo').value) || 'todos';
+    return fcPendientes().filter(function (c) {
+      if (t !== 'todos' && tipoDeFc(c) !== t) return false;
+      if (!q) return true;
+      return normaliza((c.nombre || '') + ' ' + (c.pais || '') + ' ' + (c.web || '') + ' ' + (c.dominio || '') + ' ' + (c.title || '')).indexOf(q) !== -1;
+    });
+  }
+
+  function fcAviso(msg, tipo) {
+    var e = $('fcAviso');
+    if (!e) return;
+    e.textContent = msg || '';
+    e.className = 'estado' + (tipo ? ' gh-' + tipo : '');
+  }
+
+  function pintarFuentesCand() {
+    var caja = $('listaFc');
+    if (!caja) return;
+    var cola = fcPendientes();
+    if ($('nFuentesCand')) $('nFuentesCand').textContent = cola.length;
+    if ($('nTabFc')) $('nTabFc').textContent = cola.length;
+    if ($('nTabFcDesc')) $('nTabFcDesc').textContent = fcDescartadas().length;
+    if ($('fcFecha')) {
+      var f = (window.FUENTES_CAND && window.FUENTES_CAND.generado) || '';
+      $('fcFecha').textContent = f ? new Date(f + 'T00:00:00').toLocaleDateString('es-ES') : '—';
+    }
+    var lista = fcFiltradas();
+    if (!lista.length) {
+      caja.innerHTML = '<div class="vacio">' + (cola.length
+        ? 'Ninguna fuente con ese filtro.'
+        : 'No hay fuentes candidatas pendientes. El rastreador propone dominios nuevos que encuentra enlazados en las webs de las entidades y de las fuentes aprobadas.') + '</div>';
+      return;
+    }
+    caja.innerHTML = lista.map(function (c) {
+      var k = encodeURIComponent(claveFc(c));
+      var t = tipoDeFc(c);
+      var opciones = ['organizadora', 'intermediaria', ''].map(function (x) {
+        return '<option value="' + x + '"' + (x === t ? ' selected' : '') + '>' + ETIQUETA_TIPO_FC[x] + '</option>';
+      }).join('');
+      var api = (c.eps && c.eps.length)
+        ? '<span class="badge b-servicio">API: ' + esc(c.eps.join('+')) + '</span>'
+        : '<span class="mono">sin API</span>';
+      return '<article class="rev cand-item" data-clave="' + esc(k) + '">' +
+        '<div class="rev-cab"><span class="titulo">' + esc(c.nombre) + '</span></div>' +
+        '<div class="rev-meta">' +
+          (c.pais ? '<span class="mono">' + esc(c.pais) + '</span>' : '<span class="mono">país por confirmar</span>') +
+          api +
+          estadoHttpCand(c) +
+        '</div>' +
+        '<p class="cand-evidencia mono">' + esc(c.evidencia || 'sin evidencia registrada') + (c.title ? ' · «' + esc(c.title) + '»' : '') + '</p>' +
+        '<div class="rev-acc">' +
+          (c.web ? '<a href="' + esc(c.web) + '" target="_blank" rel="noopener">Abrir su web ↗</a>' : '<span class="mono">sin web</span>') +
+          (c.base && c.base !== c.web ? '<a href="' + esc(c.base) + '" target="_blank" rel="noopener">Portada ↗</a>' : '') +
+          '<label class="cand-tipo">Tipo <select data-tipo-fc="' + esc(k) + '">' + opciones + '</select></label>' +
+          '<button type="button" data-fc-aprobar="' + esc(k) + '">Añadir a fuentes</button>' +
+          '<button type="button" class="sec" data-fc-descartar="' + esc(k) + '">Descartar</button>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  function buscarFc(clave) {
+    return fcPendientes().filter(function (c) { return claveFc(c) === clave; })[0] || null;
+  }
+
+  function aprobarFc(clave, silencioso) {
+    var c = buscarFc(clave);
+    if (!c) return false;
+    var t = tipoDeFc(c);
+    if (!t) {
+      if (!silencioso) fcAviso('Elige un tipo para «' + c.nombre + '» antes de añadirla: sin tipo no entra a fuentes.', 'mal');
+      return false;
+    }
+    var lista = leer(CLAVE_FC, []) || [];
+    lista.push({
+      nombre: c.nombre, dominio: c.dominio || '', base: c.base || '', web: c.web || '',
+      pais: c.pais || '', tipo: t, eps: c.eps || [], html: c.html || '',
+      evidencia: c.evidencia || '', confianza: c.confianza || 'media',
+      estado_http: c.estado_http || 0,
+      aprobado: new Date().toISOString().slice(0, 10)
+    });
+    guardar(CLAVE_FC, lista);
+    if (!silencioso) { pintarFuentesCand(); fcAviso('Añadida «' + c.nombre + '» a fuentes. Se incorpora al catálogo al publicar y reconstruir.', 'ok'); }
+    return true;
+  }
+
+  function descartarFc(clave) {
+    var c = buscarFc(clave);
+    if (!c) return;
+    var lista = leer(CLAVE_FC_DESC, []) || [];
+    lista.push({ nombre: c.nombre, dominio: c.dominio || '', web: c.web || '', evidencia: c.evidencia || '', descartado: new Date().toISOString().slice(0, 10) });
+    guardar(CLAVE_FC_DESC, lista);
+    pintarFuentesCand();
+    pintarFcDescartadas();
+  }
+
+  function recuperarFc(clave) {
+    var lista = leer(CLAVE_FC_DESC, []) || [];
+    var resta = lista.filter(function (c) { return claveFc(c) !== clave; });
+    if (resta.length !== lista.length) guardar(CLAVE_FC_DESC, resta);
+    var rec = leer(CLAVE_FC_REC, []) || [];
+    if (rec.indexOf(clave) === -1) rec.push(clave);
+    guardar(CLAVE_FC_REC, rec);
+    pintarFuentesCand();
+    pintarFcDescartadas();
+  }
+
+  function pintarFcDescartadas() {
+    var caja = $('listaFcDesc');
+    if (!caja) return;
+    var lista = fcDescartadas();
+    if ($('nTabFcDesc')) $('nTabFcDesc').textContent = lista.length;
+    if (!lista.length) {
+      caja.innerHTML = '<div class="vacio">No has descartado ninguna fuente candidata.</div>';
+      return;
+    }
+    caja.innerHTML = '<div class="corta">' + lista.map(function (c) {
+      return '<div class="rev desc-item">' +
+        '<div class="rev-cab"><b class="rev-tit">' + esc(c.nombre || '') + '</b></div>' +
+        (c.web ? '<a class="rev-url" href="' + esc(c.web) + '" target="_blank" rel="noopener">Ver su web ↗</a>' : '') +
+        (c.descartado ? '<div class="mono" style="margin-top:4px">descartada el ' + esc(c.descartado) + '</div>' : '') +
+        '<div class="acciones"><button type="button" data-fc-recuperar="' + esc(encodeURIComponent(claveFc(c))) + '">Recuperar</button></div>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  function aprobarTodasFc() {
+    var lista = fcFiltradas();
+    if (!lista.length) return;
+    if (!window.confirm('¿Añadir ' + lista.length + ' fuente' + (lista.length === 1 ? '' : 's') + ' a fuentes con el tipo que muestra cada ficha?')) return;
+    var n = 0, sinTipo = 0;
+    lista.forEach(function (c) { if (aprobarFc(claveFc(c), true)) n++; else sinTipo++; });
+    pintarFuentesCand();
+    var msg = 'Añadidas ' + n + ' a fuentes';
+    if (sinTipo) msg += ' · ' + sinTipo + ' sin tipo, no se añaden';
+    fcAviso(msg, 'ok');
+  }
+
+  function descargarFuentesCand() {
+    var lista = fcAprobadas();
+    var cuerpo = JSON.stringify({ generado: new Date().toISOString().slice(0, 10), lista: lista }, null, 1);
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([cuerpo], { type: 'application/json' }));
+    a.download = 'fuentes-candidatas-aprobadas.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    if ($('fcAyuda')) $('fcAyuda').textContent = 'Descargado fuentes-candidatas-aprobadas.json con ' + lista.length + '. Súbelo a la raíz del repositorio.';
+  }
+
+  function fcPubEstado(msg, tipo) {
+    var e = $('publicaEstadoFc');
+    if (!e) return;
+    e.textContent = msg;
+    e.className = 'estado' + (tipo ? ' gh-' + tipo : '');
+  }
+
+  function publicarFuentesCand() {
+    var token = ghValorToken() || leer(CLAVE_GH, '');
+    var repo = ghValorRepo() || leer(CLAVE_REPO, 'jorgerray/Erasmus-');
+    if (!token) { fcPubEstado('Falta el token. Pégalo en «Cursos detectados y aprobados» y pulsa «Guardar token».', 'mal'); return; }
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { fcPubEstado('El repositorio debe ser usuario/repositorio.', 'mal'); return; }
+    var ap = fcAprobadas(), de = fcDescartadas();
+    if (!ap.length && !de.length) { fcPubEstado('No hay nada que publicar todavía.', 'mal'); return; }
+    if (!window.confirm('¿Publicar ' + ap.length + ' fuentes aprobadas y ' + de.length + ' descartadas en ' + repo + '?')) return;
+    fcPubEstado('Publicando…');
+    if ($('btnPublicarFc')) $('btnPublicarFc').disabled = true;
+    var hoy = new Date().toISOString().slice(0, 10);
+    ghPut('fuentes-candidatas-aprobadas.json', { generado: hoy, lista: ap }, 'Fuentes candidatas aprobadas: ' + ap.length, token, repo)
+      .then(function (c1) {
+        return ghPut('fuentes-candidatas-descartadas.json', { generado: hoy, lista: de }, 'Fuentes candidatas descartadas: ' + de.length, token, repo)
+          .then(function (c2) { return [c1, c2]; });
+      })
+      .then(function (cs) {
+        if (cs[0] === 200 || cs[0] === 201) {
+          guardar(CLAVE_GH, token); guardar(CLAVE_REPO, repo);
+          fcPubEstado('Publicado: ' + ap.length + ' aprobadas y ' + de.length + ' descartadas. En un minuto el build las incorpora a las fuentes.', 'ok');
+        } else if (cs[0] === 401) fcPubEstado('Token rechazado (401): puede haber caducado.', 'mal');
+        else if (cs[0] === 403) fcPubEstado('Sin permiso (403): el token necesita Contents: Read and write.', 'mal');
+        else if (cs[0] === 404) fcPubEstado('Repositorio no encontrado (404).', 'mal');
+        else fcPubEstado('No se pudo publicar (HTTP ' + cs[0] + ').', 'mal');
+      })
+      .then(function () { if ($('btnPublicarFc')) $('btnPublicarFc').disabled = false; });
   }
 
   // ------------------------- Publicar en GitHub con token (Contents: Read and write)
@@ -2212,7 +2431,8 @@
     var lista = (avisos || []).filter(function (a) { return a && a.texto; });
     if (!lista.length) { caja.hidden = true; txt.textContent = ''; return; }
     txt.innerHTML = lista.map(function (a) {
-      return '<b>' + esc(a.texto) + '</b>' + (a.detalle ? ' <span>' + esc(a.detalle) + '</span>' : '');
+      var pl = textoPlazo(a);
+      return '<b>' + esc(a.texto) + '</b>' + (a.detalle ? ' <span>' + esc(a.detalle) + '</span>' : '') + (pl ? ' <span class="plazo">' + esc(pl) + '</span>' : '');
     }).join(' &nbsp;·&nbsp; ');
     caja.hidden = false;
   }
@@ -2293,7 +2513,7 @@
       $('nFue').textContent = m.totalFuentes;
       if ($('nHoja')) $('nHoja').textContent = m.totalHoja;
       if ($('nDos')) $('nDos').textContent = m.totalFichas;
-      if ($('pieVersion')) $('pieVersion').textContent = '· Buscador Erasmus+ FP';
+      pintarFrescura();
       pintarCompetencias();
       pintarTemas();
       pintarWizard();
@@ -2313,6 +2533,7 @@
         pintarCorta();
         if (corta().length) revisarGuardados();
       });
+      aplicarEnlaceCompartido();
     }, function (e) {
       $('estado').textContent = 'No se pudo cargar el directorio: ' + (e && e.message ? e.message : 'error');
     });
@@ -2321,8 +2542,205 @@
   // ------------------------------------------------------------- vistas
   var VISTAS = { inicio: 'Inicio', cursos: 'Cursos de formación', shadowing: 'Job shadowing', revision: 'Revisión y aprobados' };
 
+  // ----------------------------------------- enlace compartido y frescura
+  // El hash puede llevar los filtros de una búsqueda:  #/cursos?q=CNC&pais=Irlanda&tema=ia
+  // o una selección de fichas:                         #/shadowing?sel=<ids en base64url>
+  function hashPartes() {
+    var h = String(location.hash || '').replace(/^#\/?/, '');
+    var i = h.indexOf('?');
+    return { vista: (i === -1 ? h : h.slice(0, i)).toLowerCase(), query: i === -1 ? '' : h.slice(i + 1) };
+  }
+  function b64uCod(texto) {
+    try { return btoa(unescape(encodeURIComponent(texto))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+    catch (e) { return ''; }
+  }
+  function b64uDec(texto) {
+    try {
+      var t = String(texto || '').replace(/-/g, '+').replace(/_/g, '/');
+      while (t.length % 4) t += '=';
+      return decodeURIComponent(escape(atob(t)));
+    } catch (e) { return ''; }
+  }
+  function avisoCompartida(texto, mal) {
+    var el = $('avisoCompartida');
+    if (!el) return;
+    el.textContent = texto || '';
+    el.hidden = !texto;
+    el.classList.toggle('disp-por', !!mal);
+  }
+  function copiarPortapapeles(texto) {
+    return new Promise(function (resolve) {
+      var respaldo = function () {
+        var ta = document.createElement('textarea');
+        ta.value = texto; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        resolve(ok);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(function () { resolve(true); }, respaldo);
+      } else respaldo();
+    });
+  }
+  function enlaceBusqueda() {
+    var p = [];
+    var q = $('q') ? $('q').value.trim() : '';
+    if (q) p.push('q=' + encodeURIComponent(q));
+    if ($('paisBusqueda') && $('paisBusqueda').value && $('paisBusqueda').value !== 'todos') p.push('pais=' + encodeURIComponent($('paisBusqueda').value));
+    var temas = Object.keys(estado.temas || {}).filter(function (k) { return estado.temas[k]; });
+    if (temas.length) p.push('tema=' + encodeURIComponent(temas.join(',')));
+    var comp = Object.keys(estado.activas || {}).filter(function (k) { return estado.activas[k]; });
+    if (comp.length) p.push('comp=' + encodeURIComponent(comp.join(',')));
+    [['idioma', 'fIdioma', 'todos'], ['fechas', 'fFechas', 'todos'], ['temporada', 'fTemporada', 'todos'],
+     ['presup', 'fPresupuesto', 'todos'], ['encaje', 'fEncaje', 'todos'],
+     ['orden', 'fOrden', 'relevancia'], ['duracion', 'fDuracion', 'todas']].forEach(function (c) {
+      var el = $(c[1]);
+      if (el && el.value && el.value !== c[2]) p.push(c[0] + '=' + encodeURIComponent(el.value));
+    });
+    var tope = $('fTope') ? Number($('fTope').value) : 1500;
+    if (tope && tope !== 1500) p.push('tope=' + encodeURIComponent(String(tope)));
+    if ($('fDesconocidos') && !$('fDesconocidos').checked) p.push('desconocidos=0');
+    return location.href.split('#')[0] + '#/' + (estado.vista === 'shadowing' ? 'shadowing' : 'cursos') + (p.length ? '?' + p.join('&') : '');
+  }
+  function compartirBusqueda() {
+    if (estado.vista !== 'cursos' && estado.vista !== 'shadowing') return;
+    var url = enlaceBusqueda();
+    copiarPortapapeles(url).then(function (ok) {
+      if (!ok) { avisoCompartida('No se pudo copiar. Copia la dirección de la barra después de pulsar Buscar.', true); return; }
+      try { history.replaceState(null, '', url); } catch (e) {}
+      avisoCompartida('Enlace copiado. Quien lo abra verá esta misma búsqueda con los filtros puestos.', false);
+    });
+  }
+  function aplicarEnlaceCompartido() {
+    var q = hashPartes().query;
+    if (!q) return false;
+    var u;
+    try { u = new URLSearchParams(q); } catch (e) { return false; }
+    if (u.get('sel')) { aplicarSeleccionCompartida(u.get('sel')); return true; }
+    if (estado.vista !== 'cursos' && estado.vista !== 'shadowing') return false;
+    var v = function (k) { return u.get(k); };
+    var poner = function (id, valor) {
+      var el = $(id);
+      if (!el || !valor || !el.options) return false;
+      for (var i = 0; i < el.options.length; i++) if (el.options[i].value === valor) { el.value = valor; return true; }
+      return false;
+    };
+    estado.temas = {};
+    estado.activas = {};
+    if ($('q')) $('q').value = v('q') || '';
+    ['paisBusqueda', 'fIdioma', 'fFechas', 'fTemporada', 'fPresupuesto', 'fEncaje', 'fOrden', 'fDuracion'].forEach(function (id) {
+      var el = $(id); if (el && el.options && el.options.length) el.selectedIndex = 0;
+    });
+    poner('paisBusqueda', v('pais'));
+    [['idioma', 'fIdioma'], ['fechas', 'fFechas'], ['temporada', 'fTemporada'], ['presup', 'fPresupuesto'],
+     ['encaje', 'fEncaje'], ['orden', 'fOrden'], ['duracion', 'fDuracion']].forEach(function (c) { poner(c[1], v(c[0])); });
+    if ($('fTope')) { var t = Number(v('tope')); $('fTope').value = (t > 0) ? String(t) : '1500'; }
+    if ($('fDesconocidos')) $('fDesconocidos').checked = (v('desconocidos') !== '0');
+    String(v('tema') || '').split(',').filter(Boolean).forEach(function (k) { estado.temas[k] = true; });
+    if ($('chipsTemas')) $('chipsTemas').querySelectorAll('.chipT').forEach(function (b) {
+      var on = !!estado.temas[b.getAttribute('data-tema')];
+      b.classList.toggle('activo', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    String(v('comp') || '').split(',').filter(Boolean).forEach(function (k) { estado.activas[k] = true; });
+    if ($('chipsCompetencias')) $('chipsCompetencias').querySelectorAll('.chipC').forEach(function (b) {
+      var on = !!estado.activas[b.getAttribute('data-comp')];
+      b.classList.toggle('activo', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    avisoCompartida('Búsqueda compartida cargada: se han puesto sus filtros.', false);
+    buscar();
+    return true;
+  }
+  function compartirSeleccion() {
+    var l = corta();
+    if (!l.length) { $('estadoCorta').textContent = 'Añade alguna ficha a Mis seleccionados para poder compartir la lista.'; return; }
+    var url = location.href.split('#')[0] + '#/shadowing?sel=' + b64uCod(JSON.stringify(l));
+    copiarPortapapeles(url).then(function (ok) {
+      $('estadoCorta').textContent = ok
+        ? 'Enlace copiado con ' + l.length + ' ficha' + (l.length === 1 ? '' : 's') + '. Quien lo abra podrá añadirlas a su lista.'
+        : 'No se pudo copiar el enlace de la selección.';
+    });
+  }
+  function aplicarSeleccionCompartida(val) {
+    var lista = [];
+    try { lista = JSON.parse(b64uDec(val) || '[]'); } catch (e) { lista = []; }
+    if (!Array.isArray(lista)) lista = [];
+    lista = lista.filter(function (x) { return typeof x === 'string' && /^[a-zA-Z0-9:_.\-]{1,80}$/.test(x); }).slice(0, 8);
+    if (!lista.length) { avisoCompartida('El enlace compartido no trae fichas válidas.', true); return; }
+    llamar('getFichasPorIds', [lista], function (fichas) {
+      fichas = (fichas || []).filter(function (f) { return f && f.id; });
+      if (!fichas.length) { avisoCompartida('Esta selección compartida ya no está en el catálogo.', true); return; }
+      pintarSeleccionCompartida(fichas);
+    }, function () { avisoCompartida('No se pudieron leer las fichas del enlace compartido.', true); });
+  }
+  function pintarSeleccionCompartida(fichas) {
+    var caja = $('panelCompartido');
+    if (!caja) return;
+    estado.compartida = fichas.map(function (f) { return f.id; });
+    caja.innerHTML = '<h3>Selección compartida · ' + fichas.length + ' ficha' + (fichas.length === 1 ? '' : 's') + '</h3>' +
+      '<ul>' + fichas.map(function (f) { return '<li>' + esc(f.nombre || f.id) + (f.pais ? ' <span class="mono">' + esc(f.pais) + '</span>' : '') + '</li>'; }).join('') + '</ul>' +
+      '<p class="estado" style="margin:4px 0 8px">Te han pasado esta lista. Al añadirla se suman a «Mis seleccionados» las que quepan (máximo 4).</p>' +
+      '<div class="acciones"><button type="button" class="principal" id="btnSumarCompartida">Añadir a mis seleccionados</button>' +
+      '<button type="button" id="btnCerrarCompartida">Cerrar</button></div>';
+    caja.hidden = false;
+  }
+  function sumarSeleccionCompartida() {
+    var ids = estado.compartida || [];
+    var l = corta();
+    var puestas = 0;
+    ids.forEach(function (id) { if (l.indexOf(id) === -1 && l.length < 4) { l.push(id); puestas++; } });
+    guardar(CLAVE_CORTA, l);
+    var caja = $('panelCompartido'); if (caja) caja.hidden = true;
+    asegurarFichasCorta(function () { pintarCorta(); if (corta().length) revisarGuardados(); });
+    $('estadoCorta').textContent = puestas
+      ? 'Añadidas ' + puestas + ' ficha' + (puestas === 1 ? '' : 's') + ' a Mis seleccionados desde el enlace compartido.'
+      : 'No se añadió ninguna: ya estaban en tu lista o la lista está completa (máximo 4).';
+  }
+
+  function fechaCorta(iso) {
+    var p = String(iso || '').slice(0, 10).split('-');
+    return (p.length === 3 && p[0].length === 4) ? p[2] + '/' + p[1] + '/' + p[0] : '';
+  }
+  function diasDesde(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}/.test(String(iso || ''))) return null;
+    var t = Date.parse(String(iso).slice(0, 10) + 'T12:00:00Z');
+    if (isNaN(t)) return null;
+    return Math.max(0, Math.floor((Date.now() - t) / 86400000));
+  }
+  function pintarFrescura() {
+    var pie = $('pieVersion');
+    if (!pie) return;
+    var D = window.DATA || {};
+    var gen = String(D.generado || '').slice(0, 10);
+    var maxF = '';
+    (D.FICHAS || []).forEach(function (f) { (f.enlaces || []).forEach(function (e) { if (e.fecha && String(e.fecha) > maxF) maxF = String(e.fecha); }); });
+    var partes = ['· Buscador Erasmus+ FP'];
+    if (gen) partes.push('Datos del ' + fechaCorta(gen));
+    if (maxF) partes.push('enlaces comprobados el ' + fechaCorta(maxF));
+    var dGen = diasDesde(gen), dEnl = diasDesde(maxF);
+    var viejo = (dGen !== null && dGen > 7) || (dEnl !== null && dEnl > 14);
+    if (viejo) partes.push('aviso: ' + (dGen !== null && dGen > 7 ? 'datos de hace ' + dGen + ' días' : 'enlaces de hace ' + dEnl + ' días'));
+    pie.textContent = partes.join(' · ');
+    pie.classList.toggle('pie-aviso', !!viejo);
+    pie.title = viejo ? 'La actualización diaria puede estar detenida.' : 'Se actualiza a diario con la Action del repositorio.';
+  }
+  function textoPlazo(a) {
+    if (!a || !a.plazo) return '';
+    var p = String(a.plazo).slice(0, 10).split('-');
+    if (p.length !== 3) return '';
+    var fin = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 23, 59, 59));
+    if (isNaN(fin.getTime())) return '';
+    var dias = Math.ceil((fin.getTime() - Date.now()) / 86400000);
+    var f = p[2] + '/' + p[1] + '/' + p[0];
+    if (dias > 1) return 'Quedan ' + dias + ' días para el plazo (' + f + ').';
+    if (dias >= 0) return 'Último día del plazo (' + f + ').';
+    return 'Plazo vencido el ' + f + '.';
+  }
+
   function vistaDeUrl() {
-    var h = (location.hash || '').replace(/^#\/?/, '').toLowerCase();
+    var h = hashPartes().vista;
     if (VISTAS[h] && h !== 'inicio') return h;
     try {
       var q = new URLSearchParams(location.search).get('vista');
@@ -2494,7 +2912,18 @@
       ev.preventDefault();
       irVista(b.getAttribute('data-ir'));
     });
-    window.addEventListener('hashchange', function () { irVista(vistaDeUrl(), true); });
+    window.addEventListener('hashchange', function () {
+      irVista(vistaDeUrl(), true);
+      if (hashPartes().query) aplicarEnlaceCompartido();
+    });
+    if ($('btnCompartirBusqueda')) $('btnCompartirBusqueda').addEventListener('click', compartirBusqueda);
+    if ($('btnCompartirSeleccion')) $('btnCompartirSeleccion').addEventListener('click', compartirSeleccion);
+    document.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('#btnSumarCompartida, #btnCerrarCompartida') : null;
+      if (!b) return;
+      if (b.id === 'btnSumarCompartida') sumarSeleccionCompartida();
+      else { var c = $('panelCompartido'); if (c) c.hidden = true; }
+    });
   }
 
   function iniciar() {
@@ -2502,7 +2931,11 @@
     enlazarVistas();
     irVista(vistaDeUrl(), true);
 
-    $('btnBuscar').addEventListener('click', buscar);
+    $('btnBuscar').addEventListener('click', function () {
+      if (hashPartes().query) { try { history.replaceState(null, '', location.pathname + location.search + '#/' + vistaDeUrl()); } catch (e) {} }
+      avisoCompartida('');
+      buscar();
+    });
     $('q').addEventListener('keydown', function (ev) {
       var abierto = $('sugerenciasAuto') && !$('sugerenciasAuto').hidden;
       if (abierto && ev.key === 'ArrowDown') { ev.preventDefault(); moverSugerencia(1); return; }
@@ -2697,6 +3130,49 @@
     if ($('btnPublicarJ')) $('btnPublicarJ').addEventListener('click', publicarCandidatas);
     if ($('btnGuardarTokenJ')) $('btnGuardarTokenJ').addEventListener('click', function () { guardarConfigGitHub('J'); });
     if ($('btnBorrarTokenJ')) $('btnBorrarTokenJ').addEventListener('click', borrarTokenGitHub);
+
+    // Fuentes candidatas
+    if ($('btnAprobarTodasFc')) $('btnAprobarTodasFc').addEventListener('click', aprobarTodasFc);
+    if ($('btnDescargarFc')) $('btnDescargarFc').addEventListener('click', descargarFuentesCand);
+    if ($('qFc')) $('qFc').addEventListener('input', pintarFuentesCand);
+    if ($('fFcTipo')) $('fFcTipo').addEventListener('change', pintarFuentesCand);
+    if ($('btnRecuperarTodasFc')) $('btnRecuperarTodasFc').addEventListener('click', function () {
+      var de = fcDescartadas();
+      if (!de.length) return;
+      if (!window.confirm('¿Recuperar ' + de.length + ' fuente' + (de.length === 1 ? '' : 's') + ' descartada' + (de.length === 1 ? '' : 's') + '?')) return;
+      guardar(CLAVE_FC_DESC, []);
+      var rec = leer(CLAVE_FC_REC, []) || [];
+      de.forEach(function (c) { var k = claveFc(c); if (rec.indexOf(k) === -1) rec.push(k); });
+      guardar(CLAVE_FC_REC, rec);
+      pintarFuentesCand(); pintarFcDescartadas();
+    });
+    if ($('btnPublicarFc')) $('btnPublicarFc').addEventListener('click', publicarFuentesCand);
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('.tab[data-tabfc]') : null;
+      if (t) {
+        var cual = t.getAttribute('data-tabfc');
+        document.querySelectorAll('.tab[data-tabfc]').forEach(function (x) { x.classList.toggle('activo', x === t); });
+        if ($('panelFc')) $('panelFc').hidden = cual !== 'pend';
+        if ($('panelFcDesc')) $('panelFcDesc').hidden = cual !== 'desc';
+        if (cual === 'desc') pintarFcDescartadas();
+        return;
+      }
+      var a = ev.target && ev.target.closest ? ev.target.closest('[data-fc-aprobar]') : null;
+      if (a) { aprobarFc(decodeURIComponent(a.getAttribute('data-fc-aprobar'))); return; }
+      var d = ev.target && ev.target.closest ? ev.target.closest('[data-fc-descartar]') : null;
+      if (d) { descartarFc(decodeURIComponent(d.getAttribute('data-fc-descartar'))); return; }
+      var r = ev.target && ev.target.closest ? ev.target.closest('[data-fc-recuperar]') : null;
+      if (r) { recuperarFc(decodeURIComponent(r.getAttribute('data-fc-recuperar'))); return; }
+    });
+    document.addEventListener('change', function (ev) {
+      var sel = ev.target && ev.target.closest ? ev.target.closest('[data-tipo-fc]') : null;
+      if (!sel) return;
+      var clave = decodeURIComponent(sel.getAttribute('data-tipo-fc'));
+      var nombre = clave.split('|')[1] || '';
+      var g = tiposFc();
+      g[nombre] = sel.value;
+      guardar(CLAVE_FC_TIPOS, g);
+    });
     cargarConfigGitHub();
     pintarAprobados();
     if ($('qRevisa')) $('qRevisa').addEventListener('input', pintarRevisa);
@@ -2713,6 +3189,8 @@
     pintarDescartadas();
     pintarCandidatas();
     pintarCandDescartadas();
+    pintarFuentesCand();
+    pintarFcDescartadas();
     if ($('btnAvanzada')) $('btnAvanzada').addEventListener('click', function () {
       var caja = $('busquedaAvanzada');
       if (!caja) return;
