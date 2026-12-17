@@ -10,6 +10,10 @@ on:
   push:
     paths:
       - 'aprobados.json'
+      - 'candidatas-aprobadas.json'
+      - 'candidatas-descartadas.json'
+      - 'fuentes-candidatas-aprobadas.json'
+      - 'fuentes-candidatas-descartadas.json'
 
 permissions:
   contents: write
@@ -23,6 +27,10 @@ jobs:
       MAIL_USER: ${{ secrets.MAIL_USER }}
       MAIL_PASS: ${{ secrets.MAIL_PASS }}
       MAIL_TO: ${{ secrets.MAIL_TO }}
+      # Búsqueda web (SerpApi). Sin este secreto el paso se salta.
+      SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+      # Filtro de IA (Gemini, nivel gratuito). Sin este secreto el paso se salta.
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,33 +38,86 @@ jobs:
           node-version: '20'
 
       - name: Comprobar enlaces y detectar cursos nuevos
+        continue-on-error: true
         run: node scripts/actualizar.mjs
         env:
           TOPE_NUEVOS: '120'
 
       # Catálogo consolidado: descarga los cursos de las webs con API para que
       # la búsqueda tenga todo el catálogo y no solo la hoja del centro.
+      # Lo aprobado desde la web entra en el catálogo antes de descargarlo.
+      - name: Incorporar entidades y fuentes aprobadas
+        continue-on-error: true
+        run: node scripts/incorporar-aprobadas.mjs
+
       - name: Descargar catálogo en vivo
+        continue-on-error: true
         run: node scripts/catalogo.mjs
         env:
           TOPE_CATALOGO: '700'
 
       - name: Rastrear cursos nuevos (cola de revisión)
+        continue-on-error: true
         run: node scripts/rastreador.mjs
 
       # Entidades candidatas: organizadoras, institutos, universidades e
       # intermediarias que aparecen en páginas que ya conocemos. No publica.
       - name: Rastrear entidades candidatas
+        continue-on-error: true
         run: node scripts/candidatas.mjs
         env:
           MAX_CURSOS: '20'
           MAX_SOCIOS: '10'
 
+      # Fuentes candidatas: recorre las webs de las entidades y de las fuentes
+      # aprobadas y propone dominios nuevos con oferta. No publica nada.
+      - name: Rastrear fuentes candidatas
+        continue-on-error: true
+        run: node scripts/fuentes-candidatas.mjs
+        env:
+          MAX_ENTIDADES: '40'
+          MAX_PAGINAS: '2'
+          MAX_NUEVAS: '15'
+
+      # Búsqueda web (SerpApi): propone dominios nuevos con oferta docente o de
+      # job shadowing. Va una vez por semana (lunes) para cuidar la cuota; a
+      # mano se puede lanzar cualquier día. No publica nada: deja candidatas.
+      - name: Buscar fuentes candidatas en la web (SerpApi)
+        continue-on-error: true
+        if: env.SERPAPI_KEY != ''
+        env:
+          SERP_MAX: '4'
+        run: |
+          echo "SerpApi configurado; hoy es $(date -u +%A)."
+          if [ "$(date -u +%u)" = "1" ] || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            node scripts/serp-fuentes.mjs
+          else
+            echo "La búsqueda web solo corre los lunes."
+          fi
+
+      # Filtro de IA (Gemini): lee la portada de los dominios con señal débil que
+      # el patrón descartó y promueve a candidatas los que confirma. Diario,
+      # tope GEMINI_MAX (8 dominios); 2 peticiones por día al nivel gratuito.
+      - name: Revisar con IA (Gemini) los dominios dudosos
+        continue-on-error: true
+        if: env.GEMINI_API_KEY != ''
+        env:
+          GEMINI_MAX: '8'
+        run: node scripts/llm-fuentes.mjs
+
       - name: Publicar los cursos aprobados
+        continue-on-error: true
         run: node scripts/publicar-aprobados.mjs
+
+      # La Action no corre build.mjs: este paso pasa a assets/*.js los JSON que
+      # acaban de escribir los rastreadores.
+      - name: Publicar los JSON como JS
+        continue-on-error: true
+        run: node scripts/publicar-js.mjs
 
       # Resumen semanal: solo los lunes (o si lo lanzas a mano).
       - name: Resumen semanal por correo
+        continue-on-error: true
         # Solo hace falta que haya credenciales; el día se decide dentro.
         if: env.MAIL_USER != ''
         run: |
@@ -68,12 +129,13 @@ jobs:
           fi
 
       - name: Guardar cambios
+        if: always()
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             # Solo se añaden los archivos que existen: si falta alguno, el paso no falla.
-            for f in assets/datos.js assets/revisar.js assets/aprobados.js revisar.json descartados.json rastreo-informe.json estado-actualizacion.json estado-correo.json candidatas.json candidatas-informe.json catalogo.json catalogo-informe.json; do
+            for f in assets/datos.js assets/revisar.js assets/aprobados.js assets/candidatas.js assets/fuentescand.js assets/descartados.js revisar.json descartados.json rastreo-informe.json estado-actualizacion.json estado-correo.json candidatas.json candidatas-informe.json fuentes-candidatas.json fuentes-candidatas-informe.json fuentes-dudosas.json llm-informe.json serp-informe.json cuota.json catalogo.json catalogo-informe.json; do
               [ -e "$f" ] && git add "$f"
             done
             if git diff --cached --quiet; then
