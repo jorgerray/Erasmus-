@@ -1,331 +1,351 @@
 {
  "fecha": "2026-12-17",
- "entidades": 129,
+ "entidades": 141,
  "revisadas": 40,
- "paginas": 126,
- "nuevas": 0,
- "pendientes": 9,
- "siguiente": 88,
+ "paginas": 136,
+ "nuevas": 1,
+ "pendientes": 1,
+ "siguiente": 128,
  "detalle": [
   {
-   "entidad": "The Sheffield College",
-   "url": "https://www.sheffcol.ac.uk/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Blackpool and The Fylde College",
-   "url": "https://www.blackpool.ac.uk/",
-   "estado": "http",
-   "codigo": 403,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Forth Valley College",
-   "url": "https://www.forthvalley.ac.uk/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Cardiff and Vale College",
-   "url": "https://www.cavc.ac.uk/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Belfast Metropolitan College",
-   "url": "https://www.belfastmet.ac.uk/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Leicester College",
-   "url": "https://www.leicestercollege.ac.uk/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Nottingham College",
-   "url": "https://www.nottinghamcollege.ac.uk/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Sunderland College",
-   "url": "https://www.sunderlandcollege.ac.uk/",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Middlesbrough College",
-   "url": "https://www.mbro.ac.uk/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "North East Scotland College",
-   "url": "https://www.nescol.ac.uk/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Weston College",
-   "url": "https://www.weston.ac.uk/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Warwickshire College Group",
-   "url": "https://www.warwickshire.ac.uk/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Barnsley College",
-   "url": "https://www.barnsley.ac.uk/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "NCG (Newcastle College Group)",
-   "url": "https://www.ncg.ac.uk/",
+   "entidad": "The Student Mobility Group",
+   "url": "https://thestudentmobility.com/",
    "estado": "error",
    "codigo": 0,
    "enlaces": 0
   },
   {
-   "entidad": "NILE · Norwich Institute for Language Education",
-   "url": "https://www.nile-elt.com/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Pilgrims Teacher Training",
-   "url": "https://www.pilgrims.co.uk/",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "International House London",
-   "url": "https://www.ihlondon.com/",
+   "entidad": "ErasmusLearn",
+   "url": "https://erasmuslearn.eu/",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Hilderstone College",
-   "url": "https://www.hilderstone.ac.uk/",
+   "entidad": "Buinho Education",
+   "url": "https://buinho.education/",
    "estado": "ok",
    "paginas": 1,
    "sitemap": 0,
+   "enlaces": 1
+  },
+  {
+   "entidad": "Euneos",
+   "url": "https://www.euneoscourses.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 1
+  },
+  {
+   "entidad": "Cultivating Futures",
+   "url": "https://cultivatingfutures.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 1
+  },
+  {
+   "entidad": "Project Land",
+   "url": "https://projectland.eu/",
+   "estado": "error",
+   "codigo": 0,
    "enlaces": 0
   },
   {
-   "entidad": "EHB · Escuela Superior Federal de Formación Profesional",
-   "url": "https://www.ehb.swiss/",
+   "entidad": "Erasmus Courses Croatia",
+   "url": "https://erasmuscoursescroatia.com/",
    "estado": "ok",
-   "paginas": 4,
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Teacher Training Ireland",
+   "url": "https://teachertraining.ie/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Europass Teacher Academy",
+   "url": "https://www.teacheracademy.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "PMS Erasmus Plus",
+   "url": "https://www.pmserasmusplus.com/",
+   "estado": "ok",
+   "paginas": 3,
    "sitemap": 1,
    "enlaces": 0
   },
   {
-   "entidad": "gibb Berufsfachschule Bern",
-   "url": "https://www.gibb.ch/",
+   "entidad": "New Teaching Resources (NTR)",
+   "url": "https://ntredu.com/",
    "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "BBB Berufsfachschule Baden",
-   "url": "https://www.bbbaden.ch/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "BBW Berufsbildungsschule Winterthur",
-   "url": "https://www.bbw.ch/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "CPNV · Centre professionnel du Nord vaudois",
-   "url": "https://www.cpnv.ch/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "SUPSI · Scuola universitaria professionale della Svizzera italiana",
-   "url": "https://www.supsi.ch/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "ZHAW · Zürcher Hochschule für Angewandte Wissenschaften",
-   "url": "https://www.zhaw.ch/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "BFH · Berner Fachhochschule",
-   "url": "https://www.bfh.ch/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "HES-SO · Haute école spécialisée de Suisse occidentale",
-   "url": "https://www.hes-so.ch/",
-   "estado": "ok",
-   "paginas": 5,
+   "paginas": 4,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "FHNW · Fachhochschule Nordwestschweiz",
-   "url": "https://www.fhnw.ch/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "HSLU · Hochschule Luzern",
-   "url": "https://www.hslu.ch/",
-   "estado": "ok",
-   "paginas": 2,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "OST · Ostschweizer Fachhochschule",
-   "url": "https://www.ost.ch/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "ETH Zürich",
-   "url": "https://ethz.ch/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "EPFL",
-   "url": "https://www.epfl.ch/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "University of Bern",
-   "url": "https://www.unibe.ch/",
-   "estado": "ok",
-   "paginas": 2,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "University of Basel",
-   "url": "https://www.unibas.ch/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "University of Geneva (UNIGE)",
-   "url": "https://www.unige.ch/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "University of Lausanne (UNIL)",
-   "url": "https://www.unil.ch/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "University of Fribourg",
-   "url": "https://www.unifr.ch/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "University of St.Gallen (HSG)",
-   "url": "https://www.unisg.ch/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "University of Zurich (UZH)",
-   "url": "https://www.uzh.ch/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Università della Svizzera italiana (USI)",
-   "url": "https://www.usi.ch/",
+   "entidad": "ETI Malta",
+   "url": "https://etimalta.com/",
    "estado": "http",
-   "codigo": 403,
+   "codigo": 520,
+   "enlaces": 0
+  },
+  {
+   "entidad": "English Matters",
+   "url": "https://www.englishmatters.org/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "ITC International",
+   "url": "https://www.itc-international.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "ELA · Erasmus Training Courses",
+   "url": "https://www.erasmustrainingcourses.com/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "LEARN Institute",
+   "url": "https://www.learninstitute.net/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 1,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Teachersrise",
+   "url": "https://teachersrise.eu/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Future Learning",
+   "url": "https://futurelearning.ie/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Azur Education",
+   "url": "https://azureducation.com/",
+   "estado": "ok",
+   "paginas": 2,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "French in Normandy · IH",
+   "url": "https://www.frenchinnormandy.com/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Educademy Prague",
+   "url": "http://educademyprague.com/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Edufuture",
+   "url": "https://www.edufuture.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Eduborealis",
+   "url": "https://eduborealis.com/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Interact",
+   "url": "https://www.interact.gr/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Smart Teachers Play More",
+   "url": "https://smartteachersplaymore.com/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Sistema Educativo Finlandés",
+   "url": "https://www.sistemaeducativofinlandes.com/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Atlas Language School",
+   "url": "https://atlaslanguageschool.com/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "CES Schools",
+   "url": "https://www.ces-schools.com/",
+   "estado": "http",
+   "codigo": 520,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Alpha School of English",
+   "url": "https://alphaschoolmalta.com/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Cavilam",
+   "url": "https://www.cavilam.com/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Lyon Bleu International",
+   "url": "https://www.lyon-bleu.fr/",
+   "estado": "ok",
+   "paginas": 1,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Study Travel",
+   "url": "https://www.studytravel.es/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Intercultural Iceland (ICI)",
+   "url": "https://www.ici.is/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Platform 21",
+   "url": "https://erasmus.courses/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Erasmus Courses Ireland",
+   "url": "https://erasmuscoursesireland.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "European Schoolnet",
+   "url": "http://www.eun.org/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 1
+  },
+  {
+   "entidad": "ITL Institute",
+   "url": "http://itl-institute.com/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 1,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Academia Aprende Erasmus",
+   "url": "https://www.aprendeoposiciones.com/",
+   "estado": "ok",
+   "paginas": 1,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "TeacherCourses.eu",
+   "url": "https://teachercourses.eu",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "CLIC International House",
+   "url": "https://clic.es",
+   "estado": "error",
+   "codigo": 0,
    "enlaces": 0
   }
  ],
- "sitemap": 29,
- "brutos": [],
+ "sitemap": 45,
+ "brutos": [
+  {
+   "dominio": "buinho.academy",
+   "url": "https://buinho.academy/courses/makerspaces-in-school-education/",
+   "texto": "",
+   "puntos": 3
+  },
+  {
+   "dominio": "visiteduestonia.com",
+   "url": "https://visiteduestonia.com/teacher-job-shadowing/",
+   "texto": "Teacher Job Shadowing",
+   "puntos": 4
+  },
+  {
+   "dominio": "schooleducationgateway.eu",
+   "url": "https://www.schooleducationgateway.eu/en/pub/teacher_academy/catalogue/detail.cfm?id=160114",
+   "texto": "https://www.schooleducationgateway.eu/en/pub/teacher_academy/catalogue/detail.cfm?id=160114",
+   "puntos": 1
+  },
+  {
+   "dominio": "cafierasmus.gal",
+   "url": "https://sttairs.cafierasmus.gal/",
+   "texto": "Erasmus+ STTAIRS – Strengthening Teacher Training with AI through Remote-learning Spaces",
+   "puntos": 2
+  }
+ ],
  "dudosas": 22
 }

@@ -2,70 +2,6 @@
  "generado": "2026-12-17",
  "lista": [
   {
-   "dominio": "inschool.fi",
-   "host": "omnia.inschool.fi",
-   "url": "https://omnia.inschool.fi/?langid=3",
-   "texto": "Omnia Wilma",
-   "evidencia": "enlace desde https://www.omnia.fi/en/about-omnia/development-and-cooperation/internationality-at-omnia/",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "oep.fi",
-   "host": "oep.fi",
-   "url": "https://www.oep.fi/",
-   "texto": "Omnia Education Partnerships Oy (oep.fi)",
-   "evidencia": "enlace desde https://www.omnia.fi/en/about-omnia/development-and-cooperation/internationality-at-omnia/",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "unesco.org",
-   "host": "unevoc.unesco.org",
-   "url": "https://unevoc.unesco.org/bilt/Bridging+Asia-Pacific+and+Europe+April+2021",
-   "texto": "BILT Bridging Innovation in Learning and Teaching (unevoc.unesco.org)",
-   "evidencia": "enlace desde https://www.omnia.fi/en/about-omnia/development-and-cooperation/internationality-at-omnia/",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "efvet.org",
-   "host": "efvet.org",
-   "url": "https://efvet.org/",
-   "texto": "EfVET – the European Forum of Technical and Vocational Education (efvet.org)",
-   "evidencia": "enlace desde https://www.omnia.fi/en/about-omnia/development-and-cooperation/internationality-at-omnia/",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "ilmonet.fi",
-   "host": "ilmonet.fi",
-   "url": "https://ilmonet.fi/search?cgt=116&amp;com=5&amp;status=-10000&amp;course_type=22&amp;page=1&amp;limits=16&amp;list_type=30&amp;sort=2500",
-   "texto": "Espoo Adult Education Centre (Espoon työväenopisto) (ilmonet.fi)",
-   "evidencia": "enlace desde https://www.omnia.fi/en/students-and-guardians/personalisation-in-vocational-education-and-training/complete-the-working-in-an-international-work-environment-unit/",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "telestense.it",
-   "host": "telestense.it",
-   "url": "https://www.telestense.it/vergani-navarra-il-consorzio-erasmus-new-generation-emilia-romagna-20230210.html",
-   "texto": "Telestense - “Vergani Navarra”, il Consorzio Erasmus new generation – Emilia Romagna",
-   "evidencia": "enlace desde https://www.verganinavarra.edu.it/pagine/erasmus-",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "imaltuna.com",
-   "host": "ikastaroak.imaltuna.com",
-   "url": "https://ikastaroak.imaltuna.com/",
-   "texto": "DISCOVER THE TRAINING AND SIGN UP",
-   "evidencia": "enlace desde https://maltuna.eus/en/training-for-employment/",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "wlc.ac.uk",
-   "host": "wlc.ac.uk",
-   "url": "https://www.wlc.ac.uk/your-college/enrolment/",
-   "texto": "ENROL NOW",
-   "evidencia": "enlace desde https://www.wlc.ac.uk/",
-   "detectado": "2026-12-17"
-  },
-  {
    "dominio": "internships-italy.com",
    "host": "internships-italy.com",
    "url": "https://internships-italy.com/",
@@ -303,6 +239,182 @@
    "url": "https://www.coursera.org/partners/unil",
    "texto": "",
    "evidencia": "enlace desde https://www.unil.ch/unil/fr/home.html",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "buinho.academy",
+   "host": "buinho.academy",
+   "url": "https://buinho.academy/account/?action=register",
+   "texto": "Register",
+   "evidencia": "enlace desde https://buinho.academy/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "visiteduestonia.com",
+   "host": "visiteduestonia.com",
+   "url": "https://visiteduestonia.com/course-calendar/best-practices-benchmarking-primary/",
+   "texto": "",
+   "evidencia": "enlace desde https://www.euneoscourses.eu/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "criatividade.net",
+   "host": "criatividade.net",
+   "url": "https://criatividade.net/",
+   "texto": "Creativity in Education Association",
+   "evidencia": "enlace desde https://cultivatingfutures.eu/erasmus-environmental-education-2-original/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "schooleducationgateway.eu",
+   "host": "schooleducationgateway.eu",
+   "url": "https://www.schooleducationgateway.eu/en/pub/index.htm",
+   "texto": "School Education Gateway",
+   "evidencia": "enlace desde https://erasmuscoursescroatia.com/2019/12/19/using-school-education-gateway-to-find-a-perfect-course/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "studentacademy.eu",
+   "host": "studentacademy.eu",
+   "url": "https://studentacademy.eu/",
+   "texto": "School Groups Mobilities",
+   "evidencia": "enlace desde https://www.teacheracademy.eu/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "breakbyte.com",
+   "host": "breakbyte.com",
+   "url": "https://breakbyte.com/Teacheredu/",
+   "texto": "Home",
+   "evidencia": "enlace desde https://www.teachersrise.eu/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "iqschools.net",
+   "host": "fli.apply.iqschools.net",
+   "url": "https://fli.apply.iqschools.net/",
+   "texto": "Book My Course",
+   "evidencia": "enlace desde https://futurelearning.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "myerasmuscourse.com",
+   "host": "myerasmuscourse.com",
+   "url": "https://myerasmuscourse.com/",
+   "texto": "",
+   "evidencia": "enlace desde https://futurelearning.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "trinitycollege.com",
+   "host": "trinitycollege.com",
+   "url": "https://www.trinitycollege.com/",
+   "texto": "",
+   "evidencia": "enlace desde https://futurelearning.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "site.com",
+   "host": "frenchinnormandy.my.site.com",
+   "url": "https://frenchinnormandy.my.site.com/",
+   "texto": "Book Your Course",
+   "evidencia": "enlace desde https://www.frenchinnormandy.com/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "tourdesk.is",
+   "host": "smartteachersplaymore.tourdesk.is",
+   "url": "https://smartteachersplaymore.tourdesk.is/Tour",
+   "texto": "Tours in Iceland",
+   "evidencia": "enlace desde https://www.smartteachersplaymore.com/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "lyon-bleu.com",
+   "host": "lyon-bleu.com",
+   "url": "https://lyon-bleu.com/partenaires-institutions/",
+   "texto": "Nos partenaires et institutions",
+   "evidencia": "enlace desde https://lyon-bleu.com/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "erasmusintern.org",
+   "host": "erasmusintern.org",
+   "url": "https://erasmusintern.org/",
+   "texto": "The Erasmus Intern Traineeship Portal",
+   "evidencia": "enlace desde https://erasmus.courses/erasmus-internship/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "europeanschoolnet.org",
+   "host": "europeanschoolnet.org",
+   "url": "https://www.europeanschoolnet.org/",
+   "texto": "www.europeanschoolnet.org",
+   "evidencia": "enlace desde https://www.eun.org/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "aideaacademy.eu",
+   "host": "aideaacademy.eu",
+   "url": "https://aideaacademy.eu/",
+   "texto": "https://aideaacademy.eu/",
+   "evidencia": "enlace desde https://www.eun.org/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "scientix.eu",
+   "host": "scientix.eu",
+   "url": "https://www.scientix.eu/campaigns/scientix-awards",
+   "texto": "Scientix Learning Tides Award",
+   "evidencia": "enlace desde https://www.eun.org/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "loess-project.eu",
+   "host": "loess-project.eu",
+   "url": "https://loess-project.eu/learning-scenarios/",
+   "texto": "learning scenarios for educators",
+   "evidencia": "enlace desde https://www.eun.org/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "tinker-project.eu",
+   "host": "tinker-project.eu",
+   "url": "https://tinker-project.eu/resources/tinker-training-courses/",
+   "texto": "Training course modules",
+   "evidencia": "enlace desde https://www.eun.org/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "actaiacademy.eu",
+   "host": "actaiacademy.eu",
+   "url": "https://actaiacademy.eu/",
+   "texto": "ACT-AI",
+   "evidencia": "enlace desde https://www.eun.org/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "perma-digital.eu",
+   "host": "perma-digital.eu",
+   "url": "https://perma-digital.eu/",
+   "texto": "PERMA-DIGITAL – A Whole School Approach to Digital Well-being",
+   "evidencia": "enlace desde https://www.eun.org/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "eiesp.org",
+   "host": "eiesp.org",
+   "url": "https://www.eiesp.org/",
+   "texto": "European Institute of Education and Social Policy – EIESP",
+   "evidencia": "enlace desde https://www.eun.org/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "education.gov.mt",
+   "host": "education.gov.mt",
+   "url": "https://education.gov.mt/",
+   "texto": "The Ministry for Education, Sport, Youth, Research and Innovation",
+   "evidencia": "enlace desde https://www.eun.org/",
    "detectado": "2026-12-17"
   }
  ]
