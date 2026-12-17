@@ -416,6 +416,182 @@
    "texto": "The Ministry for Education, Sport, Youth, Research and Innovation",
    "evidencia": "enlace desde https://www.eun.org/",
    "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "educationfinland.fi",
+   "host": "educationfinland.fi",
+   "url": "https://www.educationfinland.fi/",
+   "texto": "Education Finland",
+   "evidencia": "enlace desde https://www.visitedufinn.com/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "ilmatieteenlaitos.fi",
+   "host": "en.ilmatieteenlaitos.fi",
+   "url": "https://en.ilmatieteenlaitos.fi/local-weather/helsinki",
+   "texto": "Finnish Meteorological Institute’s website.",
+   "evidencia": "enlace desde https://www.visitedufinn.com/general-information/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "aiskills.eu",
+   "host": "academy.aiskills.eu",
+   "url": "https://academy.aiskills.eu/",
+   "texto": "Learn More",
+   "evidencia": "enlace desde https://ictskillnet.ie/fully-funded-courses/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "in-service-training.eu",
+   "host": "in-service-training.eu",
+   "url": "http://in-service-training.eu/",
+   "texto": "",
+   "evidencia": "enlace desde https://trainingcentre.gr/courses/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "inteli.edu.br",
+   "host": "inteli.edu.br",
+   "url": "https://www.inteli.edu.br/",
+   "texto": "Inteli – Instituto de Tecnologia e Liderança",
+   "evidencia": "enlace desde https://www.academia.si/erasmus-plus/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "mg2imalta.com",
+   "host": "mg2imalta.com",
+   "url": "https://mg2imalta.com/",
+   "texto": "Part-time courses",
+   "evidencia": "enlace desde https://mcast.edu.mt/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "eu4dual.education",
+   "host": "eu4dual.education",
+   "url": "https://eu4dual.education/",
+   "texto": "Read More",
+   "evidencia": "enlace desde https://mcast.edu.mt/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "collegeoffet.ie",
+   "host": "collegeoffet.ie",
+   "url": "https://collegeoffet.ie/",
+   "texto": "LEARN MORE",
+   "evidencia": "enlace desde https://lcetb.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "abbeyfealecollege.ie",
+   "host": "abbeyfealecollege.ie",
+   "url": "http://www.abbeyfealecollege.ie/",
+   "texto": "abbeyfealecollege.ie",
+   "evidencia": "enlace desde https://lcetb.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "castletroycollege.ie",
+   "host": "castletroycollege.ie",
+   "url": "http://castletroycollege.ie/",
+   "texto": "castletroycollege.ie",
+   "evidencia": "enlace desde https://lcetb.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "mungretcommunitycollege.ie",
+   "host": "mungretcommunitycollege.ie",
+   "url": "https://mungretcommunitycollege.ie/",
+   "texto": "mungretcommunitycollege.ie",
+   "evidencia": "enlace desde https://lcetb.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "thomondcommunitycollege.ie",
+   "host": "thomondcommunitycollege.ie",
+   "url": "http://www.thomondcommunitycollege.ie/",
+   "texto": "thomondcommunitycollege.ie",
+   "evidencia": "enlace desde https://lcetb.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "desmondcollege.ie",
+   "host": "desmondcollege.ie",
+   "url": "https://www.desmondcollege.ie/",
+   "texto": "desmondcollege.ie",
+   "evidencia": "enlace desde https://lcetb.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "enniscommunitycollege.com",
+   "host": "enniscommunitycollege.com",
+   "url": "http://www.enniscommunitycollege.com/",
+   "texto": "enniscommunitycollege.com",
+   "evidencia": "enlace desde https://lcetb.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "glenroecns.ie",
+   "host": "glenroecns.ie",
+   "url": "http://glenroecns.ie/",
+   "texto": "glenroeschool",
+   "evidencia": "enlace desde https://lcetb.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "scariffcommunitycollege.ie",
+   "host": "scariffcommunitycollege.ie",
+   "url": "http://www.scariffcommunitycollege.ie/",
+   "texto": "scariffcommunitycollege.ie",
+   "evidencia": "enlace desde https://lcetb.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "kilkeecommunitycollege.ie",
+   "host": "kilkeecommunitycollege.ie",
+   "url": "http://www.kilkeecommunitycollege.ie/",
+   "texto": "kilkeecommunitycollege.ie",
+   "evidencia": "enlace desde https://lcetb.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "limerickschoolofmusic.ie",
+   "host": "limerickschoolofmusic.ie",
+   "url": "https://limerickschoolofmusic.ie/",
+   "texto": "limerickschoolofmusic.ie",
+   "evidencia": "enlace desde https://lcetb.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "learningandskills.ie",
+   "host": "learningandskills.ie",
+   "url": "http://learningandskills.ie/our-courses/quality-assurance/",
+   "texto": "here",
+   "evidencia": "enlace desde https://lcetb.ie/further-education-and-training-division/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "findmycollegecourse.ie",
+   "host": "tudublin.findmycollegecourse.ie",
+   "url": "https://tudublin.findmycollegecourse.ie/",
+   "texto": "Find My College Course",
+   "evidencia": "enlace desde https://www.tudublin.ie/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "cetbdev2.com",
+   "host": "cetbdev2.com",
+   "url": "https://cetbdev2.com/further-education-training/quality-assurance-in-fet/",
+   "texto": "Click HERE for more information about Quality Assurance in FET.",
+   "evidencia": "enlace desde https://www.corketb.ie/further-education-training/",
+   "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "google.ie",
+   "host": "google.ie",
+   "url": "https://www.google.ie/maps/place/University+College+Cork/@51.8889472,-8.474624,14z/data=!4m5!3m4!1s0x4844902380bbc323:0x4d8a4bf0835e5291!8m2!3d51.8921099!4d-8.4932739",
+   "texto": "Location Maps",
+   "evidencia": "enlace desde https://www.ucc.ie/en/mechanical/",
+   "detectado": "2026-12-17"
   }
  ]
 }

@@ -1,11 +1,11 @@
 {
- "cuando": "2026-12-17T12:06:57.414Z",
+ "cuando": "2026-12-17T15:32:37.094Z",
  "enlaces": {
   "total": 92,
-  "ok": 79,
+  "ok": 78,
   "bloqueados": 13,
   "rotos": 0,
-  "dudosos": 0
+  "dudosos": 1
  },
  "fuentes": {
   "projectland": {
@@ -23,19 +23,24 @@
    "detectados": 0,
    "añadidos": 0
   },
-  "pms": {
-   "nombre": "PMS Erasmus Plus",
-   "detectados": 3,
-   "añadidos": 0
-  },
   "cultivating": {
    "nombre": "Cultivating Futures",
    "detectados": 0,
    "añadidos": 0
   },
-  "croatia": {
-   "nombre": "Erasmus Courses Croatia",
-   "detectados": 143,
+  "pms": {
+   "nombre": "PMS Erasmus Plus",
+   "detectados": 3,
+   "añadidos": 0
+  },
+  "euneos": {
+   "nombre": "Euneos",
+   "detectados": 99,
+   "añadidos": 0
+  },
+  "englishmatters": {
+   "nombre": "English Matters",
+   "detectados": 75,
    "añadidos": 0
   },
   "etimalta": {
@@ -43,9 +48,9 @@
    "detectados": 0,
    "añadidos": 0
   },
-  "englishmatters": {
-   "nombre": "English Matters",
-   "detectados": 75,
+  "croatia": {
+   "nombre": "Erasmus Courses Croatia",
+   "detectados": 143,
    "añadidos": 0
   },
   "ntredu": {
@@ -58,34 +63,9 @@
    "detectados": 0,
    "añadidos": 0
   },
-  "euneos": {
-   "nombre": "Euneos",
-   "detectados": 99,
-   "añadidos": 0
-  },
-  "itc": {
-   "nombre": "ITC International",
-   "detectados": 0,
-   "añadidos": 0
-  },
   "ela": {
    "nombre": "ELA · Erasmus Training Courses",
    "detectados": 0,
-   "añadidos": 0
-  },
-  "ela": {
-   "nombre": "ELA · Erasmus Training Courses",
-   "detectados": 0,
-   "añadidos": 0
-  },
-  "englishmatters": {
-   "nombre": "English Matters",
-   "detectados": 75,
-   "añadidos": 0
-  },
-  "teachersrise": {
-   "nombre": "Teachersrise",
-   "detectados": 6,
    "añadidos": 0
   },
   "itc": {
@@ -108,16 +88,51 @@
    "detectados": 2,
    "añadidos": 0
   },
+  "fc-the-ibd-partnership-group": {
+   "nombre": "The IBD Partnership Group",
+   "detectados": 8,
+   "añadidos": 8
+  },
+  "teachersrise": {
+   "nombre": "Teachersrise",
+   "detectados": 6,
+   "añadidos": 0
+  },
   "frenchnormandy": {
    "nombre": "French in Normandy · IH",
    "detectados": 12,
    "añadidos": 0
   },
+  "fc-technology-ireland-ict-skillnet": {
+   "nombre": "Technology Ireland ICT Skillnet",
+   "detectados": 35,
+   "añadidos": 25
+  },
+  "fc-training-centre": {
+   "nombre": "Training Centre",
+   "detectados": 44,
+   "añadidos": 25
+  },
   "buinho": {
    "nombre": "Buinho Education",
    "detectados": 0,
    "añadidos": 0
+  },
+  "fc-training-europe": {
+   "nombre": "Training Europe",
+   "detectados": 112,
+   "añadidos": 25
+  },
+  "fc-visitedufinn": {
+   "nombre": "VisitEDUfinn",
+   "detectados": 36,
+   "añadidos": 25
+  },
+  "fc-rome-business-school": {
+   "nombre": "Rome Business School",
+   "detectados": 36,
+   "añadidos": 12
   }
  },
- "nuevos": 0
+ "nuevos": 120
 }
