@@ -2,7 +2,7 @@
  "fecha": "2026-12-17",
  "modelo": "gemini-3.5-flash-lite",
  "revisadas": 8,
- "promovidas": 3,
+ "promovidas": 2,
  "vistas": {
   "visitedufinn.com": {
    "fecha": "2026-12-16",
@@ -145,6 +145,66 @@
    "pais": "Países Bajos",
    "confianza": "alta",
    "motivo": "Ofrece cursos de formación artística orientados a educadores con sección Erasmus+."
+  },
+  "unesco.org": {
+   "fecha": "2026-12-17",
+   "util": false,
+   "motivo": "no responde (error)",
+   "intentos": 1
+  },
+  "telestense.it": {
+   "fecha": "2026-12-17",
+   "util": false,
+   "motivo": "no responde (error)",
+   "intentos": 1
+  },
+  "inschool.fi": {
+   "fecha": "2026-12-17",
+   "util": false,
+   "tipo": "no",
+   "pais": "Finlandia",
+   "confianza": "alta",
+   "motivo": "Es el sistema de gestión estudiantil interno, no un curso."
+  },
+  "oep.fi": {
+   "fecha": "2026-12-17",
+   "util": true,
+   "tipo": "organizadora",
+   "pais": "Finlandia",
+   "confianza": "alta",
+   "motivo": "Ofrece desarrollo profesional y formación técnica para docentes de FP."
+  },
+  "efvet.org": {
+   "fecha": "2026-12-17",
+   "util": false,
+   "tipo": "no",
+   "pais": "Bélgica",
+   "confianza": "alta",
+   "motivo": "Es una red europea de centros de FP para políticas, no organizadora de cursos."
+  },
+  "ilmonet.fi": {
+   "fecha": "2026-12-17",
+   "util": false,
+   "tipo": "no",
+   "pais": "Finlandia",
+   "confianza": "alta",
+   "motivo": "Es un portal de cursos generales para ciudadanos, no específico para profesorado."
+  },
+  "imaltuna.com": {
+   "fecha": "2026-12-17",
+   "util": true,
+   "tipo": "organizadora",
+   "pais": "España",
+   "confianza": "alta",
+   "motivo": "Ofrece cursos de formación profesional presenciales."
+  },
+  "wlc.ac.uk": {
+   "fecha": "2026-12-17",
+   "util": true,
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Colegio de educación superior que puede acoger movilidades."
   }
  }
 }
