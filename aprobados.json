@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16",
+ "generado": "2026-12-17",
  "cursos": [
   {
    "titulo": "Erasmus+ Mobility Documents & Resources",
@@ -812,6 +812,13 @@
    "organizadora": "Learning Together",
    "pais": "Portugal",
    "aprobado": "2026-12-16"
+  },
+  {
+   "titulo": "Erasmus+ courses for teachers: practical KA1 guide 2026-2027",
+   "url": "https://pmserasmusplus.com/erasmus-plus-guide-for-teachers/",
+   "organizadora": "PMS Erasmus Plus",
+   "pais": "Islandia",
+   "aprobado": "2026-12-17"
   }
  ]
 }
