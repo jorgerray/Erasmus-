@@ -48,8 +48,8 @@
    "detectados": 0,
    "añadidos": 0
   },
-  "cultivating": {
-   "nombre": "Cultivating Futures",
+  "tti": {
+   "nombre": "Teacher Training Ireland",
    "detectados": 0,
    "añadidos": 0
   },
@@ -66,6 +66,16 @@
   "ela": {
    "nombre": "ELA · Erasmus Training Courses",
    "detectados": 0,
+   "añadidos": 0
+  },
+  "futurelearning": {
+   "nombre": "Future Learning",
+   "detectados": 38,
+   "añadidos": 0
+  },
+  "teachersrise": {
+   "nombre": "Teachersrise",
+   "detectados": 6,
    "añadidos": 0
   },
   "itc": {
@@ -101,6 +111,16 @@
   "frenchnormandy": {
    "nombre": "French in Normandy · IH",
    "detectados": 12,
+   "añadidos": 0
+  },
+  "fc-the-ibd-partnership-group": {
+   "nombre": "The IBD Partnership Group",
+   "detectados": 8,
+   "añadidos": 0
+  },
+  "cultivating": {
+   "nombre": "Cultivating Futures",
+   "detectados": 0,
    "añadidos": 0
   },
   "fc-technology-ireland-ict-skillnet": {

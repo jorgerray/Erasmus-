@@ -552,6 +552,14 @@
    "texto": "here",
    "evidencia": "enlace desde https://www.cityofglasgowcollege.ac.uk/studying-city-glasgow-college/information-new-students",
    "detectado": "2026-12-18"
+  },
+  {
+   "dominio": "teachersroom.eu",
+   "host": "teachersroom.eu",
+   "url": "https://teachersroom.eu/",
+   "texto": "Online courses",
+   "evidencia": "enlace desde https://www.teacheracademy.eu/",
+   "detectado": "2026-12-18"
   }
  ]
 }

@@ -294,6 +294,114 @@
    "estado": "ok",
    "paginas": 1,
    "sitemap": 0,
+   "enlaces": 1
+  },
+  {
+   "entidad": "Euneos",
+   "url": "https://www.euneoscourses.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 1
+  },
+  {
+   "entidad": "Cultivating Futures",
+   "url": "https://cultivatingfutures.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 1
+  },
+  {
+   "entidad": "Project Land",
+   "url": "https://projectland.eu/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Erasmus Courses Croatia",
+   "url": "https://erasmuscoursescroatia.com/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Teacher Training Ireland",
+   "url": "https://teachertraining.ie/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Europass Teacher Academy",
+   "url": "https://www.teacheracademy.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 1
+  },
+  {
+   "entidad": "PMS Erasmus Plus",
+   "url": "https://www.pmserasmusplus.com/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "New Teaching Resources (NTR)",
+   "url": "https://ntredu.com/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "ETI Malta",
+   "url": "https://etimalta.com/",
+   "estado": "http",
+   "codigo": 520,
+   "enlaces": 0
+  },
+  {
+   "entidad": "English Matters",
+   "url": "https://www.englishmatters.org/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "ITC International",
+   "url": "https://www.itc-international.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "ELA · Erasmus Training Courses",
+   "url": "https://www.erasmustrainingcourses.com/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "LEARN Institute",
+   "url": "https://www.learninstitute.net/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 1,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Teachersrise",
+   "url": "https://teachersrise.eu/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
    "enlaces": 0
   },
   {
