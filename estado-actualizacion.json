@@ -73,6 +73,16 @@
    "detectados": 38,
    "añadidos": 0
   },
+  "clic": {
+   "nombre": "CLIC International House",
+   "detectados": 0,
+   "añadidos": 0
+  },
+  "cultivating": {
+   "nombre": "Cultivating Futures",
+   "detectados": 0,
+   "añadidos": 0
+  },
   "azureducation": {
    "nombre": "Azur Education",
    "detectados": 2,
@@ -81,11 +91,6 @@
   "clic": {
    "nombre": "CLIC International House",
    "detectados": 0,
-   "añadidos": 0
-  },
-  "teachersrise": {
-   "nombre": "Teachersrise",
-   "detectados": 6,
    "añadidos": 0
   },
   "frenchnormandy": {
