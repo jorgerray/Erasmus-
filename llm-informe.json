@@ -2,7 +2,7 @@
  "fecha": "2026-12-18",
  "modelo": "gemini-3.5-flash-lite",
  "revisadas": 4,
- "promovidas": 3,
+ "promovidas": 0,
  "vistas": {
   "visitedufinn.com": {
    "fecha": "2026-12-16",
@@ -237,6 +237,34 @@
    "pais": "Reino Unido",
    "confianza": "alta",
    "motivo": "Agencia de movilidad Erasmus+ para estudiantes y personal."
+  },
+  "dorea.org": {
+   "fecha": "2026-12-18",
+   "util": false,
+   "motivo": "no responde (error)",
+   "intentos": 1
+  },
+  "lightcastcc.com": {
+   "fecha": "2026-12-18",
+   "util": false,
+   "motivo": "título vacío o dominio aparcado",
+   "intentos": 1
+  },
+  "britishcouncil.org": {
+   "fecha": "2026-12-18",
+   "util": false,
+   "tipo": "no",
+   "pais": "",
+   "confianza": "alta",
+   "motivo": "Ofrece cursos de preparación para el examen IELTS."
+  },
+  "ons.gov.uk": {
+   "fecha": "2026-12-18",
+   "util": false,
+   "tipo": "no",
+   "pais": "",
+   "confianza": "alta",
+   "motivo": "Es la oficina nacional de estadística del Reino Unido."
   }
  }
 }

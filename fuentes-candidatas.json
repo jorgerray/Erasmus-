@@ -59,58 +59,23 @@
    "origen": "llm"
   },
   {
-   "dominio": "internships-italy.com",
-   "base": "https://internships-italy.com/",
-   "web": "https://internships-italy.com/",
-   "nombre": "Internships Italy",
-   "pais": "Italia",
-   "tipo": "intermediaria",
-   "api": false,
-   "eps": [],
-   "html": "https://internships-italy.com/?s=",
-   "estado_http": 200,
-   "title": "Internships in Italy — Erasmus+ Internship Programs & Placements",
-   "evidencia": "filtro IA (Gemini): Empresa intermediaria y de movilidad Erasmus+ para FP. · «Internships in Italy — Erasmus+ Internship Programs & Placements»",
-   "confianza": "alta",
-   "detectado": "2026-12-18",
-   "origen": "llm"
-  },
-  {
-   "dominio": "europeforall.org",
-   "base": "https://europeforall.org/",
-   "web": "https://europeforall.org/",
-   "nombre": "Europe For All",
-   "pais": "Italia",
+   "dominio": "teachersroom.eu",
+   "base": "https://teachersroom.eu/",
+   "web": "https://teachersroom.eu/",
+   "nombre": "Teachers’ Room",
+   "pais": "",
    "tipo": "organizadora",
    "api": true,
    "eps": [
-    "posts",
-    "pages"
+    "pages",
+    "product"
    ],
    "html": "",
    "estado_http": 200,
-   "title": "Europe For All - Projects for Europe",
-   "evidencia": "filtro IA (Gemini): Organiza cursos, job shadowing y prácticas Erasmus+. · «Europe For All - Projects for Europe»",
-   "confianza": "alta",
-   "detectado": "2026-12-18",
-   "origen": "llm"
-  },
-  {
-   "dominio": "ghorizons.co.uk",
-   "base": "https://ghorizons.co.uk/",
-   "web": "https://ghorizons.co.uk/",
-   "nombre": "Global Horizons",
-   "pais": "Reino Unido",
-   "tipo": "intermediaria",
-   "api": false,
-   "eps": [],
-   "html": "https://ghorizons.co.uk/?s=",
-   "estado_http": 200,
-   "title": "Funded Erasmus+ Student Travel | Global Horizons",
-   "evidencia": "filtro IA (Gemini): Agencia de movilidad Erasmus+ para estudiantes y personal. · «Funded Erasmus+ Student Travel | Global Horizons»",
-   "confianza": "alta",
-   "detectado": "2026-12-18",
-   "origen": "llm"
+   "title": "Online Courses for Teachers, Free & Paid | Teachers’ Room",
+   "evidencia": "enlace desde https://www.teacheracademy.eu/ · «Online Courses for Teachers»",
+   "confianza": "media",
+   "detectado": "2026-12-18"
   }
  ]
 }
