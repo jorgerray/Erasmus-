@@ -1,4 +1,53 @@
 {
- "generado": "2026-12-17",
- "candidatas": []
+ "generado": "2026-12-18",
+ "candidatas": [
+  {
+   "nombre": "KLF Bordeaux – Newdeal Institut",
+   "web": "https://klf.fr/",
+   "dominio": "klf.fr",
+   "pais": "Francia",
+   "tipo": "instituto",
+   "oid": "",
+   "contacto": "",
+   "evidencia": "enlace desde https://www.lyon-bleu.fr/es/",
+   "confianza": "media",
+   "origen": "curso",
+   "detectado": "2026-12-18",
+   "estado_http": 200,
+   "title": "Learn French in France | 5 French Language Schools – KLF",
+   "coincide": false
+  },
+  {
+   "nombre": "Online Teacher Academy",
+   "web": "https://teachersroom.eu/",
+   "dominio": "teachersroom.eu",
+   "pais": "",
+   "tipo": "intermediaria",
+   "oid": "",
+   "contacto": "",
+   "evidencia": "enlace desde https://www.teacheracademy.eu/about-us",
+   "confianza": "media",
+   "origen": "socios",
+   "detectado": "2026-12-18",
+   "estado_http": 200,
+   "title": "Online Courses for Teachers, Free & Paid | Teachers’ Room",
+   "coincide": true
+  },
+  {
+   "nombre": "Europass Foundation",
+   "web": "https://europass.foundation/",
+   "dominio": "europass.foundation",
+   "pais": "",
+   "tipo": "",
+   "oid": "",
+   "contacto": "",
+   "evidencia": "enlace desde https://www.teacheracademy.eu/about-us",
+   "confianza": "media",
+   "origen": "socios",
+   "detectado": "2026-12-18",
+   "estado_http": 200,
+   "title": "Europass Foundation > Not for profit organization",
+   "coincide": true
+  }
+ ]
 }

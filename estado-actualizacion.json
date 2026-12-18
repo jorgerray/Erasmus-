@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-17T15:32:37.094Z",
+ "cuando": "2026-12-18T10:53:25.093Z",
  "enlaces": {
   "total": 92,
-  "ok": 78,
-  "bloqueados": 13,
+  "ok": 76,
+  "bloqueados": 15,
   "rotos": 0,
   "dudosos": 1
  },
@@ -13,13 +13,13 @@
    "detectados": 0,
    "añadidos": 0
   },
-  "erasmuslearn": {
-   "nombre": "ErasmusLearn",
+  "tti": {
+   "nombre": "Teacher Training Ireland",
    "detectados": 0,
    "añadidos": 0
   },
-  "tti": {
-   "nombre": "Teacher Training Ireland",
+  "erasmuslearn": {
+   "nombre": "ErasmusLearn",
    "detectados": 0,
    "añadidos": 0
   },
@@ -30,17 +30,7 @@
   },
   "pms": {
    "nombre": "PMS Erasmus Plus",
-   "detectados": 3,
-   "añadidos": 0
-  },
-  "euneos": {
-   "nombre": "Euneos",
-   "detectados": 99,
-   "añadidos": 0
-  },
-  "englishmatters": {
-   "nombre": "English Matters",
-   "detectados": 75,
+   "detectados": 2,
    "añadidos": 0
   },
   "etimalta": {
@@ -51,6 +41,16 @@
   "croatia": {
    "nombre": "Erasmus Courses Croatia",
    "detectados": 143,
+   "añadidos": 0
+  },
+  "englishmatters": {
+   "nombre": "English Matters",
+   "detectados": 75,
+   "añadidos": 0
+  },
+  "euneos": {
+   "nombre": "Euneos",
+   "detectados": 99,
    "añadidos": 0
   },
   "ntredu": {
@@ -91,7 +91,7 @@
   "fc-the-ibd-partnership-group": {
    "nombre": "The IBD Partnership Group",
    "detectados": 8,
-   "añadidos": 8
+   "añadidos": 0
   },
   "teachersrise": {
    "nombre": "Teachersrise",
@@ -106,12 +106,12 @@
   "fc-technology-ireland-ict-skillnet": {
    "nombre": "Technology Ireland ICT Skillnet",
    "detectados": 35,
-   "añadidos": 25
+   "añadidos": 10
   },
   "fc-training-centre": {
    "nombre": "Training Centre",
    "detectados": 44,
-   "añadidos": 25
+   "añadidos": 19
   },
   "buinho": {
    "nombre": "Buinho Education",
@@ -123,16 +123,16 @@
    "detectados": 112,
    "añadidos": 25
   },
-  "fc-visitedufinn": {
-   "nombre": "VisitEDUfinn",
-   "detectados": 36,
-   "añadidos": 25
-  },
   "fc-rome-business-school": {
    "nombre": "Rome Business School",
    "detectados": 36,
-   "añadidos": 12
+   "añadidos": 24
+  },
+  "fc-visitedufinn": {
+   "nombre": "VisitEDUfinn",
+   "detectados": 36,
+   "añadidos": 10
   }
  },
- "nuevos": 120
+ "nuevos": 88
 }

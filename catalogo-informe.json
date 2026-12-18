@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-17",
+ "fecha": "2026-12-18",
  "fuentes": [
   {
    "id": "erasmuslearn",
@@ -46,7 +46,7 @@
   {
    "id": "pms",
    "nombre": "PMS Erasmus Plus",
-   "hallados": 71,
+   "hallados": 68,
    "guardados": 1
   },
   {
@@ -125,34 +125,34 @@
    "id": "fc-visitedufinn",
    "nombre": "VisitEDUfinn",
    "hallados": 162,
-   "guardados": 33
+   "guardados": 25
   },
   {
    "id": "fc-training-europe",
    "nombre": "Training Europe",
    "hallados": 119,
-   "guardados": 51
+   "guardados": 34
   },
   {
    "id": "fc-technology-ireland-ict-skillnet",
    "nombre": "Technology Ireland ICT Skillnet",
    "hallados": 228,
-   "guardados": 53
+   "guardados": 52
   },
   {
    "id": "fc-training-centre",
    "nombre": "Training Centre",
    "hallados": 51,
-   "guardados": 1
+   "guardados": 0
   },
   {
    "id": "fc-rome-business-school",
    "nombre": "Rome Business School",
    "hallados": 1369,
-   "guardados": 91
+   "guardados": 74
   }
  ],
- "total": 265,
- "hallados": 3293,
+ "total": 221,
+ "hallados": 3290,
  "catalogo": 655
 }

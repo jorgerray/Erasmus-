@@ -1,38 +1,6 @@
 {
- "generado": "2026-12-17",
+ "generado": "2026-12-18",
  "lista": [
-  {
-   "dominio": "internships-italy.com",
-   "host": "internships-italy.com",
-   "url": "https://internships-italy.com/",
-   "texto": "Job Shadowing in Italy — Erasmus+ Teacher & Staff ...",
-   "evidencia": "búsqueda web «Erasmus+ teacher training courses \"job shadowing\" Italy»",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "avicenna.hu",
-   "host": "avicenna.hu",
-   "url": "https://avicenna.hu/",
-   "texto": "7 Inspiring Lessons from an Erasmus+ Job Shadowing in ...",
-   "evidencia": "búsqueda web «Erasmus+ teacher training courses \"job shadowing\" Italy»",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "europeforall.org",
-   "host": "europeforall.org",
-   "url": "https://europeforall.org/",
-   "texto": "Organisation job shadowing for teachers and staff",
-   "evidencia": "búsqueda web «Erasmus+ teacher training courses \"job shadowing\" Italy»",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "ghorizons.co.uk",
-   "host": "ghorizons.co.uk",
-   "url": "https://ghorizons.co.uk/",
-   "texto": "Erasmus+ courses or job shadowing? Teacher training 2027",
-   "evidencia": "búsqueda web «Erasmus+ teacher training courses \"job shadowing\" Italy»",
-   "detectado": "2026-12-17"
-  },
   {
    "dominio": "europuente.com",
    "host": "europuente.com",
@@ -592,6 +560,30 @@
    "texto": "Location Maps",
    "evidencia": "enlace desde https://www.ucc.ie/en/mechanical/",
    "detectado": "2026-12-17"
+  },
+  {
+   "dominio": "engageats.co.uk",
+   "host": "cityofglasgowcollege.engageats.co.uk",
+   "url": "https://www.cityofglasgowcollege.engageats.co.uk/V2/Login",
+   "texto": "Job Vacancies",
+   "evidencia": "enlace desde https://www.cityofglasgowcollege.ac.uk/",
+   "detectado": "2026-12-18"
+  },
+  {
+   "dominio": "snapchat.com",
+   "host": "snapchat.com",
+   "url": "https://www.snapchat.com/add/cofgcollege",
+   "texto": "",
+   "evidencia": "enlace desde https://www.cityofglasgowcollege.ac.uk/",
+   "detectado": "2026-12-18"
+  },
+  {
+   "dominio": "libanswers.com",
+   "host": "cityofglasgowcollege.libanswers.com",
+   "url": "https://cityofglasgowcollege.libanswers.com/signpostingstudentservices/search/",
+   "texto": "here",
+   "evidencia": "enlace desde https://www.cityofglasgowcollege.ac.uk/studying-city-glasgow-college/information-new-students",
+   "detectado": "2026-12-18"
   }
  ]
 }

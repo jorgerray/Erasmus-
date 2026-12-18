@@ -21,16 +21,6 @@
    "motivo": "Detectado por la API de WordPress de Learning Together"
   },
   {
-   "titulo": "Early Childhood Innovation in STEM",
-   "url": "https://www.learning-together.eu/courses-training/early-childhood-innovation-in-stem/",
-   "fuente": "Learning Together",
-   "idFuente": "learning",
-   "pais": "Portugal",
-   "detectado": "2026-12-15",
-   "estado": "pendiente",
-   "motivo": "Detectado por la API de WordPress de Learning Together"
-  },
-  {
    "titulo": "School Digital Detox and Social Media Hygiene",
    "url": "https://www.learning-together.eu/courses-training/school-digital-detox-and-social-media-hygiene/",
    "fuente": "Learning Together",
@@ -83,16 +73,6 @@
   {
    "titulo": "Enroll Job Shadowing",
    "url": "https://www.learning-together.eu/enroll-job-shadowing/",
-   "fuente": "Learning Together",
-   "idFuente": "learning",
-   "pais": "Portugal",
-   "detectado": "2026-12-15",
-   "estado": "pendiente",
-   "motivo": "Detectado por la API de WordPress de Learning Together"
-  },
-  {
-   "titulo": "Spanish Language for Beginners",
-   "url": "https://www.learning-together.eu/courses-training/spanish-language-for-beginners/",
    "fuente": "Learning Together",
    "idFuente": "learning",
    "pais": "Portugal",
@@ -171,26 +151,6 @@
    "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
   },
   {
-   "titulo": "Zagreb - English Course for Absolute Beginners",
-   "url": "https://erasmuscoursescroatia.com/registration/zagreb-english-course-for-absolute-beginners/",
-   "fuente": "Erasmus Courses Croatia",
-   "idFuente": "croatia",
-   "pais": "Croacia",
-   "detectado": "2026-12-15",
-   "estado": "pendiente",
-   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
-  },
-  {
-   "titulo": "DUBROVNIK - English Course for Absolute Beginners",
-   "url": "https://erasmuscoursescroatia.com/registration/dubrovnik-english-course-for-absolute-beginners/",
-   "fuente": "Erasmus Courses Croatia",
-   "idFuente": "croatia",
-   "pais": "Croacia",
-   "detectado": "2026-12-15",
-   "estado": "pendiente",
-   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
-  },
-  {
    "titulo": "Aruba - English Learning Course for All School Teachers and Staff",
    "url": "https://erasmuscoursescroatia.com/registration/aruba-english-learning-course-for-all-school-teachers-and-staff/",
    "fuente": "Erasmus Courses Croatia",
@@ -211,28 +171,8 @@
    "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
   },
   {
-   "titulo": "Split - English Learning Course for All School Teachers and Staff",
-   "url": "https://erasmuscoursescroatia.com/registration/split-english-learning-course-for-all-school-teachers-and-staff/",
-   "fuente": "Erasmus Courses Croatia",
-   "idFuente": "croatia",
-   "pais": "Croacia",
-   "detectado": "2026-12-15",
-   "estado": "pendiente",
-   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
-  },
-  {
    "titulo": "Split - Intensive English Language Course for All Educators and Staff (10 days)",
    "url": "https://erasmuscoursescroatia.com/registration/split-intensive-english-language-course-for-all-educators-and-staff-10-days/",
-   "fuente": "Erasmus Courses Croatia",
-   "idFuente": "croatia",
-   "pais": "Croacia",
-   "detectado": "2026-12-15",
-   "estado": "pendiente",
-   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
-  },
-  {
-   "titulo": "Zagreb - English Learning Course for All School Teachers and Staff",
-   "url": "https://erasmuscoursescroatia.com/registration/zagreb-english-learning-course-for-all-school-teachers-and-staff/",
    "fuente": "Erasmus Courses Croatia",
    "idFuente": "croatia",
    "pais": "Croacia",
@@ -273,16 +213,6 @@
   {
    "titulo": "AI in Education Experts | AI Teacher Training in Croatia | Erasmus Courses Croatia",
    "url": "https://erasmuscoursescroatia.com/ai-in-education-experts/",
-   "fuente": "Erasmus Courses Croatia",
-   "idFuente": "croatia",
-   "pais": "Croacia",
-   "detectado": "2026-12-15",
-   "estado": "pendiente",
-   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
-  },
-  {
-   "titulo": "Split - English Course for Absolute Beginners",
-   "url": "https://erasmuscoursescroatia.com/registration/split-english-course-for-absolute-beginners/",
    "fuente": "Erasmus Courses Croatia",
    "idFuente": "croatia",
    "pais": "Croacia",
@@ -403,16 +333,6 @@
   {
    "titulo": "Experience Erasmus+ Teacher Training Courses in Enchanting Split, Croatia!",
    "url": "https://erasmuscoursescroatia.com/2023/04/14/erasmus-teacher-training-courses-split/",
-   "fuente": "Erasmus Courses Croatia",
-   "idFuente": "croatia",
-   "pais": "Croacia",
-   "detectado": "2026-12-15",
-   "estado": "pendiente",
-   "motivo": "Detectado por la API de WordPress de Erasmus Courses Croatia"
-  },
-  {
-   "titulo": "New KA1 Courses 2023",
-   "url": "https://erasmuscoursescroatia.com/2023/02/08/new-ka1-courses-2023/",
    "fuente": "Erasmus Courses Croatia",
    "idFuente": "croatia",
    "pais": "Croacia",
