@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-18T10:53:25.093Z",
+ "cuando": "2026-12-18T15:49:01.755Z",
  "enlaces": {
   "total": 92,
-  "ok": 76,
-  "bloqueados": 15,
+  "ok": 78,
+  "bloqueados": 13,
   "rotos": 0,
   "dudosos": 1
  },
@@ -18,19 +18,14 @@
    "detectados": 0,
    "añadidos": 0
   },
-  "erasmuslearn": {
-   "nombre": "ErasmusLearn",
-   "detectados": 0,
-   "añadidos": 0
-  },
-  "cultivating": {
-   "nombre": "Cultivating Futures",
-   "detectados": 0,
-   "añadidos": 0
-  },
   "pms": {
    "nombre": "PMS Erasmus Plus",
    "detectados": 2,
+   "añadidos": 0
+  },
+  "erasmuslearn": {
+   "nombre": "ErasmusLearn",
+   "detectados": 0,
    "añadidos": 0
   },
   "etimalta": {
@@ -43,14 +38,14 @@
    "detectados": 143,
    "añadidos": 0
   },
-  "englishmatters": {
-   "nombre": "English Matters",
-   "detectados": 75,
-   "añadidos": 0
-  },
   "euneos": {
    "nombre": "Euneos",
    "detectados": 99,
+   "añadidos": 0
+  },
+  "englishmatters": {
+   "nombre": "English Matters",
+   "detectados": 75,
    "añadidos": 0
   },
   "ntredu": {
@@ -58,24 +53,19 @@
    "detectados": 1,
    "añadidos": 0
   },
-  "learninstitute": {
-   "nombre": "LEARN Institute",
-   "detectados": 0,
-   "añadidos": 0
-  },
   "ela": {
    "nombre": "ELA · Erasmus Training Courses",
    "detectados": 0,
    "añadidos": 0
   },
-  "itc": {
-   "nombre": "ITC International",
+  "learninstitute": {
+   "nombre": "LEARN Institute",
    "detectados": 0,
    "añadidos": 0
   },
-  "clic": {
-   "nombre": "CLIC International House",
-   "detectados": 0,
+  "teachersrise": {
+   "nombre": "Teachersrise",
+   "detectados": 6,
    "añadidos": 0
   },
   "futurelearning": {
@@ -83,19 +73,29 @@
    "detectados": 38,
    "añadidos": 0
   },
+  "clic": {
+   "nombre": "CLIC International House",
+   "detectados": 0,
+   "añadidos": 0
+  },
+  "cultivating": {
+   "nombre": "Cultivating Futures",
+   "detectados": 0,
+   "añadidos": 0
+  },
   "azureducation": {
    "nombre": "Azur Education",
    "detectados": 2,
    "añadidos": 0
   },
+  "itc": {
+   "nombre": "ITC International",
+   "detectados": 0,
+   "añadidos": 0
+  },
   "fc-the-ibd-partnership-group": {
    "nombre": "The IBD Partnership Group",
    "detectados": 8,
-   "añadidos": 0
-  },
-  "teachersrise": {
-   "nombre": "Teachersrise",
-   "detectados": 6,
    "añadidos": 0
   },
   "frenchnormandy": {
@@ -106,12 +106,12 @@
   "fc-technology-ireland-ict-skillnet": {
    "nombre": "Technology Ireland ICT Skillnet",
    "detectados": 35,
-   "añadidos": 10
+   "añadidos": 0
   },
   "fc-training-centre": {
    "nombre": "Training Centre",
    "detectados": 44,
-   "añadidos": 19
+   "añadidos": 0
   },
   "buinho": {
    "nombre": "Buinho Education",
@@ -123,16 +123,16 @@
    "detectados": 112,
    "añadidos": 25
   },
-  "fc-rome-business-school": {
-   "nombre": "Rome Business School",
-   "detectados": 36,
-   "añadidos": 24
-  },
   "fc-visitedufinn": {
    "nombre": "VisitEDUfinn",
    "detectados": 36,
-   "añadidos": 10
+   "añadidos": 0
+  },
+  "fc-rome-business-school": {
+   "nombre": "Rome Business School",
+   "detectados": 36,
+   "añadidos": 0
   }
  },
- "nuevos": 88
+ "nuevos": 25
 }

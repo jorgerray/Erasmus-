@@ -111,6 +111,25 @@
    "confianza": "alta",
    "detectado": "2026-12-18",
    "origen": "llm"
+  },
+  {
+   "dominio": "teachersroom.eu",
+   "base": "https://teachersroom.eu/",
+   "web": "https://teachersroom.eu/",
+   "nombre": "Teachers’ Room",
+   "pais": "",
+   "tipo": "organizadora",
+   "api": true,
+   "eps": [
+    "pages",
+    "product"
+   ],
+   "html": "",
+   "estado_http": 200,
+   "title": "Online Courses for Teachers, Free & Paid | Teachers’ Room",
+   "evidencia": "enlace desde https://www.teacheracademy.eu/ · «Online Courses for Teachers»",
+   "confianza": "media",
+   "detectado": "2026-12-18"
   }
  ]
 }

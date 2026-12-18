@@ -58,14 +58,6 @@
    "detectado": "2026-12-17"
   },
   {
-   "dominio": "lightcastcc.com",
-   "host": "nottinghamcollege.lightcastcc.com",
-   "url": "https://nottinghamcollege.lightcastcc.com/",
-   "texto": "Career Coach app",
-   "evidencia": "enlace desde https://www.nottinghamcollege.ac.uk/course-areas/teacher-training",
-   "detectado": "2026-12-17"
-  },
-  {
    "dominio": "educationpartnershipne.ac.uk",
    "host": "jobs.educationpartnershipne.ac.uk",
    "url": "https://jobs.educationpartnershipne.ac.uk/",
