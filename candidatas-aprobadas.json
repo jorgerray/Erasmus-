@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16",
+ "generado": "2026-12-18",
  "lista": [
   {
    "nombre": "The Student Mobility Group",
@@ -13,6 +13,19 @@
    "oid": "",
    "contacto": "",
    "aprobado": "2026-12-16"
+  },
+  {
+   "nombre": "KLF Bordeaux – Newdeal Institut",
+   "web": "https://klf.fr/",
+   "dominio": "klf.fr",
+   "pais": "Francia",
+   "tipo": "instituto",
+   "evidencia": "enlace desde https://www.lyon-bleu.fr/es/",
+   "confianza": "media",
+   "estado_http": 200,
+   "oid": "",
+   "contacto": "",
+   "aprobado": "2026-12-18"
   }
  ]
 }
