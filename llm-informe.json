@@ -1,8 +1,8 @@
 {
  "fecha": "2026-12-18",
  "modelo": "gemini-3.5-flash-lite",
- "revisadas": 4,
- "promovidas": 3,
+ "revisadas": 1,
+ "promovidas": 0,
  "vistas": {
   "visitedufinn.com": {
    "fecha": "2026-12-16",
@@ -237,6 +237,12 @@
    "pais": "Reino Unido",
    "confianza": "alta",
    "motivo": "Agencia de movilidad Erasmus+ para estudiantes y personal."
+  },
+  "lightcastcc.com": {
+   "fecha": "2026-12-18",
+   "util": false,
+   "motivo": "título vacío o dominio aparcado",
+   "intentos": 1
   }
  }
 }

@@ -1,330 +1,353 @@
 {
  "fecha": "2026-12-18",
- "entidades": 141,
+ "entidades": 145,
  "revisadas": 40,
- "paginas": 137,
+ "paginas": 127,
  "nuevas": 0,
- "pendientes": 3,
- "siguiente": 67,
+ "pendientes": 0,
+ "siguiente": 107,
  "detalle": [
   {
-   "entidad": "ShipCon Limassol Ltd",
-   "url": "https://shipcon.eu.com/erasmus-job-shadowing/",
+   "entidad": "gibb Berufsfachschule Bern",
+   "url": "https://www.gibb.ch/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "BBB Berufsfachschule Baden",
+   "url": "https://www.bbbaden.ch/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "BBW Berufsbildungsschule Winterthur",
+   "url": "https://www.bbw.ch/",
+   "estado": "ok",
+   "paginas": 1,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "CPNV · Centre professionnel du Nord vaudois",
+   "url": "https://www.cpnv.ch/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "SUPSI · Scuola universitaria professionale della Svizzera italiana",
+   "url": "https://www.supsi.ch/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "ZHAW · Zürcher Hochschule für Angewandte Wissenschaften",
+   "url": "https://www.zhaw.ch/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "BFH · Berner Fachhochschule",
+   "url": "https://www.bfh.ch/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "HES-SO · Haute école spécialisée de Suisse occidentale",
+   "url": "https://www.hes-so.ch/",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "AKMI Mobilities (AKMI International)",
-   "url": "https://mobilities.akmi-international.com/staff/job-shadowing/",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Jantar · International House Split",
-   "url": "https://www.erasmus-croatia.com/job-shadowing",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "The Student Mobility S.L. (Piktalent)",
-   "url": "https://piktalent.com/countries/spain/job-shadowing-internships",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Dublin College of Advanced Studies (DCAS)",
-   "url": "https://www.dcas.ie/erasmus",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Learning Together",
-   "url": "https://www.learning-together.eu/job-shadowing/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Summa College · Summa Techniek",
-   "url": "https://summa-onderwijs.nl/en/international-collaboration/",
+   "entidad": "FHNW · Fachhochschule Nordwestschweiz",
+   "url": "https://www.fhnw.ch/",
    "estado": "ok",
    "paginas": 3,
    "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "ITS Tullio Buzzi",
-   "url": "https://sites.google.com/tulliobuzzi.edu.it/erasmusplus-itsbuzzi/news",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Šolski center Kranj",
-   "url": "https://www.sckr.si/mic/projekti/41-erasmus-plus/345-incoming-mobility-at-school-centre-kranj-erasmus-vet",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "EPATV · Escola Profissional Amar Terra Verde",
-   "url": "https://epatv.pt/",
+   "entidad": "HSLU · Hochschule Luzern",
+   "url": "https://www.hslu.ch/",
    "estado": "ok",
    "paginas": 2,
    "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "Omnia · Joint Authority of Education in Espoo Region",
-   "url": "https://www.omnia.fi/en/about-omnia/development-and-cooperation/internationality-at-omnia/",
+   "entidad": "OST · Ostschweizer Fachhochschule",
+   "url": "https://www.ost.ch/",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Emil-Possehl-Schule Lübeck",
-   "url": "https://www.epshl.de/",
+   "entidad": "ETH Zürich",
+   "url": "https://ethz.ch/",
    "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "IIS Vergani-Navarra",
-   "url": "https://www.verganinavarra.edu.it/pagine/en-erasmus",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "CENFIM · Centro de Formação Profissional da Indústria Metalúrgica e Metalomecânica",
-   "url": "https://cenfim.pt/",
-   "estado": "ok",
-   "paginas": 3,
+   "paginas": 1,
    "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "DCTerra (Drenthe College)",
-   "url": "https://www.dcterra.nl/",
+   "entidad": "EPFL",
+   "url": "https://www.epfl.ch/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "University of Bern",
+   "url": "https://www.unibe.ch/",
    "estado": "ok",
    "paginas": 2,
    "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "Cork College of FET · Tramore Road Campus",
-   "url": "https://tramoreroadcampus.ie/erasmus-at-tramore-road-campus/",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "MONAD Institute · Education, Research & Culture Institute",
-   "url": "https://www.monadinstitute.com.tr/courses/apply-ai-robotics-automation-for-trainers/",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Miguel Altuna Lanbide Heziketa",
-   "url": "https://maltuna.eus/en/toward-the-learning-factory-eqf5-eqf6-course-based-on-lcamp-project-cove-in-advanced-manufacturing/",
-   "estado": "http",
-   "codigo": 503,
-   "enlaces": 0
-  },
-  {
-   "entidad": "West London College",
-   "url": "https://www.westlondoncollege.ac.uk/",
-   "estado": "error",
-   "codigo": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "City of Glasgow College",
-   "url": "https://www.cityofglasgowcollege.ac.uk/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Edinburgh College",
-   "url": "https://www.edinburghcollege.ac.uk/",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "The Sheffield College",
-   "url": "https://www.sheffcol.ac.uk/",
+   "entidad": "University of Basel",
+   "url": "https://www.unibas.ch/",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Blackpool and The Fylde College",
-   "url": "https://www.blackpool.ac.uk/",
+   "entidad": "University of Geneva (UNIGE)",
+   "url": "https://www.unige.ch/",
+   "estado": "ok",
+   "paginas": 1,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "University of Lausanne (UNIL)",
+   "url": "https://www.unil.ch/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "University of Fribourg",
+   "url": "https://www.unifr.ch/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "University of St.Gallen (HSG)",
+   "url": "https://www.unisg.ch/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "University of Zurich (UZH)",
+   "url": "https://www.uzh.ch/",
+   "estado": "ok",
+   "paginas": 1,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Università della Svizzera italiana (USI)",
+   "url": "https://www.usi.ch/",
    "estado": "http",
    "codigo": 403,
    "enlaces": 0
   },
   {
-   "entidad": "Forth Valley College",
-   "url": "https://www.forthvalley.ac.uk/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Cardiff and Vale College",
-   "url": "https://www.cavc.ac.uk/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Belfast Metropolitan College",
-   "url": "https://www.belfastmet.ac.uk/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Leicester College",
-   "url": "https://www.leicestercollege.ac.uk/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Nottingham College",
-   "url": "https://www.nottinghamcollege.ac.uk/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Sunderland College",
-   "url": "https://www.sunderlandcollege.ac.uk/",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Middlesbrough College",
-   "url": "https://www.mbro.ac.uk/",
-   "estado": "ok",
-   "paginas": 2,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "North East Scotland College",
-   "url": "https://www.nescol.ac.uk/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Weston College",
-   "url": "https://www.weston.ac.uk/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Warwickshire College Group",
-   "url": "https://www.warwickshire.ac.uk/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Barnsley College",
-   "url": "https://www.barnsley.ac.uk/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "NCG (Newcastle College Group)",
-   "url": "https://www.ncg.ac.uk/",
+   "entidad": "The Student Mobility Group",
+   "url": "https://thestudentmobility.com/",
    "estado": "error",
    "codigo": 0,
    "enlaces": 0
   },
   {
-   "entidad": "NILE · Norwich Institute for Language Education",
-   "url": "https://www.nile-elt.com/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Pilgrims Teacher Training",
-   "url": "https://www.pilgrims.co.uk/",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "International House London",
-   "url": "https://www.ihlondon.com/",
+   "entidad": "KLF Bordeaux – Newdeal Institut",
+   "url": "https://klf.fr/",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Hilderstone College",
-   "url": "https://www.hilderstone.ac.uk/",
+   "entidad": "ErasmusLearn",
+   "url": "https://erasmuslearn.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Buinho Education",
+   "url": "https://buinho.education/",
    "estado": "ok",
    "paginas": 1,
+   "sitemap": 0,
+   "enlaces": 1
+  },
+  {
+   "entidad": "Euneos",
+   "url": "https://www.euneoscourses.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 1
+  },
+  {
+   "entidad": "Cultivating Futures",
+   "url": "https://cultivatingfutures.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 1
+  },
+  {
+   "entidad": "Project Land",
+   "url": "https://projectland.eu/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Erasmus Courses Croatia",
+   "url": "https://erasmuscoursescroatia.com/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Teacher Training Ireland",
+   "url": "https://teachertraining.ie/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Europass Teacher Academy",
+   "url": "https://www.teacheracademy.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 1
+  },
+  {
+   "entidad": "PMS Erasmus Plus",
+   "url": "https://www.pmserasmusplus.com/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "New Teaching Resources (NTR)",
+   "url": "https://ntredu.com/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "ETI Malta",
+   "url": "https://etimalta.com/",
+   "estado": "http",
+   "codigo": 520,
+   "enlaces": 0
+  },
+  {
+   "entidad": "English Matters",
+   "url": "https://www.englishmatters.org/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "ITC International",
+   "url": "https://www.itc-international.eu/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "ELA · Erasmus Training Courses",
+   "url": "https://www.erasmustrainingcourses.com/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "LEARN Institute",
+   "url": "https://www.learninstitute.net/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 1,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Teachersrise",
+   "url": "https://teachersrise.eu/",
+   "estado": "ok",
+   "paginas": 3,
    "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "EHB · Escuela Superior Federal de Formación Profesional",
-   "url": "https://www.ehb.swiss/",
+   "entidad": "Future Learning",
+   "url": "https://futurelearning.ie/",
    "estado": "ok",
-   "paginas": 4,
-   "sitemap": 1,
+   "paginas": 3,
+   "sitemap": 0,
    "enlaces": 0
   }
  ],
- "sitemap": 43,
- "brutos": [],
- "dudosas": 3
+ "sitemap": 31,
+ "brutos": [
+  {
+   "dominio": "buinho.academy",
+   "url": "https://buinho.academy/courses/makerspaces-in-school-education/",
+   "texto": "",
+   "puntos": 3
+  },
+  {
+   "dominio": "visiteduestonia.com",
+   "url": "https://visiteduestonia.com/teacher-job-shadowing/",
+   "texto": "Teacher Job Shadowing",
+   "puntos": 4
+  },
+  {
+   "dominio": "schooleducationgateway.eu",
+   "url": "https://www.schooleducationgateway.eu/en/pub/teacher_academy/catalogue/detail.cfm?id=160114",
+   "texto": "https://www.schooleducationgateway.eu/en/pub/teacher_academy/catalogue/detail.cfm?id=160114",
+   "puntos": 1
+  },
+  {
+   "dominio": "teachersroom.eu",
+   "url": "https://teachersroom.eu/",
+   "texto": "Online Courses for Teachers",
+   "puntos": 2
+  }
+ ],
+ "dudosas": 1
 }

@@ -58,14 +58,6 @@
    "detectado": "2026-12-17"
   },
   {
-   "dominio": "lightcastcc.com",
-   "host": "nottinghamcollege.lightcastcc.com",
-   "url": "https://nottinghamcollege.lightcastcc.com/",
-   "texto": "Career Coach app",
-   "evidencia": "enlace desde https://www.nottinghamcollege.ac.uk/course-areas/teacher-training",
-   "detectado": "2026-12-17"
-  },
-  {
    "dominio": "educationpartnershipne.ac.uk",
    "host": "jobs.educationpartnershipne.ac.uk",
    "url": "https://jobs.educationpartnershipne.ac.uk/",
@@ -583,6 +575,14 @@
    "url": "https://cityofglasgowcollege.libanswers.com/signpostingstudentservices/search/",
    "texto": "here",
    "evidencia": "enlace desde https://www.cityofglasgowcollege.ac.uk/studying-city-glasgow-college/information-new-students",
+   "detectado": "2026-12-18"
+  },
+  {
+   "dominio": "teachersroom.eu",
+   "host": "teachersroom.eu",
+   "url": "https://teachersroom.eu/",
+   "texto": "Online courses",
+   "evidencia": "enlace desde https://www.teacheracademy.eu/",
    "detectado": "2026-12-18"
   }
  ]
