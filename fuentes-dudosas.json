@@ -34,38 +34,6 @@
    "detectado": "2026-12-17"
   },
   {
-   "dominio": "accessable.co.uk",
-   "host": "accessable.co.uk",
-   "url": "https://www.accessable.co.uk/belfast-metropolitan-college",
-   "texto": "",
-   "evidencia": "enlace desde https://www.belfastmet.ac.uk/",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "britishcouncil.org",
-   "host": "englishonline.britishcouncil.org",
-   "url": "https://englishonline.britishcouncil.org/ielts-coach/?country=ti&amp;_gl=1*12xl41j*_gcl_au*MTA0MTM2NjQ0MS4xNzE4MTgwMzE0*_ga*NTAzMjE1NDYzLjE3MTgxODAzMTQ.*_ga_X5M3D7HLQQ*MTcyNDA1NjEyNC44LjEuMTcyNDA1NjE0Ni4zOC4wLjA.*_ga_B26B1ZHS11*MTcyNDA1NjEyNS4zLjEuMTcyNDA1NjE0Ni4zOS4wLjA.&amp;_ijcid=1724056147587|3.1418786809.1718703012284.422026f3",
-   "texto": "IELTS Practice course",
-   "evidencia": "enlace desde https://leicestercollege.ac.uk/professional-training/ielts",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "ons.gov.uk",
-   "host": "ons.gov.uk",
-   "url": "https://www.ons.gov.uk/surveys/informationforbusinesses/businesssurveys/annualsurveyofhoursandearningsashe",
-   "texto": "Annual Survey of Hours and Earnings (ASHE)",
-   "evidencia": "enlace desde https://www.nottinghamcollege.ac.uk/course-areas/teacher-training",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "lightcastcc.com",
-   "host": "nottinghamcollege.lightcastcc.com",
-   "url": "https://nottinghamcollege.lightcastcc.com/",
-   "texto": "Career Coach app",
-   "evidencia": "enlace desde https://www.nottinghamcollege.ac.uk/course-areas/teacher-training",
-   "detectado": "2026-12-17"
-  },
-  {
    "dominio": "educationpartnershipne.ac.uk",
    "host": "jobs.educationpartnershipne.ac.uk",
    "url": "https://jobs.educationpartnershipne.ac.uk/",
