@@ -38,11 +38,6 @@
    "detectados": 0,
    "añadidos": 0
   },
-  "englishmatters": {
-   "nombre": "English Matters",
-   "detectados": 75,
-   "añadidos": 0
-  },
   "croatia": {
    "nombre": "Erasmus Courses Croatia",
    "detectados": 143,
@@ -88,9 +83,9 @@
    "detectados": 0,
    "añadidos": 0
   },
-  "fc-the-ibd-partnership-group": {
-   "nombre": "The IBD Partnership Group",
-   "detectados": 8,
+  "teachersrise": {
+   "nombre": "Teachersrise",
+   "detectados": 6,
    "añadidos": 0
   },
   "azureducation": {
