@@ -329,6 +329,70 @@
    "pais": "Reino Unido",
    "confianza": "alta",
    "motivo": "Centro de formación profesional que puede acoger movilidad."
+  },
+  "flippingbook.com": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "tipo": "no",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Es un manual en una plataforma de documentos digital."
+  },
+  "ucw.ac.uk": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "universidad",
+   "pais": "Reino Unido",
+   "confianza": "media",
+   "motivo": "Centro de educación superior que puede ofrecer cursos de formación."
+  },
+  "independenttrainingservices.co.uk": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "organizadora",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Ofrece formación profesional y programas de aprendizaje."
+  },
+  "barnsleysixthformcollege.co.uk": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "confianza": "media",
+   "motivo": "Colegio que puede acoger movilidades de profesorado FP."
+  },
+  "junipereducation.org": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "tipo": "no",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Empresa proveedora de diseño web para colegios, sin cursos Erasmus."
+  },
+  "hilderstonecollege.com": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "organizadora",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Escuela de inglés que ofrece cursos de formación para profesorado."
+  },
+  "hefp.swiss": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "confianza": "alta",
+   "motivo": "Universidad federal especializada en formación profesional y docente."
+  },
+  "suffp.swiss": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "confianza": "alta",
+   "motivo": "Institución universitaria de formación profesional y capacitación de profesores."
   }
  }
 }

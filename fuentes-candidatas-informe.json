@@ -1,338 +1,327 @@
 {
  "fecha": "2026-12-19",
- "entidades": 145,
+ "entidades": 146,
  "revisadas": 40,
- "paginas": 147,
+ "paginas": 128,
  "nuevas": 0,
- "pendientes": 0,
- "siguiente": 2,
+ "pendientes": 4,
+ "siguiente": 42,
  "detalle": [
   {
-   "entidad": "Azur Education",
-   "url": "https://azureducation.com/",
+   "entidad": "Limerick and Clare ETB · College of FET",
+   "url": "https://www.lcetb.ie/",
    "estado": "ok",
-   "paginas": 2,
+   "paginas": 3,
    "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "French in Normandy · IH",
-   "url": "https://www.frenchinnormandy.com/",
+   "entidad": "TU Dublin · School of Mechanical Engineering",
+   "url": "https://www.tudublin.ie/",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Educademy Prague",
-   "url": "http://educademyprague.com/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Edufuture",
-   "url": "https://www.edufuture.eu/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Eduborealis",
-   "url": "https://eduborealis.com/",
-   "estado": "error",
-   "codigo": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Interact",
-   "url": "https://www.interact.gr/",
+   "entidad": "Cork ETB · Cork College of FET",
+   "url": "https://www.corketb.ie/",
    "estado": "ok",
    "paginas": 4,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Smart Teachers Play More",
-   "url": "https://smartteachersplaymore.com/",
+   "entidad": "City of Dublin ETB · Ballyfermot y Finglas",
+   "url": "https://www.cdetb.ie/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "University of Limerick · Faculty of Science and Engineering",
+   "url": "https://www.ul.ie/scieng",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "University College Cork · Mechanical Engineering",
+   "url": "https://www.ucc.ie/en/mechanical/",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Sistema Educativo Finlandés",
-   "url": "https://www.sistemaeducativofinlandes.com/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Atlas Language School",
-   "url": "https://atlaslanguageschool.com/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "CES Schools",
-   "url": "https://www.ces-schools.com/",
-   "estado": "http",
-   "codigo": 520,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Alpha School of English",
-   "url": "https://alphaschoolmalta.com/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Cavilam",
-   "url": "https://www.cavilam.com/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Lyon Bleu International",
-   "url": "https://www.lyon-bleu.fr/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Study Travel",
-   "url": "https://www.studytravel.es/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Intercultural Iceland (ICI)",
-   "url": "https://www.ici.is/",
+   "entidad": "Dublin City University · School of Mechanical & Manufacturing Engineering",
+   "url": "https://www.dcu.ie/engineeringandcomputing",
    "estado": "ok",
    "paginas": 3,
    "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "Platform 21",
-   "url": "https://erasmus.courses/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Erasmus Courses Ireland",
-   "url": "https://erasmuscoursesireland.eu/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "European Schoolnet",
-   "url": "http://www.eun.org/",
+   "entidad": "University of Galway · School of Engineering",
+   "url": "https://www.universityofgalway.ie/engineering/",
    "estado": "ok",
    "paginas": 3,
    "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "ITL Institute",
-   "url": "http://itl-institute.com/",
+   "entidad": "Work Experience Agency Ltd",
+   "url": "https://www.workexperienceagency.com/",
    "estado": "ok",
    "paginas": 3,
    "sitemap": 1,
    "enlaces": 0
   },
   {
-   "entidad": "Academia Aprende Erasmus",
-   "url": "https://www.aprendeoposiciones.com/",
+   "entidad": "Edu Stay Navigator Ireland Ltd",
+   "url": "https://edustaynavigator.ie/",
    "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "TeacherCourses.eu",
-   "url": "https://teachercourses.eu",
-   "estado": "ok",
-   "paginas": 5,
+   "paginas": 4,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "CLIC International House",
-   "url": "https://clic.es",
+   "entidad": "Vivirse",
+   "url": "https://vivirse.com/",
    "estado": "error",
    "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Proyecto Ibérico",
+   "url": "https://proyectoiberico.pl/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Tempo Libero",
+   "url": "https://www.cooptempolibero.it/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Quamasy",
+   "url": "https://quamasy.com/",
+   "estado": "ok",
+   "paginas": 1,
+   "sitemap": 0,
    "enlaces": 0
   },
   {
    "entidad": "IDEC Training Centre",
-   "url": "https://idec.gr/",
+   "url": "https://www.idec.gr/",
    "estado": "ok",
    "paginas": 3,
    "sitemap": 1,
    "enlaces": 0
   },
   {
-   "entidad": "The IBD Partnership Group",
-   "url": "https://ibdpartnership.co.uk/",
+   "entidad": "Erasmus Nostrum",
+   "url": "https://www.erasmusnostrum.com/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Vitalis GmbH · Gut Wehlitz",
+   "url": "https://www.gut-wehlitz.de/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Mundus Group",
+   "url": "https://mundusgroup.com/",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "VisitEDUfinn",
-   "url": "https://visitedufinn.com/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 1
+   "entidad": "Emporio Idiomas",
+   "url": "https://www.emporio-idiomas.com/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
   },
   {
-   "entidad": "Spain Internship",
-   "url": "https://spain-internship.com/",
+   "entidad": "Mobility Friends",
+   "url": "https://mobilityfriends.org/job-shadowing/",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Training Europe",
-   "url": "https://trainingeurope.eu/",
+   "entidad": "Promimpresa Società Benefit",
+   "url": "https://www.promimpresa.eu/job-shadowing-erasmus-mobility/",
    "estado": "ok",
    "paginas": 4,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Understanding Academy",
-   "url": "https://understanding-academy.eu/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Technology Ireland ICT Skillnet",
-   "url": "https://ictskillnet.ie/",
+   "entidad": "Infol Education S.r.l.s.",
+   "url": "https://infoleducation.com/erasmus-job-shadowing/",
    "estado": "ok",
    "paginas": 4,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "University of Galway",
-   "url": "https://nuigalway.ie/",
+   "entidad": "Smallcodes",
+   "url": "https://smallcodes.com/index.php/en/job-shadowing-florence/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Lexema Ltd",
+   "url": "https://www.lexema.net/job-shadowing",
    "estado": "ok",
-   "paginas": 1,
+   "paginas": 3,
    "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "Training Centre",
-   "url": "https://trainingcentre.gr/",
+   "entidad": "EDU Project Ltd",
+   "url": "https://www.projectedu.eu/our-courses/job-shadowing-in-malta",
    "estado": "ok",
    "paginas": 3,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Mundus",
-   "url": "https://asociacionmundus.com/",
-   "estado": "ok",
-   "paginas": 1,
    "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "Academia",
-   "url": "https://academia.si/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Rome Business School",
-   "url": "https://romebusinessschool.com/",
+   "entidad": "ShipCon Limassol Ltd",
+   "url": "https://shipcon.eu.com/erasmus-job-shadowing/",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "European Cultural Academy",
-   "url": "https://europeanculturalacademy.com/",
+   "entidad": "AKMI Mobilities (AKMI International)",
+   "url": "https://mobilities.akmi-international.com/staff/job-shadowing/",
    "estado": "ok",
    "paginas": 4,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Internships Italy",
-   "url": "https://internships-italy.com/",
+   "entidad": "Jantar · International House Split",
+   "url": "https://www.erasmus-croatia.com/job-shadowing",
    "estado": "ok",
    "paginas": 3,
-   "sitemap": 1,
+   "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Europe For All",
-   "url": "https://europeforall.org/",
+   "entidad": "The Student Mobility S.L. (Piktalent)",
+   "url": "https://piktalent.com/countries/spain/job-shadowing-internships",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Dublin College of Advanced Studies (DCAS)",
+   "url": "https://www.dcas.ie/erasmus",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Learning Together",
+   "url": "https://www.learning-together.eu/job-shadowing/",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Global Horizons",
-   "url": "https://ghorizons.co.uk/",
+   "entidad": "Summa College · Summa Techniek",
+   "url": "https://summa-onderwijs.nl/en/international-collaboration/",
    "estado": "ok",
    "paginas": 3,
    "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "Twin English Centre Dublin (Twin Group)",
-   "url": "https://www.twinenglishcentres.com/courses/teacher-development",
+   "entidad": "ITS Tullio Buzzi",
+   "url": "https://sites.google.com/tulliobuzzi.edu.it/erasmusplus-itsbuzzi/news",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Šolski center Kranj",
+   "url": "https://www.sckr.si/mic/projekti/41-erasmus-plus/345-incoming-mobility-at-school-centre-kranj-erasmus-vet",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "EPATV · Escola Profissional Amar Terra Verde",
+   "url": "https://epatv.pt/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Omnia · Joint Authority of Education in Espoo Region",
+   "url": "https://www.omnia.fi/en/about-omnia/development-and-cooperation/internationality-at-omnia/",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "MCAST · Institute of Engineering and Transport",
-   "url": "https://www.mcast.edu.mt/",
+   "entidad": "Emil-Possehl-Schule Lübeck",
+   "url": "https://www.epshl.de/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "IIS Vergani-Navarra",
+   "url": "https://www.verganinavarra.edu.it/pagine/en-erasmus",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "CENFIM · Centro de Formação Profissional da Indústria Metalúrgica e Metalomecânica",
+   "url": "https://cenfim.pt/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "DCTerra (Drenthe College)",
+   "url": "https://www.dcterra.nl/",
+   "estado": "ok",
+   "paginas": 2,
+   "sitemap": 0,
    "enlaces": 0
   }
  ],
- "sitemap": 55,
- "brutos": [
-  {
-   "dominio": "visiteduestonia.com",
-   "url": "https://visiteduestonia.com/erasmus-job-shadowing/",
-   "texto": "INTERESTED IN JOB SHADOWING IN ESTONIA?",
-   "puntos": 4
-  }
- ],
+ "sitemap": 40,
+ "brutos": [],
  "dudosas": 0
 }

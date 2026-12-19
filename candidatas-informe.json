@@ -2,7 +2,7 @@
  "fecha": "2026-12-19",
  "cursos": 36,
  "socios": 8,
- "nuevas": 2,
+ "nuevas": 0,
  "fuentes": [
   {
    "url": "https://www.twinenglishcentres.com/courses/teacher-development",
@@ -310,7 +310,7 @@
    "tipo": "socios",
    "estado": "ok",
    "codigo": 200,
-   "halladas": 2
+   "halladas": 0
   }
  ]
 }
