@@ -1,4 +1,21 @@
 {
  "generado": "2026-12-19",
- "candidatas": []
+ "candidatas": [
+  {
+   "nombre": "Online Teacher Academy",
+   "web": "https://teachersroom.eu/",
+   "dominio": "teachersroom.eu",
+   "pais": "",
+   "tipo": "intermediaria",
+   "oid": "",
+   "contacto": "",
+   "evidencia": "enlace desde https://www.teacheracademy.eu/about-us",
+   "confianza": "media",
+   "origen": "socios",
+   "detectado": "2026-12-19",
+   "estado_http": 200,
+   "title": "Online Courses for Teachers, Free & Paid | Teachers’ Room",
+   "coincide": true
+  }
+ ]
 }

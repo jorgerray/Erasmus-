@@ -1,351 +1,338 @@
 {
  "fecha": "2026-12-19",
- "entidades": 146,
+ "entidades": 152,
  "revisadas": 40,
- "paginas": 109,
+ "paginas": 134,
  "nuevas": 0,
- "pendientes": 4,
- "siguiente": 42,
+ "pendientes": 1,
+ "siguiente": 82,
  "detalle": [
   {
-   "entidad": "Limerick and Clare ETB · College of FET",
-   "url": "https://www.lcetb.ie/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "TU Dublin · School of Mechanical Engineering",
-   "url": "https://www.tudublin.ie/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Cork ETB · Cork College of FET",
-   "url": "https://www.corketb.ie/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "City of Dublin ETB · Ballyfermot y Finglas",
-   "url": "https://www.cdetb.ie/",
-   "estado": "error",
-   "codigo": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "University of Limerick · Faculty of Science and Engineering",
-   "url": "https://www.ul.ie/scieng",
+   "entidad": "Cork College of FET · Tramore Road Campus",
+   "url": "https://tramoreroadcampus.ie/erasmus-at-tramore-road-campus/",
    "estado": "ok",
    "paginas": 4,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "University College Cork · Mechanical Engineering",
-   "url": "https://www.ucc.ie/en/mechanical/",
+   "entidad": "MONAD Institute · Education, Research & Culture Institute",
+   "url": "https://www.monadinstitute.com.tr/courses/apply-ai-robotics-automation-for-trainers/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Miguel Altuna Lanbide Heziketa",
+   "url": "https://maltuna.eus/en/toward-the-learning-factory-eqf5-eqf6-course-based-on-lcamp-project-cove-in-advanced-manufacturing/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "West London College",
+   "url": "https://www.westlondoncollege.ac.uk/",
+   "estado": "ok",
+   "paginas": 1,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "City of Glasgow College",
+   "url": "https://www.cityofglasgowcollege.ac.uk/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Edinburgh College",
+   "url": "https://www.edinburghcollege.ac.uk/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "The Sheffield College",
+   "url": "https://www.sheffcol.ac.uk/",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Dublin City University · School of Mechanical & Manufacturing Engineering",
-   "url": "https://www.dcu.ie/engineeringandcomputing",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "University of Galway · School of Engineering",
-   "url": "https://www.universityofgalway.ie/engineering/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Work Experience Agency Ltd",
-   "url": "https://www.workexperienceagency.com/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 1,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Edu Stay Navigator Ireland Ltd",
-   "url": "https://edustaynavigator.ie/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Vivirse",
-   "url": "https://vivirse.com/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Proyecto Ibérico",
-   "url": "https://proyectoiberico.pl/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Tempo Libero",
-   "url": "https://www.cooptempolibero.it/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Quamasy",
-   "url": "https://quamasy.com/",
+   "entidad": "Blackpool and The Fylde College",
+   "url": "https://www.blackpool.ac.uk/",
    "estado": "http",
    "codigo": 403,
    "enlaces": 0
   },
   {
-   "entidad": "Proyecto Ibérico",
-   "url": "https://proyectoiberico.pl/",
+   "entidad": "Forth Valley College",
+   "url": "https://www.forthvalley.ac.uk/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Cardiff and Vale College",
+   "url": "https://www.cavc.ac.uk/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Belfast Metropolitan College",
+   "url": "https://www.belfastmet.ac.uk/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Leicester College",
+   "url": "https://www.leicestercollege.ac.uk/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Nottingham College",
+   "url": "https://www.nottinghamcollege.ac.uk/",
    "estado": "ok",
    "paginas": 3,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Tempo Libero",
-   "url": "https://www.cooptempolibero.it/",
-   "estado": "error",
-   "codigo": 0,
+   "entidad": "Sunderland College",
+   "url": "https://www.sunderlandcollege.ac.uk/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "Quamasy",
-   "url": "https://quamasy.com/",
+   "entidad": "Middlesbrough College",
+   "url": "https://www.mbro.ac.uk/",
+   "estado": "http",
+   "codigo": 403,
+   "enlaces": 0
+  },
+  {
+   "entidad": "North East Scotland College",
+   "url": "https://www.nescol.ac.uk/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Weston College",
+   "url": "https://www.weston.ac.uk/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Warwickshire College Group",
+   "url": "https://www.warwickshire.ac.uk/",
    "estado": "ok",
    "paginas": 1,
    "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "IDEC Training Centre",
-   "url": "https://www.idec.gr/",
+   "entidad": "Barnsley College",
+   "url": "https://www.barnsley.ac.uk/",
    "estado": "ok",
    "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "NCG (Newcastle College Group)",
+   "url": "https://www.ncg.ac.uk/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "NILE · Norwich Institute for Language Education",
+   "url": "https://www.nile-elt.com/",
+   "estado": "ok",
+   "paginas": 1,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Pilgrims Teacher Training",
+   "url": "https://www.pilgrims.co.uk/",
+   "estado": "ok",
+   "paginas": 4,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "International House London",
+   "url": "https://www.ihlondon.com/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Hilderstone College",
+   "url": "https://www.hilderstone.ac.uk/",
+   "estado": "ok",
+   "paginas": 1,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "EHB · Escuela Superior Federal de Formación Profesional",
+   "url": "https://www.ehb.swiss/",
+   "estado": "ok",
+   "paginas": 4,
    "sitemap": 1,
    "enlaces": 0
   },
   {
-   "entidad": "Erasmus Nostrum",
-   "url": "https://www.erasmusnostrum.com/",
-   "estado": "error",
-   "codigo": 0,
+   "entidad": "gibb Berufsfachschule Bern",
+   "url": "https://www.gibb.ch/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "Vitalis GmbH · Gut Wehlitz",
-   "url": "https://www.gut-wehlitz.de/",
+   "entidad": "BBB Berufsfachschule Baden",
+   "url": "https://www.bbbaden.ch/",
    "estado": "ok",
-   "paginas": 2,
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "BBW Berufsbildungsschule Winterthur",
+   "url": "https://www.bbw.ch/",
+   "estado": "ok",
+   "paginas": 1,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "CPNV · Centre professionnel du Nord vaudois",
+   "url": "https://www.cpnv.ch/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "SUPSI · Scuola universitaria professionale della Svizzera italiana",
+   "url": "https://www.supsi.ch/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "ZHAW · Zürcher Hochschule für Angewandte Wissenschaften",
+   "url": "https://www.zhaw.ch/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "BFH · Berner Fachhochschule",
+   "url": "https://www.bfh.ch/",
+   "estado": "ok",
+   "paginas": 4,
    "sitemap": 1,
-   "enlaces": 0
+   "enlaces": 1
   },
   {
-   "entidad": "Mundus Group",
-   "url": "https://mundusgroup.com/",
-   "estado": "error",
-   "codigo": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Emporio Idiomas",
-   "url": "https://www.emporio-idiomas.com/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Mobility Friends",
-   "url": "https://mobilityfriends.org/job-shadowing/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Promimpresa Società Benefit",
-   "url": "https://www.promimpresa.eu/job-shadowing-erasmus-mobility/",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Infol Education S.r.l.s.",
-   "url": "https://infoleducation.com/erasmus-job-shadowing/",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Smallcodes",
-   "url": "https://smallcodes.com/index.php/en/job-shadowing-florence/",
-   "estado": "error",
-   "codigo": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Lexema Ltd",
-   "url": "https://www.lexema.net/job-shadowing",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "EDU Project Ltd",
-   "url": "https://www.projectedu.eu/our-courses/job-shadowing-in-malta",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "ShipCon Limassol Ltd",
-   "url": "https://shipcon.eu.com/erasmus-job-shadowing/",
+   "entidad": "HES-SO · Haute école spécialisée de Suisse occidentale",
+   "url": "https://www.hes-so.ch/",
    "estado": "ok",
    "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
   {
-   "entidad": "AKMI Mobilities (AKMI International)",
-   "url": "https://mobilities.akmi-international.com/staff/job-shadowing/",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Jantar · International House Split",
-   "url": "https://www.erasmus-croatia.com/job-shadowing",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "The Student Mobility S.L. (Piktalent)",
-   "url": "https://piktalent.com/countries/spain/job-shadowing-internships",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Dublin College of Advanced Studies (DCAS)",
-   "url": "https://www.dcas.ie/erasmus",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Learning Together",
-   "url": "https://www.learning-together.eu/job-shadowing/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Summa College · Summa Techniek",
-   "url": "https://summa-onderwijs.nl/en/international-collaboration/",
+   "entidad": "FHNW · Fachhochschule Nordwestschweiz",
+   "url": "https://www.fhnw.ch/",
    "estado": "ok",
    "paginas": 3,
    "sitemap": 0,
    "enlaces": 0
   },
   {
-   "entidad": "ITS Tullio Buzzi",
-   "url": "https://sites.google.com/tulliobuzzi.edu.it/erasmusplus-itsbuzzi/news",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Šolski center Kranj",
-   "url": "https://www.sckr.si/mic/projekti/41-erasmus-plus/345-incoming-mobility-at-school-centre-kranj-erasmus-vet",
-   "estado": "error",
-   "codigo": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "EPATV · Escola Profissional Amar Terra Verde",
-   "url": "https://epatv.pt/",
-   "estado": "ok",
-   "paginas": 1,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Omnia · Joint Authority of Education in Espoo Region",
-   "url": "https://www.omnia.fi/en/about-omnia/development-and-cooperation/internationality-at-omnia/",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "Emil-Possehl-Schule Lübeck",
-   "url": "https://www.epshl.de/",
-   "estado": "ok",
-   "paginas": 4,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "IIS Vergani-Navarra",
-   "url": "https://www.verganinavarra.edu.it/pagine/en-erasmus",
-   "estado": "ok",
-   "paginas": 5,
-   "sitemap": 2,
-   "enlaces": 0
-  },
-  {
-   "entidad": "CENFIM · Centro de Formação Profissional da Indústria Metalúrgica e Metalomecânica",
-   "url": "https://cenfim.pt/",
-   "estado": "ok",
-   "paginas": 3,
-   "sitemap": 0,
-   "enlaces": 0
-  },
-  {
-   "entidad": "DCTerra (Drenthe College)",
-   "url": "https://www.dcterra.nl/",
+   "entidad": "HSLU · Hochschule Luzern",
+   "url": "https://www.hslu.ch/",
    "estado": "ok",
    "paginas": 2,
    "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "OST · Ostschweizer Fachhochschule",
+   "url": "https://www.ost.ch/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "ETH Zürich",
+   "url": "https://ethz.ch/",
+   "estado": "ok",
+   "paginas": 1,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "EPFL",
+   "url": "https://www.epfl.ch/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "University of Bern",
+   "url": "https://www.unibe.ch/",
+   "estado": "ok",
+   "paginas": 2,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "University of Basel",
+   "url": "https://www.unibas.ch/",
+   "estado": "ok",
+   "paginas": 5,
+   "sitemap": 2,
    "enlaces": 0
   }
  ],
- "sitemap": 33,
- "brutos": [],
- "dudosas": 0
+ "sitemap": 38,
+ "brutos": [
+  {
+   "dominio": "admin.ch",
+   "url": "https://www.sbfi.admin.ch/sbfi/fr/home/formation/mobilite/programmes-d_education--de-formation-professionnelle-et-de-jeune.html",
+   "texto": "Participation de la Suisse au programme de formation de l’UE «Erasmus+»",
+   "puntos": 5
+  }
+ ],
+ "dudosas": 1
 }

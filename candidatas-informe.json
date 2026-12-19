@@ -1,8 +1,8 @@
 {
  "fecha": "2026-12-19",
  "cursos": 36,
- "socios": 9,
- "nuevas": 0,
+ "socios": 8,
+ "nuevas": 1,
  "fuentes": [
   {
    "url": "https://www.twinenglishcentres.com/courses/teacher-development",
@@ -35,8 +35,8 @@
   {
    "url": "http://educademyprague.com/",
    "tipo": "curso",
-   "estado": "error",
-   "codigo": 0,
+   "estado": "ok",
+   "codigo": 200,
    "halladas": 0
   },
   {
@@ -56,8 +56,8 @@
   {
    "url": "https://projectland.eu/",
    "tipo": "curso",
-   "estado": "ok",
-   "codigo": 202,
+   "estado": "error",
+   "codigo": 0,
    "halladas": 0
   },
   {
@@ -140,8 +140,8 @@
   {
    "url": "https://erasmuslearn.eu/",
    "tipo": "curso",
-   "estado": "error",
-   "codigo": 0,
+   "estado": "ok",
+   "codigo": 200,
    "halladas": 0
   },
   {
@@ -231,8 +231,8 @@
   {
    "url": "https://www.monadinstitute.com.tr/courses/apply-ai-robotics-automation-for-trainers/",
    "tipo": "semilla",
-   "estado": "error",
-   "codigo": 0,
+   "estado": "ok",
+   "codigo": 200,
    "halladas": 0
   },
   {
@@ -252,12 +252,19 @@
   {
    "url": "https://erasmustrainingcourses.com/erasmus-job-shadowing",
    "tipo": "semilla",
-   "estado": "ok",
-   "codigo": 202,
+   "estado": "error",
+   "codigo": 0,
    "halladas": 0
   },
   {
    "url": "https://www.twinenglishcentres.com/about-us",
+   "tipo": "socios",
+   "estado": "ok",
+   "codigo": 200,
+   "halladas": 0
+  },
+  {
+   "url": "https://erasmuslearn.eu/job-shadowing",
    "tipo": "socios",
    "estado": "ok",
    "codigo": 200,
@@ -278,7 +285,7 @@
    "halladas": 0
   },
   {
-   "url": "https://www.euneoscourses.eu/partners",
+   "url": "https://www.euneoscourses.eu/about",
    "tipo": "socios",
    "estado": "ok",
    "codigo": 200,
@@ -292,24 +299,10 @@
    "halladas": 0
   },
   {
-   "url": "https://projectland.eu/partners",
-   "tipo": "socios",
-   "estado": "ok",
-   "codigo": 202,
-   "halladas": 0
-  },
-  {
-   "url": "https://erasmuscoursescroatia.com/partners",
+   "url": "https://erasmuscoursescroatia.com/about",
    "tipo": "socios",
    "estado": "ok",
    "codigo": 200,
-   "halladas": 0
-  },
-  {
-   "url": "https://teachertraining.ie/partners",
-   "tipo": "socios",
-   "estado": "ok",
-   "codigo": 202,
    "halladas": 0
   },
   {
@@ -317,7 +310,7 @@
    "tipo": "socios",
    "estado": "ok",
    "codigo": 200,
-   "halladas": 0
+   "halladas": 1
   }
  ]
 }
