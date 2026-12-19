@@ -13,8 +13,8 @@
    "detectados": 0,
    "añadidos": 0
   },
-  "projectland": {
-   "nombre": "Project Land",
+  "erasmuslearn": {
+   "nombre": "ErasmusLearn",
    "detectados": 0,
    "añadidos": 0
   },
@@ -58,9 +58,9 @@
    "detectados": 0,
    "añadidos": 0
   },
-  "ela": {
-   "nombre": "ELA · Erasmus Training Courses",
-   "detectados": 0,
+  "teachersrise": {
+   "nombre": "Teachersrise",
+   "detectados": 6,
    "añadidos": 0
   },
   "englishmatters": {
@@ -112,6 +112,11 @@
    "nombre": "Buinho Education",
    "detectados": 0,
    "añadidos": 0
+  },
+  "fc-training-europe": {
+   "nombre": "Training Europe",
+   "detectados": 112,
+   "añadidos": 25
   },
   "fc-europe-for-all": {
    "nombre": "Europe For All",

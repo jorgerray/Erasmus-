@@ -107,6 +107,14 @@
    "url": "https://www.nottinghamcollege.ac.uk/",
    "estado": "ok",
    "paginas": 3,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Cardiff and Vale College",
+   "url": "https://www.cavc.ac.uk/",
+   "estado": "ok",
+   "paginas": 5,
    "sitemap": 2,
    "enlaces": 0
   },
