@@ -329,6 +329,68 @@
    "pais": "Reino Unido",
    "confianza": "alta",
    "motivo": "Centro de formación profesional que puede acoger movilidad."
+  },
+  "hilderstonecollege.com": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "motivo": "no responde (error)",
+   "intentos": 1
+  },
+  "flippingbook.com": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "tipo": "no",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Es un documento de alojamiento en formato digital (FlippingBook)."
+  },
+  "ucw.ac.uk": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Centro de educación superior que puede acoger movilidad de profesorado."
+  },
+  "independenttrainingservices.co.uk": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "organizadora",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Proveedor de formación y aprendizaje vinculado a Barnsley College."
+  },
+  "barnsleysixthformcollege.co.uk": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Centro educativo que puede acoger estancias de movilidad Erasmus+."
+  },
+  "junipereducation.org": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "tipo": "no",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Empresa de diseño web para colegios, sin relación con Erasmus+."
+  },
+  "hefp.swiss": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "confianza": "alta",
+   "motivo": "Universidad federal de formación profesional que ofrece formación docente."
+  },
+  "suffp.swiss": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "confianza": "alta",
+   "motivo": "Universidad federal de formación profesional y formación del profesorado."
   }
  }
 }
