@@ -53,11 +53,6 @@
    "detectados": 1,
    "añadidos": 0
   },
-  "euneos": {
-   "nombre": "Euneos",
-   "detectados": 99,
-   "añadidos": 0
-  },
   "learninstitute": {
    "nombre": "LEARN Institute",
    "detectados": 0,
@@ -70,6 +65,11 @@
   },
   "itc": {
    "nombre": "ITC International",
+   "detectados": 0,
+   "añadidos": 0
+  },
+  "ela": {
+   "nombre": "ELA · Erasmus Training Courses",
    "detectados": 0,
    "añadidos": 0
   },
@@ -96,6 +96,16 @@
   "azureducation": {
    "nombre": "Azur Education",
    "detectados": 2,
+   "añadidos": 0
+  },
+  "fc-technology-ireland-ict-skillnet": {
+   "nombre": "Technology Ireland ICT Skillnet",
+   "detectados": 35,
+   "añadidos": 0
+  },
+  "fc-training-centre": {
+   "nombre": "Training Centre",
+   "detectados": 44,
    "añadidos": 0
   },
   "fc-training-europe": {
