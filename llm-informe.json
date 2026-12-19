@@ -2,7 +2,7 @@
  "fecha": "2026-12-19",
  "modelo": "gemini-3.5-flash-lite",
  "revisadas": 8,
- "promovidas": 4,
+ "promovidas": 3,
  "vistas": {
   "visitedufinn.com": {
    "fecha": "2026-12-16",
@@ -329,6 +329,70 @@
    "pais": "Reino Unido",
    "confianza": "alta",
    "motivo": "Centro de formación profesional que puede acoger movilidad."
+  },
+  "flippingbook.com": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "tipo": "no",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Es un documento en formato libro digital (FlippingBook)."
+  },
+  "ucw.ac.uk": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "universidad",
+   "pais": "Reino Unido",
+   "confianza": "media",
+   "motivo": "Centro universitario que imparte grados superiores y artes."
+  },
+  "independenttrainingservices.co.uk": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "organizadora",
+   "pais": "Reino Unido",
+   "confianza": "media",
+   "motivo": "Ofrece formación profesional y cursos para profesorado."
+  },
+  "barnsleysixthformcollege.co.uk": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Centro de educación secundaria sin oferta clara Erasmus+."
+  },
+  "junipereducation.org": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "tipo": "no",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Empresa proveedora de diseño web para colegios, sin cursos Erasmus+."
+  },
+  "hilderstonecollege.com": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "organizadora",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Escuela de inglés que ofrece cursos de formación para profesores (Erasmus+)."
+  },
+  "hefp.swiss": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "confianza": "alta",
+   "motivo": "Universidad federal de formación profesional que ofrece programas educativos."
+  },
+  "suffp.swiss": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "confianza": "alta",
+   "motivo": "Universidad federal para la formación profesional con programas formativos."
   }
  }
 }
