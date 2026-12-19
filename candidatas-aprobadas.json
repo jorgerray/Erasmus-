@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18",
+ "generado": "2026-12-19",
  "lista": [
   {
    "nombre": "The Student Mobility Group",
@@ -26,6 +26,19 @@
    "oid": "",
    "contacto": "",
    "aprobado": "2026-12-18"
+  },
+  {
+   "nombre": "Europass Foundation",
+   "web": "https://europass.foundation/",
+   "dominio": "europass.foundation",
+   "pais": "",
+   "tipo": "organizadora",
+   "evidencia": "enlace desde https://www.teacheracademy.eu/about-us",
+   "confianza": "media",
+   "estado_http": 200,
+   "oid": "",
+   "contacto": "",
+   "aprobado": "2026-12-19"
   }
  ]
 }
