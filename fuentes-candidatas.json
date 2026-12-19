@@ -80,6 +80,45 @@
    "confianza": "alta",
    "detectado": "2026-12-19",
    "origen": "llm"
+  },
+  {
+   "dominio": "sfuvet.swiss",
+   "base": "https://sfuvet.swiss/",
+   "web": "https://sfuvet.swiss/",
+   "nombre": "Skills in Switzerland: Exploring Apprenticeship Excellence",
+   "pais": "Suiza",
+   "tipo": "universidad",
+   "api": false,
+   "eps": [],
+   "html": "https://sfuvet.swiss/?s=",
+   "estado_http": 200,
+   "title": "Skills in Switzerland: Exploring Apprenticeship Excellence | Swiss Federal university for Vocational Education and Training SFUVET",
+   "evidencia": "filtro IA (Gemini): Universidad federal de formación profesional que ofrece educación continua. · «Skills in Switzerland: Exploring Apprenticeship Excellence | Swiss Federal unive»",
+   "confianza": "alta",
+   "detectado": "2026-12-19",
+   "origen": "llm"
+  },
+  {
+   "dominio": "buinho.academy",
+   "base": "https://buinho.academy/",
+   "web": "https://buinho.academy/",
+   "nombre": "Account",
+   "pais": "Portugal",
+   "tipo": "organizadora",
+   "api": true,
+   "eps": [
+    "posts",
+    "pages",
+    "lp_course",
+    "product"
+   ],
+   "html": "",
+   "estado_http": 200,
+   "title": "Account – Buinho Academy",
+   "evidencia": "filtro IA (Gemini): Academia que ofrece cursos presenciales para profesorado. · «Account – Buinho Academy»",
+   "confianza": "media",
+   "detectado": "2026-12-19",
+   "origen": "llm"
   }
  ]
 }
