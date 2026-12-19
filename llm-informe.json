@@ -1,8 +1,8 @@
 {
  "fecha": "2026-12-19",
  "modelo": "gemini-3.5-flash-lite",
- "revisadas": 8,
- "promovidas": 2,
+ "revisadas": 5,
+ "promovidas": 0,
  "vistas": {
   "visitedufinn.com": {
    "fecha": "2026-12-16",
@@ -393,6 +393,44 @@
    "pais": "Suiza",
    "confianza": "alta",
    "motivo": "Universidad federal de formación profesional con programas para profesores."
+  },
+  "visiteduestonia.com": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "motivo": "no responde (http)",
+   "intentos": 1
+  },
+  "sfuvet.swiss": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "universidad",
+   "pais": "Suiza",
+   "confianza": "alta",
+   "motivo": "Universidad federal suiza que ofrece formación continua para profesorado de FP."
+  },
+  "dalcroze.ch": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "tipo": "no",
+   "pais": "Suiza",
+   "confianza": "alta",
+   "motivo": "Instituto de música y rítmica enfocado en clases artísticas y generales."
+  },
+  "movetia.ch": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "tipo": "no",
+   "pais": "Suiza",
+   "confianza": "alta",
+   "motivo": "Agencia nacional o entidad gestora del programa Erasmus+ en Suiza."
+  },
+  "akkreditierungsrat.ch": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "tipo": "no",
+   "pais": "Suiza",
+   "confianza": "alta",
+   "motivo": "Consejo de acreditación y aseguramiento de la calidad en la educación superior."
   }
  }
 }

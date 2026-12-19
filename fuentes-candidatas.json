@@ -2,29 +2,6 @@
  "generado": "2026-12-19",
  "candidatas": [
   {
-   "dominio": "ucw.ac.uk",
-   "base": "https://ucw.ac.uk/",
-   "web": "https://ucw.ac.uk/",
-   "nombre": "University Centre Weston",
-   "pais": "Reino Unido",
-   "tipo": "universidad",
-   "api": true,
-   "eps": [
-    "posts",
-    "pages",
-    "course-category",
-    "header-sliders",
-    "courses-by-subject"
-   ],
-   "html": "",
-   "estado_http": 200,
-   "title": "Performance and Production Arts And Music - University Centre Weston",
-   "evidencia": "filtro IA (Gemini): Centro universitario que imparte grados superiores y artes. · «Performance and Production Arts And Music - University Centre Weston»",
-   "confianza": "media",
-   "detectado": "2026-12-19",
-   "origen": "llm"
-  },
-  {
    "dominio": "independenttrainingservices.co.uk",
    "base": "https://independenttrainingservices.co.uk/",
    "web": "https://independenttrainingservices.co.uk/",
@@ -38,46 +15,6 @@
    "title": "Independent Training Services Ltd./SmartStyle Training Ltd. (ITS). Part of Barnsley College. | National Provider of Training and Apprentices",
    "evidencia": "filtro IA (Gemini): Ofrece formación profesional y cursos para profesorado. · «Independent Training Services Ltd./SmartStyle Training Ltd. (ITS). Part of Barns»",
    "confianza": "media",
-   "detectado": "2026-12-19",
-   "origen": "llm"
-  },
-  {
-   "dominio": "ucw.ac.uk",
-   "base": "https://ucw.ac.uk/",
-   "web": "https://ucw.ac.uk/",
-   "nombre": "University Centre Weston",
-   "pais": "Reino Unido",
-   "tipo": "universidad",
-   "api": true,
-   "eps": [
-    "posts",
-    "pages",
-    "course-category",
-    "header-sliders",
-    "courses-by-subject"
-   ],
-   "html": "",
-   "estado_http": 200,
-   "title": "Performance and Production Arts And Music - University Centre Weston",
-   "evidencia": "filtro IA (Gemini): Centro de educación superior que puede acoger movilidades. · «Performance and Production Arts And Music - University Centre Weston»",
-   "confianza": "media",
-   "detectado": "2026-12-19",
-   "origen": "llm"
-  },
-  {
-   "dominio": "hefp.swiss",
-   "base": "https://hefp.swiss/",
-   "web": "https://hefp.swiss/",
-   "nombre": "Skills in Switzerland: Exploring Apprenticeship Excellence",
-   "pais": "Suiza",
-   "tipo": "universidad",
-   "api": false,
-   "eps": [],
-   "html": "https://hefp.swiss/?s=",
-   "estado_http": 200,
-   "title": "Skills in Switzerland: Exploring Apprenticeship Excellence | Haute école fédérale en formation professionnelle HEFP",
-   "evidencia": "filtro IA (Gemini): Universidad federal de formación profesional que ofrece formación docente. · «Skills in Switzerland: Exploring Apprenticeship Excellence | Haute école fédéral»",
-   "confianza": "alta",
    "detectado": "2026-12-19",
    "origen": "llm"
   }
