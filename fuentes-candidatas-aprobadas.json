@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18",
+ "generado": "2026-12-19",
  "lista": [
   {
    "nombre": "The IBD Partnership Group",
@@ -240,6 +240,70 @@
    "confianza": "alta",
    "estado_http": 200,
    "aprobado": "2026-12-18"
+  },
+  {
+   "nombre": "Europuente",
+   "dominio": "europuente.com",
+   "base": "https://europuente.com/",
+   "web": "https://europuente.com/",
+   "pais": "España",
+   "tipo": "intermediaria",
+   "eps": [
+    "posts",
+    "pages",
+    "course",
+    "postentradas"
+   ],
+   "html": "",
+   "evidencia": "filtro IA (Gemini): Empresa organizadora de prácticas y movilidad Erasmus+ VET en España. · «Erasmus+ Internships in Spain | Europuente»",
+   "confianza": "alta",
+   "estado_http": 200,
+   "aprobado": "2026-12-19"
+  },
+  {
+   "nombre": "HESL Ireland",
+   "dominio": "hesl.eu",
+   "base": "https://hesl.eu/",
+   "web": "https://hesl.eu/",
+   "pais": "Irlanda",
+   "tipo": "organizadora",
+   "eps": [
+    "posts",
+    "pages"
+   ],
+   "html": "",
+   "evidencia": "filtro IA (Gemini): Ofrece cursos de formación Erasmus+ para profesorado en tecnología y IA. · «HOME - HESL Ireland»",
+   "confianza": "alta",
+   "estado_http": 200,
+   "aprobado": "2026-12-19"
+  },
+  {
+   "nombre": "TTE",
+   "dominio": "tte.co.uk",
+   "base": "https://tte.co.uk/",
+   "web": "https://tte.co.uk/",
+   "pais": "Reino Unido",
+   "tipo": "organizadora",
+   "eps": [],
+   "html": "https://tte.co.uk/?s=",
+   "evidencia": "filtro IA (Gemini): Ofrece cursos de formación industrial comercial. · «Commercial Training Course Calendar | Industry Training | TTE»",
+   "confianza": "media",
+   "estado_http": 200,
+   "aprobado": "2026-12-19"
+  },
+  {
+   "nombre": "EuropeXchange",
+   "dominio": "europex-change.com",
+   "base": "https://europex-change.com/",
+   "web": "https://europex-change.com/",
+   "pais": "España",
+   "tipo": "intermediaria",
+   "eps": [],
+   "html": "https://europex-change.com/?s=",
+   "evidencia": "filtro IA (Gemini): Organización de acogida para prácticas VET y cursos de formación. · «Erasmus+ Supporting Organisation in Spain for vocational internships»",
+   "confianza": "alta",
+   "estado_http": 200,
+   "aprobado": "2026-12-19"
   }
  ]
 }

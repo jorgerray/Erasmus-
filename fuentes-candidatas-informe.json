@@ -118,6 +118,29 @@
    "enlaces": 0
   },
   {
+   "entidad": "Proyecto Ibérico",
+   "url": "https://proyectoiberico.pl/",
+   "estado": "ok",
+   "paginas": 3,
+   "sitemap": 2,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Tempo Libero",
+   "url": "https://www.cooptempolibero.it/",
+   "estado": "error",
+   "codigo": 0,
+   "enlaces": 0
+  },
+  {
+   "entidad": "Quamasy",
+   "url": "https://quamasy.com/",
+   "estado": "ok",
+   "paginas": 1,
+   "sitemap": 0,
+   "enlaces": 0
+  },
+  {
    "entidad": "IDEC Training Centre",
    "url": "https://www.idec.gr/",
    "estado": "ok",
