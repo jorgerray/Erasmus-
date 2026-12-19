@@ -1,8 +1,8 @@
 {
- "fecha": "2026-12-18",
+ "fecha": "2026-12-19",
  "modelo": "gemini-3.5-flash-lite",
- "revisadas": 4,
- "promovidas": 0,
+ "revisadas": 8,
+ "promovidas": 4,
  "vistas": {
   "visitedufinn.com": {
    "fecha": "2026-12-16",
@@ -265,6 +265,70 @@
    "pais": "",
    "confianza": "alta",
    "motivo": "Es la oficina nacional de estadística del Reino Unido."
+  },
+  "europuente.com": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "intermediaria",
+   "pais": "España",
+   "confianza": "alta",
+   "motivo": "Empresa organizadora de prácticas y movilidad Erasmus+ VET en España."
+  },
+  "europex-change.com": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "intermediaria",
+   "pais": "España",
+   "confianza": "alta",
+   "motivo": "Organización de acogida para prácticas VET y cursos de formación."
+  },
+  "hesl.eu": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "organizadora",
+   "pais": "Irlanda",
+   "confianza": "alta",
+   "motivo": "Ofrece cursos de formación Erasmus+ para profesorado en tecnología y IA."
+  },
+  "accessable.co.uk": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "tipo": "no",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Guía de accesibilidad, sin relación con Erasmus+ ni educación."
+  },
+  "educationpartnershipne.ac.uk": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "tipo": "no",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Es la sección de empleo de un centro educativo."
+  },
+  "tte.co.uk": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "organizadora",
+   "pais": "Reino Unido",
+   "confianza": "media",
+   "motivo": "Ofrece cursos de formación industrial comercial."
+  },
+  "goo.gl": {
+   "fecha": "2026-12-19",
+   "util": false,
+   "tipo": "no",
+   "pais": "",
+   "confianza": "alta",
+   "motivo": "Es un enlace a un mapa genérico."
+  },
+  "smaritime.co.uk": {
+   "fecha": "2026-12-19",
+   "util": true,
+   "tipo": "instituto",
+   "pais": "Reino Unido",
+   "confianza": "alta",
+   "motivo": "Centro de formación profesional que puede acoger movilidad."
   }
  }
 }

@@ -1,23 +1,13 @@
 {
- "cuando": "2026-12-18T15:50:53.043Z",
+ "cuando": "2026-12-19T10:25:05.866Z",
  "enlaces": {
   "total": 92,
-  "ok": 67,
+  "ok": 77,
   "bloqueados": 15,
   "rotos": 0,
-  "dudosos": 10
+  "dudosos": 0
  },
  "fuentes": {
-  "erasmuslearn": {
-   "nombre": "ErasmusLearn",
-   "detectados": 0,
-   "añadidos": 0
-  },
-  "buinho": {
-   "nombre": "Buinho Education",
-   "detectados": 0,
-   "añadidos": 0
-  },
   "projectland": {
    "nombre": "Project Land",
    "detectados": 0,
@@ -28,28 +18,13 @@
    "detectados": 0,
    "añadidos": 0
   },
-  "pms": {
-   "nombre": "PMS Erasmus Plus",
-   "detectados": 2,
-   "añadidos": 0
-  },
-  "englishmatters": {
-   "nombre": "English Matters",
+  "erasmuslearn": {
+   "nombre": "ErasmusLearn",
    "detectados": 0,
    "añadidos": 0
   },
-  "croatia": {
-   "nombre": "Erasmus Courses Croatia",
-   "detectados": 0,
-   "añadidos": 0
-  },
-  "euneos": {
-   "nombre": "Euneos",
-   "detectados": 0,
-   "añadidos": 0
-  },
-  "tti": {
-   "nombre": "Teacher Training Ireland",
+  "cultivating": {
+   "nombre": "Cultivating Futures",
    "detectados": 0,
    "añadidos": 0
   },
@@ -58,13 +33,43 @@
    "detectados": 0,
    "añadidos": 0
   },
+  "pms": {
+   "nombre": "PMS Erasmus Plus",
+   "detectados": 2,
+   "añadidos": 0
+  },
+  "englishmatters": {
+   "nombre": "English Matters",
+   "detectados": 75,
+   "añadidos": 0
+  },
+  "croatia": {
+   "nombre": "Erasmus Courses Croatia",
+   "detectados": 143,
+   "añadidos": 0
+  },
+  "euneos": {
+   "nombre": "Euneos",
+   "detectados": 99,
+   "añadidos": 0
+  },
   "learninstitute": {
    "nombre": "LEARN Institute",
    "detectados": 0,
    "añadidos": 0
   },
+  "ntredu": {
+   "nombre": "New Teaching Resources (NTR)",
+   "detectados": 1,
+   "añadidos": 0
+  },
   "ela": {
    "nombre": "ELA · Erasmus Training Courses",
+   "detectados": 0,
+   "añadidos": 0
+  },
+  "itc": {
+   "nombre": "ITC International",
    "detectados": 0,
    "añadidos": 0
   },
@@ -73,39 +78,24 @@
    "detectados": 38,
    "añadidos": 0
   },
-  "teachersrise": {
-   "nombre": "Teachersrise",
-   "detectados": 6,
-   "añadidos": 0
-  },
-  "itc": {
-   "nombre": "ITC International",
-   "detectados": 0,
-   "añadidos": 0
-  },
-  "teachersrise": {
-   "nombre": "Teachersrise",
-   "detectados": 6,
-   "añadidos": 0
-  },
   "clic": {
    "nombre": "CLIC International House",
    "detectados": 0,
    "añadidos": 0
   },
-  "fc-visitedufinn": {
-   "nombre": "VisitEDUfinn",
-   "detectados": 0,
+  "teachersrise": {
+   "nombre": "Teachersrise",
+   "detectados": 6,
+   "añadidos": 0
+  },
+  "azureducation": {
+   "nombre": "Azur Education",
+   "detectados": 2,
    "añadidos": 0
   },
   "fc-the-ibd-partnership-group": {
    "nombre": "The IBD Partnership Group",
    "detectados": 8,
-   "añadidos": 0
-  },
-  "fc-training-europe": {
-   "nombre": "Training Europe",
-   "detectados": 0,
    "añadidos": 0
   },
   "frenchnormandy": {
@@ -113,19 +103,29 @@
    "detectados": 12,
    "añadidos": 0
   },
-  "fc-the-ibd-partnership-group": {
-   "nombre": "The IBD Partnership Group",
-   "detectados": 8,
-   "añadidos": 0
-  },
-  "cultivating": {
-   "nombre": "Cultivating Futures",
-   "detectados": 0,
-   "añadidos": 0
+  "fc-training-europe": {
+   "nombre": "Training Europe",
+   "detectados": 112,
+   "añadidos": 25
   },
   "fc-technology-ireland-ict-skillnet": {
    "nombre": "Technology Ireland ICT Skillnet",
    "detectados": 35,
+   "añadidos": 0
+  },
+  "buinho": {
+   "nombre": "Buinho Education",
+   "detectados": 0,
+   "añadidos": 0
+  },
+  "fc-europe-for-all": {
+   "nombre": "Europe For All",
+   "detectados": 11,
+   "añadidos": 11
+  },
+  "fc-rome-business-school": {
+   "nombre": "Rome Business School",
+   "detectados": 36,
    "añadidos": 0
   },
   "fc-training-centre": {
@@ -133,26 +133,11 @@
    "detectados": 44,
    "añadidos": 0
   },
-  "futurelearning": {
-   "nombre": "Future Learning",
-   "detectados": 0,
-   "añadidos": 0
-  },
-  "fc-rome-business-school": {
-   "nombre": "Rome Business School",
+  "fc-visitedufinn": {
+   "nombre": "VisitEDUfinn",
    "detectados": 36,
-   "añadidos": 0
-  },
-  "ntredu": {
-   "nombre": "New Teaching Resources (NTR)",
-   "detectados": 0,
-   "añadidos": 0
-  },
-  "azureducation": {
-   "nombre": "Azur Education",
-   "detectados": 0,
    "añadidos": 0
   }
  },
- "nuevos": 0
+ "nuevos": 36
 }

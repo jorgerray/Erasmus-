@@ -1,70 +1,6 @@
 {
- "generado": "2026-12-18",
+ "generado": "2026-12-19",
  "lista": [
-  {
-   "dominio": "europuente.com",
-   "host": "europuente.com",
-   "url": "https://europuente.com/",
-   "texto": "Erasmus+ Programmes for Teachers in Spain",
-   "evidencia": "búsqueda web «Erasmus+ teacher training courses Spain \"job shadowing\"»",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "europex-change.com",
-   "host": "europex-change.com",
-   "url": "https://europex-change.com/",
-   "texto": "Erasmus+ Job Shadowing in Spain, Schools in Málaga",
-   "evidencia": "búsqueda web «Erasmus+ teacher training courses Spain \"job shadowing\"»",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "hesl.eu",
-   "host": "hesl.eu",
-   "url": "https://hesl.eu/",
-   "texto": "What Is an Erasmus+ Training Course? A Guide ...",
-   "evidencia": "búsqueda web «\"Erasmus+\" \"staff mobility\" courses teachers training provider»",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "accessable.co.uk",
-   "host": "accessable.co.uk",
-   "url": "https://www.accessable.co.uk/belfast-metropolitan-college",
-   "texto": "",
-   "evidencia": "enlace desde https://www.belfastmet.ac.uk/",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "educationpartnershipne.ac.uk",
-   "host": "jobs.educationpartnershipne.ac.uk",
-   "url": "https://jobs.educationpartnershipne.ac.uk/",
-   "texto": "Careers",
-   "evidencia": "enlace desde https://sunderlandcollege.ac.uk/",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "tte.co.uk",
-   "host": "tte.co.uk",
-   "url": "https://www.tte.co.uk/technical-professional-training/commercial-training-course-calendar/",
-   "texto": "TTE Commercial Training Course Calendar",
-   "evidencia": "enlace desde https://www.mbro.ac.uk/",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "goo.gl",
-   "host": "maps.app.goo.gl",
-   "url": "https://maps.app.goo.gl/AJbuxvu4LPPdMj5WA",
-   "texto": "Middlesbrough College,",
-   "evidencia": "enlace desde https://www.mbro.ac.uk/about-us/corporate-information/contact-us/",
-   "detectado": "2026-12-17"
-  },
-  {
-   "dominio": "smaritime.co.uk",
-   "host": "smaritime.co.uk",
-   "url": "https://www.smaritime.co.uk/",
-   "texto": "Scottish Maritime Academy",
-   "evidencia": "enlace desde https://nescol.ac.uk/",
-   "detectado": "2026-12-17"
-  },
   {
    "dominio": "flippingbook.com",
    "host": "online.flippingbook.com",
@@ -551,14 +487,6 @@
    "url": "https://cityofglasgowcollege.libanswers.com/signpostingstudentservices/search/",
    "texto": "here",
    "evidencia": "enlace desde https://www.cityofglasgowcollege.ac.uk/studying-city-glasgow-college/information-new-students",
-   "detectado": "2026-12-18"
-  },
-  {
-   "dominio": "teachersroom.eu",
-   "host": "teachersroom.eu",
-   "url": "https://teachersroom.eu/",
-   "texto": "Online courses",
-   "evidencia": "enlace desde https://www.teacheracademy.eu/",
    "detectado": "2026-12-18"
   }
  ]

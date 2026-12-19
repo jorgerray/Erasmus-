@@ -1,10 +1,10 @@
 {
- "fecha": "2026-12-18",
+ "fecha": "2026-12-19",
  "fuentes": [
   {
    "id": "erasmuslearn",
    "nombre": "ErasmusLearn",
-   "hallados": 0,
+   "hallados": 69,
    "guardados": 0
   },
   {
@@ -16,7 +16,7 @@
   {
    "id": "euneos",
    "nombre": "Euneos",
-   "hallados": 0,
+   "hallados": 166,
    "guardados": 0
   },
   {
@@ -34,7 +34,7 @@
   {
    "id": "croatia",
    "nombre": "Erasmus Courses Croatia",
-   "hallados": 0,
+   "hallados": 171,
    "guardados": 0
   },
   {
@@ -52,7 +52,7 @@
   {
    "id": "ntredu",
    "nombre": "New Teaching Resources (NTR)",
-   "hallados": 0,
+   "hallados": 31,
    "guardados": 0
   },
   {
@@ -64,7 +64,7 @@
   {
    "id": "englishmatters",
    "nombre": "English Matters",
-   "hallados": 0,
+   "hallados": 75,
    "guardados": 0
   },
   {
@@ -94,13 +94,13 @@
   {
    "id": "futurelearning",
    "nombre": "Future Learning",
-   "hallados": 0,
+   "hallados": 124,
    "guardados": 0
   },
   {
    "id": "azureducation",
    "nombre": "Azur Education",
-   "hallados": 0,
+   "hallados": 85,
    "guardados": 0
   },
   {
@@ -124,14 +124,14 @@
   {
    "id": "fc-visitedufinn",
    "nombre": "VisitEDUfinn",
-   "hallados": 0,
-   "guardados": 0
+   "hallados": 162,
+   "guardados": 25
   },
   {
    "id": "fc-training-europe",
    "nombre": "Training Europe",
-   "hallados": 0,
-   "guardados": 0
+   "hallados": 119,
+   "guardados": 20
   },
   {
    "id": "fc-technology-ireland-ict-skillnet",
@@ -155,10 +155,10 @@
    "id": "fc-europe-for-all",
    "nombre": "Europe For All",
    "hallados": 57,
-   "guardados": 21
+   "guardados": 17
   }
  ],
- "total": 183,
- "hallados": 2346,
+ "total": 224,
+ "hallados": 3348,
  "catalogo": 677
 }
