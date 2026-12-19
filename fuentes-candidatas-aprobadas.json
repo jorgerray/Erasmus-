@@ -261,6 +261,20 @@
    "aprobado": "2026-12-19"
   },
   {
+   "nombre": "EuropeXchange",
+   "dominio": "europex-change.com",
+   "base": "https://europex-change.com/",
+   "web": "https://europex-change.com/",
+   "pais": "España",
+   "tipo": "intermediaria",
+   "eps": [],
+   "html": "https://europex-change.com/?s=",
+   "evidencia": "filtro IA (Gemini): Organización de acogida para prácticas VET y cursos de formación. · «Erasmus+ Supporting Organisation in Spain for vocational internships»",
+   "confianza": "alta",
+   "estado_http": 200,
+   "aprobado": "2026-12-19"
+  },
+  {
    "nombre": "HESL Ireland",
    "dominio": "hesl.eu",
    "base": "https://hesl.eu/",
@@ -292,15 +306,35 @@
    "aprobado": "2026-12-19"
   },
   {
-   "nombre": "EuropeXchange",
-   "dominio": "europex-change.com",
-   "base": "https://europex-change.com/",
-   "web": "https://europex-change.com/",
-   "pais": "España",
-   "tipo": "intermediaria",
+   "nombre": "University Centre Weston",
+   "dominio": "ucw.ac.uk",
+   "base": "https://ucw.ac.uk/",
+   "web": "https://ucw.ac.uk/",
+   "pais": "Reino Unido",
+   "tipo": "universidad",
+   "eps": [
+    "posts",
+    "pages",
+    "course-category",
+    "header-sliders",
+    "courses-by-subject"
+   ],
+   "html": "",
+   "evidencia": "filtro IA (Gemini): Centro de educación superior que puede acoger movilidades. · «Performance and Production Arts And Music - University Centre Weston»",
+   "confianza": "media",
+   "estado_http": 200,
+   "aprobado": "2026-12-19"
+  },
+  {
+   "nombre": "Skills in Switzerland: Exploring Apprenticeship Excellence",
+   "dominio": "hefp.swiss",
+   "base": "https://hefp.swiss/",
+   "web": "https://hefp.swiss/",
+   "pais": "Suiza",
+   "tipo": "universidad",
    "eps": [],
-   "html": "https://europex-change.com/?s=",
-   "evidencia": "filtro IA (Gemini): Organización de acogida para prácticas VET y cursos de formación. · «Erasmus+ Supporting Organisation in Spain for vocational internships»",
+   "html": "https://hefp.swiss/?s=",
+   "evidencia": "filtro IA (Gemini): Universidad federal de formación profesional que ofrece formación docente. · «Skills in Switzerland: Exploring Apprenticeship Excellence | Haute école fédéral»",
    "confianza": "alta",
    "estado_http": 200,
    "aprobado": "2026-12-19"
