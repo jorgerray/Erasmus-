@@ -3,7 +3,7 @@
  "fuentes": [
   {
    "id": "erasmuslearn",
-   "estado": "ok",
+   "estado": "error",
    "vistos": 0,
    "nuevos": 0
   },
@@ -27,8 +27,8 @@
   },
   {
    "id": "croatia",
-   "estado": "ok",
-   "vistos": 38,
+   "estado": "bloqueado",
+   "vistos": 0,
    "nuevos": 0
   },
   {
@@ -39,25 +39,25 @@
   },
   {
    "id": "ntredu",
-   "estado": "ok",
-   "vistos": 2,
+   "estado": "error",
+   "vistos": 0,
    "nuevos": 0
   },
   {
    "id": "englishmatters",
-   "estado": "ok",
+   "estado": "bloqueado",
    "vistos": 0,
    "nuevos": 0
   },
   {
    "id": "futurelearning",
-   "estado": "ok",
-   "vistos": 25,
+   "estado": "bloqueado",
+   "vistos": 0,
    "nuevos": 0
   },
   {
    "id": "azureducation",
-   "estado": "ok",
+   "estado": "error",
    "vistos": 0,
    "nuevos": 0
   },
@@ -87,8 +87,8 @@
   },
   {
    "id": "edustay",
-   "estado": "ok",
-   "vistos": 6,
+   "estado": "bloqueado",
+   "vistos": 0,
    "nuevos": 0
   },
   {
@@ -105,5 +105,5 @@
   }
  ],
  "nuevos": 0,
- "yaConocidos": 13
+ "yaConocidos": 2
 }
